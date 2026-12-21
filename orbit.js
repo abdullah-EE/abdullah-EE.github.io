@@ -1,171 +1,217 @@
-// The G1 and AA–01 share a 1120 × 1024 orthographic camera.
-// Each offset is the projected fairing position in the corresponding grasp pose.
-const fittings=[[65.8,-80.4],[61.6,-80.1],[57.4,-79.7],[53.1,-79.4],[48.9,-79.1],[44.7,-78.8],[40.5,-78.5],[36.3,-78.2],[32.1,-77.9],[27.9,-77.6],[23.7,-77.3],[19.5,-77],[15.3,-76.7],[11.1,-76.3],[6.8,-76],[2.6,-70.5],[0,-63.2],[0,-56.2],[0,-49.2],[0,-42.2],[0,-35.1],[0,-28.1],[0,-21.1],[0,-14.1],[0,-7],[0,0]];
-const clamp=x=>Math.max(0,Math.min(1,x));
-const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-const mix=(a,b,t)=>a+(b-a)*t;
+// The G1 and rocket share the same orthographic camera and launch deck.
+const sockets=[[65.8,-80.4],[63.7,-80.2],[61.6,-80.1],[59.5,-79.9],[57.4,-79.7],[55.3,-79.6],[53.1,-79.4],[51.0,-79.3],[48.9,-79.1],[46.8,-79.0],[44.7,-78.8],[42.6,-78.7],[40.5,-78.5],[38.4,-78.4],[36.3,-78.2],[34.2,-78.0],[32.1,-77.9],[30.0,-77.7],[27.9,-77.6],[25.8,-77.4],[23.7,-77.3],[21.6,-77.1],[19.5,-77.0],[17.4,-76.8],[15.3,-76.7],[13.2,-76.5],[11.1,-76.3],[8.9,-76.2],[6.8,-76.0],[4.7,-74.1],[2.6,-70.5],[0.5,-66.8],[0.0,-63.2],[0.0,-59.7],[0.0,-56.2],[0.0,-52.7],[0.0,-49.2],[0.0,-45.7],[0.0,-42.2],[0.0,-38.6],[0.0,-35.1],[0.0,-31.6],[0.0,-28.1],[0.0,-24.6],[0.0,-21.1],[0.0,-17.6],[0.0,-14.1],[0.0,-10.5],[0.0,-7.0],[0.0,-3.5],[0.0,0.0]];
+const clamp=value=>Math.min(1,Math.max(0,value));
+const smooth=value=>{const t=clamp(value);return t*t*(3-2*t)};
+const DURATION=3.05;
+const FINAL_POSE=94;
+const LOOK_POSES=18;
+
+// The first half second is ignition. Thrust builds before the vehicle climbs
+// and pitches over. The plume is sampled from the earlier points on this path.
+function trajectory(seconds){
+  const t=clamp((seconds-.52)/(DURATION-.52));
+  const x=408*t*t*t;
+  const y=-1240*t*t;
+  const angle=Math.atan2(1224*t*t,2480*t)*180/Math.PI;
+  return {x,y,angle,size:1-.71*smooth(t)};
+}
 
 export function assembly(play,paused,resume){
   const find=id=>document.getElementById(id);
-  const pad=find('pad'),craft=find('craft'),cone=find('fairing');
-  const build=find('build'),launch=find('launch'),robot=find('builder');
-  const ctx=robot.getContext('2d');
+  const scene=find('home'),pad=find('pad'),craft=find('craft'),cone=find('fairing');
+  const build=find('build'),launch=find('launch'),robot=find('builder'),plume=find('plume');
+  const ctx=robot.getContext('2d'),fx=plume.getContext('2d');
   const sheet=new Image();
-  const home=find('home'),about=find('about');
-  let ready=false,pose=-1,clock=0,mode='building',requested=false;
-  let width,height,anchorX,anchorY,scale,limit,travel,landing,flightFrame;
-  let liftAt=0, autoScroll=false, inspecting=false, hover=0;
-  const reduced=()=>paused();
-  pad.onpointerenter=e=>{inspecting=e.pointerType==='mouse'};
-  pad.onpointerleave=()=>{inspecting=false};
-  function render(i){
-    if(!ready||i===pose)return;
-    pose=i;
-    ctx.clearRect(0,0,264,528);
-    ctx.drawImage(sheet,i%8*264,Math.floor(i/8)*528,264,528,0,0,264,528);
-    const [dx,dy]=fittings[Math.min(25,i)];
-    cone.style.transform='translate('+dx/2.4+'%,'+dy/7.2+'%)';
-    pad.classList.toggle('locked',i>=25);
+  let ready=false,pose=-1,clock=0,mode='assemble',requested=false;
+  let frame=0,startTime=0,lastFlight=-1,travel=1,completedLaunch=false;
+
+  const mist=document.createElement('canvas');
+  mist.width=mist.height=96;
+  const paint=mist.getContext('2d');
+  const gradient=paint.createRadialGradient(48,48,0,48,48,48);
+  gradient.addColorStop(0,'#ffe5d0d9');
+  gradient.addColorStop(.25,'#edb0a8ac');
+  gradient.addColorStop(.56,'#9378ac55');
+  gradient.addColorStop(1,'#594c8b00');
+  paint.fillStyle=gradient;
+  paint.fillRect(0,0,96,96);
+
+  function render(next){
+    if(!ready||next===pose)return;
+    pose=next;
+    ctx.clearRect(0,0,216,432);
+    ctx.drawImage(sheet,next%10*216,Math.floor(next/10)*432,216,432,0,0,216,432);
+    const [x,y]=sockets[Math.min(50,next)];
+    cone.style.transform='translate('+x/2.4+'%,'+y/7.2+'%)';
+    pad.classList.toggle('locked',next>=50);
   }
+
   function controls(){
-    const busy=mode!=='ready'||requested;
+    const building=mode==='assemble'||mode==='reset';
+    const busy=building||requested||mode==='launch';
     build.setAttribute('aria-disabled',String(busy));
-    build.querySelector('span').textContent=busy?'Assembling…':'Replay build';
-    launch.querySelector('span').textContent=requested?'Launching…':'Launch rocket';
-    launch.setAttribute('aria-disabled',String(requested));
+    build.querySelector('span').textContent=building?'Assembling…':'Replay assembly';
+    launch.setAttribute('aria-disabled',String(requested||mode==='launch'));
+    launch.querySelector('span').textContent=requested||mode==='launch'?'Launching…':'Watch launch';
   }
+
+  function drawFlight(seconds){
+    if(Math.abs(seconds-lastFlight)<.0005)return;
+    lastFlight=seconds;
+    const inFlight=seconds>0&&seconds<DURATION;
+    const exited=seconds>=DURATION;
+    const {x,y,angle,size}=trajectory(seconds);
+    craft.style.transform=seconds>0
+      ?'translate3d('+x/2.4+'%,'+y/7.2+'%,0) rotate('+angle+'deg) scale('+size+')'
+      :'';
+    craft.style.opacity=exited?'0':String(1-smooth((seconds-2.35)/.65));
+    craft.style.setProperty('--fire',String(inFlight?smooth(seconds/.35)*(1-smooth((seconds-2.6)/.45)):0));
+    craft.classList.toggle('firing',inFlight);
+    if(mode==='launch'||mode==='ready'){
+      render(FINAL_POSE+Math.round(LOOK_POSES*smooth((seconds-.38)/1.75)));
+    }
+    fx.clearRect(0,0,560,512);
+    if(!inFlight)return;
+
+    // Earlier exhaust stays behind in world space, broadening as it cools.
+    for(let particle=43;particle>=0;particle--){
+      const age=particle*.044;
+      const sample=seconds-age;
+      if(sample<.05)continue;
+      const point=trajectory(sample);
+      const spread=age*(sample<.65?140:67);
+      const drift=Math.sin(particle*12.87+sample*5)*spread;
+      const radius=(sample<.62?36:16)+age*(sample<.65?95:49);
+      const tilt=point.angle*Math.PI/180;
+      const nozzle=340*point.size;
+      const centerX=427+point.x-nozzle*Math.sin(tilt)+drift*.8;
+      const centerY=512+point.y+nozzle*Math.cos(tilt)+age*(sample<.63?32:68)+drift*.30;
+      fx.globalAlpha=.62*smooth(seconds/.22)*(1-smooth(age/1.92));
+      fx.drawImage(mist,(centerX-radius)/2,(centerY-radius)/2,radius,radius);
+    }
+    fx.globalAlpha=1;
+  }
+
   function depart(){
-    if(reduced()||!ready||scrollY>1){
-      requested=false;
-      about.scrollIntoView({behavior:reduced()?'instant':'smooth'});
-    }else{
-      mode='launch';liftAt=performance.now();requested=true;autoScroll=false;
-      render(47);
-      queue();
+    requested=false;
+    if(paused()||!ready){
+      find('about').scrollIntoView({behavior:'instant'});
+      controls();
+      return;
     }
+    mode='launch';
+    completedLaunch=false;
+    render(FINAL_POSE);
+    startTime=performance.now();
     controls();
-  }
-  function finish(){
-    mode='ready';clock=0;hover=0;render(47);
-    if(requested)depart();else controls();
-  }
-  function start(){
-    if(!ready||requested||mode!=='ready')return;
-    if(scrollY>1){
-      window.scrollTo({top:0,behavior:'instant'});
-      follow();
-    }
-    if(reduced())resume();
-    mode='lift';clock=.7*hover*17/22;hover=0;controls();play('blip');
-  }
-  function tick(dt){
-    if(!ready||mode==='launch')return;
-    if(mode==='ready'){
-      if(scrollY>1){render(47);return}
-      clock+=dt;
-      const check=inspecting||clock%9>7.3;
-      hover=clamp(hover+dt*(check?1.4:-1.2));
-      render(47-Math.round(ease(hover)*17));
-      return;
-    }
-    clock+=dt*(requested?2:1);
-    if(mode==='lift'){
-      render(clock<.7?47-Math.round(22*ease(clock/.7)):25-Math.round(25*ease((clock-.7)/.86)));
-      if(clock>=1.56){clock=0;mode='building'}
-      return;
-    }
-    const i=clock<1.62?Math.round(25*ease(clock/1.62)):
-      25+Math.round(22*ease((clock-1.94)/1.19));
-    if(i>=25&&pose<25)play('lock');
-    render(i);
-    if(i===47)finish();
-  }
-  function measure(){
-    const box=pad.getBoundingClientRect();
-    width=document.documentElement.clientWidth;height=innerHeight;
-    anchorX=box.left+box.width*427/1120;anchorY=box.top+scrollY+box.height/2;
-    scale=box.width/1120;
-    travel=Math.max(1,home.offsetHeight-48);
-    limit=Math.max(travel+1,document.documentElement.scrollHeight-height);
-    const end=find('dock').getBoundingClientRect();
-    landing={x:end.left+end.width*.381,y:end.top+scrollY-limit+end.height*.37,endWidth:end.width};
-    follow();
-  }
-  function follow(){
-    flightFrame=0;
-    const y=Math.max(0,scrollY);
-    let launch=0;
-    if(mode==='launch'){
-      launch=clamp((performance.now()-liftAt)/1270);
-      if(launch===1&&!autoScroll&&y<2){
-        autoScroll=true;
-        about.scrollIntoView({behavior:'smooth'});
-      }
-      if(launch===1&&y>=travel*.51){
-        mode='ready';requested=false;controls();
-      }else if(performance.now()-liftAt>2350){
-        mode='ready';requested=false;controls();launch=0;
-      }else queue();
-    }
-    if((y<2&&!launch)||reduced()){
-      if(craft.parentNode!==pad)pad.insertBefore(craft,robot);
-      craft.style.transform='';
-      craft.classList.remove('burn');
-      return;
-    }
-    if(mode==='building'||mode==='lift'){requested=false;finish()}
-    if(craft.parentNode===pad){
-      document.body.append(craft);
-      play('launch');
-    }
-    const u=clamp(y/travel);
-    const p=clamp((y-travel)/(limit-travel));
-    const small=width<=760;
-    const margin=small?Math.max(12,.033*width):Math.min(70,.038*width);
-    const cruise=Math.min(small?43:78,margin*2.4)/720;
-    // Leave through the clear sky on the left of the G1. The ship crosses
-    // the header above the viewport and banks into the outer margin.
-    const lift=Math.max(clamp(u/.38),launch);
-    const bank=ease((u-.38)/.18);
-    const descent=ease((p-.885)/.115);
-    const edge=width-margin*(1+.21*Math.sin(p*Math.PI*6));
-    const arcX=anchorX-width*(small?.17:.085)*lift*lift;
-    const sx=mix(mix(arcX,edge,bank),landing.x,descent);
-    const size=mix(mix(scale,cruise,ease(lift)),landing.endWidth/3.5/240,descent);
-    const orbitY=Math.max(103,height*.19)+height*.50*p;
-    const dockY=landing.y-346*size;
-    const rise=mix(anchorY,-height*.2,lift*lift)-y*(1-lift);
-    const sy=mix(mix(rise,orbitY,ease((u-.56)/.41)),dockY,descent);
-    const lean=-17*lift*(1-bank)+10*Math.sin(p*Math.PI*6)*(1-descent)-22*Math.sin(descent*Math.PI);
-    craft.style.transform='translate3d('+(sx-120)+'px,'+(sy-360)+'px,0) rotate('+lean+'deg) scale('+size+')';
-    craft.classList.toggle('burn',p<.999);
-  }
-  function queue(){
-    if(!flightFrame)flightFrame=requestAnimationFrame(follow);
-  }
-  function motion(){
-    if(reduced()&&ready){requested=false;finish()}
+    play('launch');
     queue();
   }
+
+  function finish(){
+    mode='ready';
+    render(FINAL_POSE);
+    controls();
+    if(requested)depart();
+  }
+
+  function start(){
+    if(!ready||requested||mode!=='ready')return;
+    if(scrollY>1)window.scrollTo({top:0,behavior:'instant'});
+    if(paused())resume();
+    completedLaunch=false;
+    drawFlight(0);
+    clock=0;
+    mode='reset';
+    controls();
+    play('blip');
+  }
+
+  function tick(dt){
+    if(!ready||mode==='ready'||mode==='launch')return;
+    clock+=dt*(requested?1.65:1);
+    if(mode==='reset'){
+      render(Math.round(FINAL_POSE*(1-smooth(clock/1.18))));
+      if(clock>=1.18){clock=0;mode='assemble'}
+      return;
+    }
+    const next=clock<1.77?Math.round(50*smooth(clock/1.77)):
+      50+Math.round(44*smooth((clock-2.02)/1.30));
+    if(next>=50&&pose<50)play('lock');
+    render(next);
+    if(next===FINAL_POSE)finish();
+  }
+
+  function follow(now=performance.now()){
+    frame=0;
+    if(paused()){drawFlight(0);return}
+    if(mode==='launch'){
+      const seconds=(now-startTime)/1000;
+      drawFlight(seconds);
+      if(seconds<DURATION){queue();return}
+      mode='ready';
+      completedLaunch=true;
+      controls();
+      if(scrollY<scene.offsetHeight*.33){
+        const about=find('about');
+        about.focus({preventScroll:true});
+        about.scrollIntoView({behavior:'smooth'});
+      }
+      return;
+    }
+    const progress=clamp(scrollY/travel);
+    if(completedLaunch){
+      if(progress>=1)completedLaunch=false;
+      return;
+    }
+    if(progress>0&&mode!=='ready'){
+      requested=false;
+      finish();
+    }
+    drawFlight(DURATION*progress);
+  }
+
+  function queue(){
+    if(!frame)frame=requestAnimationFrame(follow);
+  }
+
+  function measure(){
+    travel=Math.max(1,scene.offsetHeight*.56);
+    queue();
+  }
+
+  function motion(){
+    if(paused()&&ready){
+      requested=false;
+      finish();
+    }
+    queue();
+  }
+
   launch.onclick=()=>{
-    if(requested)return;
-    if(!ready||reduced()||mode==='ready'||scrollY>1){depart();return}
-    requested=true;controls();
+    if(requested||mode==='launch')return;
+    if(!ready||paused()||mode==='ready'){depart();return}
+    requested=true;
+    controls();
   };
   build.onclick=start;
   pad.onclick=start;
   window.addEventListener('scroll',queue,{passive:true});
-  window.addEventListener('resize',measure);
-  const ro=new ResizeObserver(measure);
-  for(const el of [pad,document.body,find('dock')])ro.observe(el);
-  measure();controls();
+  new ResizeObserver(measure).observe(scene);
+  measure();
+  controls();
   sheet.onload=()=>{
     ready=true;
-    if(reduced()||scrollY>1||mode==='ready')finish();
+    if(paused()||scrollY>1)finish();
     else render(0);
     pad.classList.add('loaded');
+    queue();
   };
-  sheet.onerror=()=>{build.hidden=true;finish()};
-  sheet.src='assets/assembly.webp';
+  sheet.onerror=()=>{
+    build.hidden=true;
+    finish();
+    pad.classList.add('loaded');
+  };
+  sheet.src='assets/g1-observatory.webp';
   return {tick,motion,start};
 }

@@ -1,19 +1,16 @@
-import {globe} from './globe.js?v=aa01';
+import {globe} from './globe.js?v=ridge';
 import {replay} from './replay.js?v=aa01';
-import {assembly} from './orbit.js?v=aa01';
+import {assembly} from './orbit.js?v=ridge';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});
-const updateClock=()=>$('time').textContent=clock.format(new Date());
-updateClock();setInterval(updateClock,15000);
 
 const pause=$('#pause'),sound=$('#sound');
 let audio,volume,paused=motion.matches;
 function play(type){
   if(!audio||!volume.gain.value)return;
   const now=audio.currentTime, hit=type==='lock',takeoff=type==='launch';
-  const dur=takeoff?1.25:hit?.19:.09;
+  const dur=takeoff?2.8:hit?.19:.09;
   const amp=audio.createGain();amp.connect(volume);
   amp.gain.setValueAtTime(.001,now);amp.gain.linearRampToValueAtTime(takeoff?.10:hit?.055:.035,now+.01);
   amp.gain.exponentialRampToValueAtTime(.001,now+dur);
@@ -147,13 +144,16 @@ function route(){
   const i=projects.findIndex(p=>'#'+p.id===hash);
   if(i>=0){
     choose(i,false);
-    $('#work').scrollIntoView({behavior:paused?'instant':'smooth'});
+    $('#projects').scrollIntoView({behavior:paused?'instant':'smooth'});
   }
 }
 choose(0,false);route();window.addEventListener('hashchange',route);
-document.querySelectorAll('.prose a,.caption a').forEach(a=>a.onclick=e=>{
+document.querySelectorAll('.prose a,.caption a,.featured-work a,.scene-credit,.intro p a').forEach(a=>a.onclick=e=>{
   if(!projects.some(p=>'#'+p.id===a.hash))return;
-  e.preventDefault();history.pushState(null,'',a.hash);route()
+  e.preventDefault();
+  history.pushState(null,'',a.hash);
+  $('#projects').focus({preventScroll:true});
+  route();
 });
 $('#prev').onclick=()=>choose(current-1,true);
 $('#next').onclick=()=>choose(current+1,true);

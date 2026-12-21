@@ -9,16 +9,17 @@
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
   <meta property="og:description" content="From teaching a simulated arm to pick up a block to modeling how body heat might power a sensor. Selected engineering work from Espoo, Finland.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/aa01.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/ridge-preview.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/assembly.webp">
+  <link rel="preload" as="image" href="assets/ridge.webp">
   <link rel="stylesheet" href="site.css?v=aa02">
-  <noscript><style>.project-list article{display:block!important}#pad,#dock{display:none}</style></noscript>
-  <script type="module" src="main.js?v=aa01"></script>
-  <link rel="stylesheet" href="electric.css?v=aa01">
+  <noscript><style>.project-list article{display:block!important}#pad,#planet{display:none}</style></noscript>
+  <script type="module" src="main.js?v=ridge"></script>
+  <link rel="stylesheet" href="electric.css?v=ridge">
+  <link rel="stylesheet" href="story.css?v=ridge">
   <script type="module" src="circuits.js?v=aa01"></script>
 </head>
 <body>
@@ -40,34 +41,36 @@
 <section class="hero" id="home" aria-label="Introduction">
   <div class="sky">
     <div class="horizon" aria-hidden="true"></div>
-    <canvas id="planet" aria-hidden="true"></canvas>
+    <canvas id="planet" role="img" aria-label="Earth with the route from Doha, Qatar, to Espoo, Finland"></canvas>
     <div class="drift" aria-hidden="true"></div>
     <div class="starlight" aria-hidden="true"></div>
 
     <div id="pad" aria-hidden="true">
-      <img class="deck" src="assets/deck.webp" width="1120" height="256" alt="">
+      <img class="deck" src="assets/deck-dusk.webp" width="1120" height="256" alt="">
+      <canvas id="plume" width="560" height="512"></canvas>
       <div id="craft" aria-hidden="true">
         <div class="exhaust"></div>
-        <img src="assets/hull.webp" alt="" width="240" height="720">
-        <img id="fairing" src="assets/nose.webp" alt="" width="240" height="720">
+        <img src="assets/hull-dusk.webp" alt="" width="240" height="720">
+        <img id="fairing" src="assets/nose-dusk.webp" alt="" width="240" height="720">
       </div>
-      <canvas id="builder" width="264" height="528"></canvas>
+      <canvas id="builder" width="216" height="432"></canvas>
       <div class="joint"></div>
     </div>
     <button id="play-scene" hidden><span aria-hidden="true">▶</span> Play animation</button>
   </div>
   <div class="intro">
-    <div class="location"><span></span>Espoo, Finland <time></time></div>
+    <div class="location"><span></span>From Doha to Espoo</div>
     <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
-    <p>I build robot simulators and design electronics. I study Digital Systems and Design at <strong>Aalto University</strong>.</p>
+    <p>I went from wrestling in Qatar to studying Digital Systems and Design at <strong>Aalto University</strong>. Now I build <a href="#realsim">robot simulators</a> and design electronics.</p>
     <div class="actions">
-      <a href="#work">See my work <svg><use href="#down"/></svg></a>
-      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Launch rocket</span></button>
+      <a href="#about">Read my story <svg><use href="#down"/></svg></a>
+      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Watch launch</span></button>
     </div>
   </div>
   <div class="baseline">
     <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
     <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+    <a class="scene-credit" href="#realsim">Meet the G1 in RealSim <svg><use href="#up"/></svg></a>
     <button id="build" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>Replay build</span></button>
   </div>
 </section>
@@ -76,11 +79,11 @@
     <div class="about-opening">
       <figure class="portrait">
         <img src="assets/photos/portrait.webp" width="880" height="1100" loading="lazy" alt="Abdullah sitting above a city skyline at sunset">
-        <figcaption>From Doha to Espoo</figcaption>
+        <figcaption>Espoo, Finland</figcaption>
       </figure>
       <div class="prose">
         <h2 aria-label="About me">Ab<span class="diode">o</span>ut me.</h2>
-        <p class="lead">I like following a question past the point where it stops being my field. In my first year at Aalto, I’ve gone from training robots to studying how a material can remember an electrical pulse.</p>
+        <p class="lead">Since coming to Aalto, I’ve trained robots, built AI applications and started researching materials that can remember an electrical pulse. I like getting far enough into a new field to see what it can teach me about the others.</p>
         <p>At Junction I nearly gave up after we kept failing to get our robot arm working. I took a break at the sauna, came back, and worked until six in the morning. When the arm finally ran on its own, I was already thinking about what we could do better.</p>
         <p>Sometimes I ask questions that probably sound stupid to someone who’s studied the subject for years. Those are usually the ones I want to follow. Robotics made me wonder how many of the problems we try to fix in software could be solved in hardware or in the material itself. Working on <a href="#memristors">memristors</a> through the University of Turku’s OCEANAut project has given me another way to think about that.</p>
       </div>
@@ -123,7 +126,14 @@
 </section>
 <section id="work" tabindex="-1" aria-labelledby="workTitle">
   <div class="wrap">
-    <div class="work-head"><h2 id="workTitle">Selected work</h2><div class="arrows" hidden><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div></div>
+    <div class="work-head"><h2 id="workTitle">Selected work</h2></div>
+    <div class="featured-work" aria-label="Featured projects">
+      <a href="#realsim"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt=""><span><strong>RealSim</strong><small>Repeat the trial. See where the robot fails.</small></span><svg><use href="#up"/></svg></a>
+      <a href="#so101"><img src="assets/arm.webp" width="768" height="640" loading="lazy" alt=""><span><strong>Reflex</strong><small>Teach the arm what to do when the cube moves.</small></span><svg><use href="#up"/></svg></a>
+      <a href="#jury"><img src="assets/photos/juryai-demo.webp" width="1280" height="853" loading="lazy" alt=""><span><strong>JuryAI</strong><small>Give people a way to challenge a lending decision.</small></span><svg><use href="#up"/></svg></a>
+    </div>
+    <div id="projects" tabindex="-1" aria-label="Project details">
+    <div class="arrows" hidden><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div>
     <div class="project-layout">
       <nav class="directory" aria-label="Projects" hidden></nav>
       <div class="project-list" aria-live="polite">
@@ -201,12 +211,13 @@
         </article>
       </div>
     </div>
+    </div>
   </div>
 </section>
 <footer id="contact" tabindex="-1">
   <div class="wrap">
-    <div id="dock" aria-hidden="true"><img src="assets/deck.webp" width="1120" height="256" alt=""></div>
     <h2>Say hello.</h2>
+    <p class="contact-note">I’m in Espoo. Get in touch if you’re working on robotics or electronics, or have a project you’d like to talk through.</p>
     <a class="email" href="mailto:abdullahhaydar75@gmail.com">abdullahhaydar75@gmail.com <svg><use href="#up"/></svg></a>
     <div class="end"><span>© Abdullah Al Abbas</span>
       <a href="https://github.com/abdullah-EE">GitHub <svg><use href="#up"/></svg></a>
