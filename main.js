@@ -1,5 +1,5 @@
 import {display} from './scenes.js';
-import {orbit} from './orbit.js?v=2';
+import {orbit} from './orbit.js?v=flight3';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,15 +11,16 @@ const tau=Math.PI*2, pause=$('#pause'),sound=$('#sound');
 let audio,volume,paused=motion.matches;
 function play(type){
   if(!audio||!volume.gain.value)return;
-  const now=audio.currentTime, hit=type==='hit',zap=type==='zap',dur=hit?.45:zap?.18:.1;
+  const now=audio.currentTime, hit=type==='hit',zap=type==='zap',takeoff=type==='launch';
+  const dur=takeoff?.7:hit?.45:zap?.18:.1;
   const amp=audio.createGain();amp.connect(volume);
-  amp.gain.setValueAtTime(.001,now);amp.gain.linearRampToValueAtTime(hit?.18:.055,now+.01);
+  amp.gain.setValueAtTime(.001,now);amp.gain.linearRampToValueAtTime(takeoff?.11:hit?.18:.055,now+.01);
   amp.gain.exponentialRampToValueAtTime(.001,now+dur);
-  const tone=audio.createOscillator();tone.type=hit?'triangle':zap?'sawtooth':'square';
-  tone.frequency.setValueAtTime(hit?150:zap?1250:520,now);
-  tone.frequency.exponentialRampToValueAtTime(hit?32:zap?90:780,now+dur*.8);
+  const tone=audio.createOscillator();tone.type=hit||takeoff?'triangle':zap?'sawtooth':'square';
+  tone.frequency.setValueAtTime(takeoff?80:hit?150:zap?1250:520,now);
+  tone.frequency.exponentialRampToValueAtTime(takeoff?222:hit?32:zap?90:780,now+dur*.8);
   tone.connect(amp);tone.start();tone.stop(now+dur);
-  if(hit){
+  if(hit||takeoff){
     const noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*dur),audio.sampleRate);
     const data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
     const source=audio.createBufferSource(),filter=audio.createBiquadFilter();
@@ -40,13 +41,27 @@ sound.onclick=()=>{
 function updatePause(){
   const label=paused?'Resume motion':'Pause motion';
   pause.title=label;pause.setAttribute('aria-label',label);
+  pause.querySelector('span').textContent=paused?'Motion off':'Motion on';
   pause.querySelector('path').setAttribute('d',paused?'M5 3 14 9 5 15Z':'M6 3v12m6-12v12');
   document.documentElement.classList.toggle('paused',paused);
+  $('#play-scene').hidden=!paused;
 
   if(paused){$('h1').getAnimations({subtree:true}).forEach(a=>a.cancel());restore()}
 }
-pause.onclick=()=>{paused=!paused;updatePause()};
-motion.onchange=()=>{paused=motion.matches;updatePause()};
+function enableMotion(){
+  paused=false;
+  document.documentElement.classList.toggle('motion-override',motion.matches);
+  updatePause()
+}
+pause.onclick=()=>{
+  if(paused)enableMotion();
+  else {paused=true;updatePause()}
+};
+motion.onchange=()=>{
+  document.documentElement.classList.remove('motion-override');
+  paused=motion.matches;
+  updatePause()
+};
 
 const letters=[],glyphs='AB8XO!?*+/=02';
 for(const line of document.querySelectorAll('h1 span')){
@@ -76,60 +91,41 @@ function fall(){
     el.animate([{transform:'translateY(0)'},{transform:'translateY(.23em) rotate(7deg)',color:'#72f6fe',offset:.36},{transform:'translateY(-.06em)',offset:.7},{transform:'none'}],{duration:460,delay:(15-i)*28})
   })
 }
-let hits=0,elapsed=0,last=0,visible=true,workVisible=false,storyVisible=false,manual=false;
+let hits=0,elapsed=0,last=0,visible=true,workVisible=false,manual=false;
 const engine=orbit($('#space'),play,()=>{
   $('#hits b').textContent=String(++hits).padStart(2,'0');
   if(manual||hits===1||hits%3===0){fall();manual=false}
 });
+$('.sky').classList.add('scene-ready');
+$('#play-scene').onclick=()=>{
+  enableMotion();
+  $('#pause').focus({preventScroll:true})
+};
 function fire(){
-  if(paused){paused=false;updatePause()}
+  if(paused)enableMotion();
   manual=true;engine.shoot(true)
 }
 $('#fire').onclick=fire;
+$('#launch').onclick=()=>{
+  if(paused)enableMotion();
+  engine.launch()
+};
 $('#space').onclick=fire;
 document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&scrollY<100&&!e.repeat&&e.target===document.body){e.preventDefault();fire()}
 });
 updatePause();
 const watch=new IntersectionObserver(entries=>{for(const e of entries){
-  if(e.target.id==='home')visible=e.isIntersecting;else if(e.target.id==='work')workVisible=e.isIntersecting;else storyVisible=e.isIntersecting
+  if(e.target.id==='home')visible=e.isIntersecting;else workVisible=e.isIntersecting
 }});
-watch.observe($('#work'));watch.observe($('#home'));watch.observe($('#about'));
-const pocket=$('#pocket').getContext('2d');
-function walk(t){
-  const b=(x,y,w,h,color)=>{pocket.fillStyle=color;pocket.fillRect(Math.round(x),Math.round(y),w,h)};
-  pocket.clearRect(0,0,196,112);
-  for(let i=0;i<65;i++)b(i*37%196,i*47%82,1,1,i%3?'#584482':'#ded5ff');
-  for(let i=0;i<196;i+=2){
-    const y=80+Math.sin(i*.07)*5+Math.cos(i*.17)*3;
-    b(i,y,2,15,'#3b2b77');b(i,y,2,2,'#9c79ff')
-  }
-  for(let i=0;i<13;i++){
-    const h=20+Math.sin(i*23)*15;
-    b(i*5,86-h,5,h,'#574295');b(i*5+1,87-h,2,2,'#ffdd78')
-  }
-  for(let i=0;i<6;i++){
-    const x=142+i*9,y=60+Math.cos(i*9)*8;
-    for(let j=0;j<26;j++)b(x-j/4,y+j,j/2+1,3,'#443581');
-    b(x,y+27,2,5,'#a29ddd')
-  }
-  b(0,90,196,10,'#1e1648');b(0,90,196,2,'#ae90fb');
-  const x=94+Math.sin(t*.67)*74, y=61+Math.abs(Math.sin(t*7))*2,dir=Math.cos(t*.67)>0?1:-1;
-  b(x-6,y+14,13,10,'#9f8fc3');b(x-9,y,20,16,'#f9efff');b(x-8+dir*2,y+3,17,10,'#181133');
-  for(let j of [-1,1]){
-    b(x+j*4+dir*2,y+6,2,4,'#45fafa');b(x+j*5-2,84+Math.sin(t*7)*j*2,6,5,'#dcd1ff')
-  }
-  b(x,y-5,1,5,'#fff');b(x-1,y-6,3,3,'#ff705a')
-}
-walk(0);
+watch.observe($('#work'));watch.observe($('#home'));
 const projectScene=display($('#display'));
 function tick(now){
   requestAnimationFrame(tick);
-  if(paused||(!visible&&!storyVisible&&!workVisible)||document.hidden){last=now;return}
+  if(paused||(!visible&&!workVisible)||document.hidden){last=now;return}
   if(now-last<30)return;
   const dt=Math.min(.1,(now-last)/1000);last=now;elapsed+=dt;
   if(workVisible)projectScene(current,elapsed);
-  if(storyVisible)walk(elapsed);
   if(!visible)return;
   engine.draw(dt);
   letters.forEach(([el,ch],i)=>{
@@ -159,13 +155,18 @@ function choose(i,store){
   const a=links[current];
   if(directory.scrollWidth>directory.clientWidth)directory.scrollTo({left:a.offsetLeft-links[0].offsetLeft-12,behavior:paused?'instant':'smooth'});
   $('#count').textContent=(current+1)+' / '+projects.length;
-  const page=projects[current];projectScene(current,elapsed);
+  const page=projects[current];
+  $('#work').dataset.project=page.id;
+  projectScene(current,elapsed);
   if(store){history.replaceState(null,'','#'+page.id);play('blip')}
   if(!paused)page.animate([{opacity:.22,transform:'translateX(15px)'},{opacity:1,transform:'none'}],{duration:260})
 }
 function route(){
   const i=projects.findIndex(p=>'#'+p.id===location.hash);
-  if(i>=0){choose(i,false);$('#work').scrollIntoView({behavior:paused?'instant':'smooth'})}
+  if(i>=0){
+    choose(i,false);
+    $('#work').scrollIntoView({behavior:paused?'instant':'smooth'});
+  }
 }
 choose(0,false);route();window.addEventListener('hashchange',route);
 document.querySelectorAll('.prose a').forEach(a=>a.onclick=e=>{
@@ -180,13 +181,25 @@ $('#work').addEventListener('keydown',e=>{
   if(directory.contains(document.activeElement))links[current].focus({preventScroll:true})
 });
 const nav=[...document.querySelectorAll('header nav a')];
+const theme=document.querySelector('meta[name="theme-color"]');
+const themeColors={home:'#090722',about:'#30192d',work:'#0a2039',lab:'#0a292c',contact:'#271737'};
+let navFrame=0;
 function updateNav(){
+  navFrame=0;
   $('header').classList.toggle('scrolled',scrollY>28);
-  const key=nav.filter(link=>$(link.hash).getBoundingClientRect().top<innerHeight*.46).pop();
+  const key=nav.filter(link=>$(link.hash).getBoundingClientRect().top<innerHeight*.48).pop();
   const selected=scrollY+innerHeight>=document.body.scrollHeight-3?nav.at(-1):key;
+  const section=selected?.hash.slice(1)||'home';
+  if(document.documentElement.dataset.section===section)return;
+  document.documentElement.dataset.section=section;
+  theme.content=themeColors[section];
   nav.forEach(a=>{if(a===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
-addEventListener('scroll',updateNav,{passive:true});updateNav();
+addEventListener('scroll',()=>{
+  if(!navFrame)navFrame=requestAnimationFrame(updateNav)
+},{passive:true});
+addEventListener('resize',updateNav);
+updateNav();
 
 // A planar two-link illustration, independent of the linked MuJoCo studio.
 const pick=$('#pick');
@@ -245,3 +258,13 @@ const reveals=new IntersectionObserver(entries=>{
   }
 },{threshold:.35});
 document.querySelectorAll('h2').forEach(el=>reveals.observe(el));
+const sectionLinks=document.querySelectorAll('header a,.actions a,.end a[href="#home"]');
+for(const link of sectionLinks)link.addEventListener('click',()=>{
+  if(paused)return;
+  const destination=$(link.hash);
+  const visuals=destination.querySelector('.wrap')||destination.querySelector('.intro');
+  visuals?.animate([
+    {opacity:.7,transform:'translateY(18px)'},
+    {opacity:1,transform:'none'}
+  ],{duration:730,easing:'cubic-bezier(.2,.7,.36,1)'})
+});

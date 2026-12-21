@@ -4,7 +4,7 @@ export function orbit(canvas, sound, onHit) {
   const ink='#0b0928', dark='#252048', steel='#555285', shade='#8983ba', light='#cccaf5',
         white='#fff9f2', hot='#ff5149', red='#a81e51', gold='#ffae39', lemon='#fffca2',
         blue='#206bff', cyan='#1ceaff', mint='#d5ffff';
-  let t=0,W,H,X,Y,phone,enemy,shot,autoAt=1.35,launchTime=-.82,fireAt=-5,boomAt=-5;
+  let t=0,W,H,X,Y,phone,enemy,shot,autoAt=1.27,launchTime=-.5,fireAt=-5,boomAt=-5;
   const bits=[], clouds=[];
   let wave=0;
   let seed=4352;
@@ -111,7 +111,7 @@ export function orbit(canvas, sound, onHit) {
       box(-3,-25,2,4,white);
       panel(-4,-16,8,10,ink);box(-2,-14,4,5,cyan);
       box(-6,10,12,4,hot);box(-6,20,13,6,dark);
-    },phone?.7:.89)
+    },phone?.88:1.12)
   }
   function drone(x,y){
     const boss=wave%4===3, scout=wave%4===1;
@@ -174,7 +174,7 @@ export function orbit(canvas, sound, onHit) {
     spawn();enemy.born=t-1;aim();shot=null;bits.length=0;clouds.length=0;draw(0)
   }
   function shoot(manual){
-    if(manual){launchTime=t;autoAt=t+4.2}
+    if(manual)autoAt=t+4.2
     if(!enemy||enemy.y<0){spawn();enemy.born=t-1;aim()}
     fireAt=t;shot={born:t,x:enemy.x,y:enemy.y};sound('zap')
   }
@@ -195,8 +195,10 @@ export function orbit(canvas, sound, onHit) {
       for(let j=0;j<12;j++){c.globalAlpha=1-j/12;box(x+j*2,y-j,2,1,n===1?cyan:light)}
     }
     c.globalAlpha=1;
-    if(t-launchTime>6.7)launchTime=t;
-    const elapsed=t-launchTime,rx=W*(phone?.91:.882),ry=H*(.866-.155*elapsed-.12*elapsed**2);
+    if(t-launchTime>4.3)launchTime=t;
+    const elapsed=t-launchTime;
+    const rx=W*(phone?.91:.882)+Math.min(12,elapsed**2*3);
+    const ry=H*(.84-.045*elapsed-.187*elapsed**2);
     if(ry>-75){
       rocket(rx,ry);
       if(elapsed<2.45&&dt)clouds.push({x:rx+rand()*6-3,y:ry+36,s:3+rand()*6,age:0})
@@ -242,5 +244,5 @@ export function orbit(canvas, sound, onHit) {
     c.restore()
   }
   new ResizeObserver(resize).observe(canvas);resize();
-  return {draw,shoot}
+  return {draw,shoot,launch(){launchTime=t;sound('launch')}}
 }
