@@ -1,66 +1,49 @@
-// Recorded transforms are rendered offline. Decode the next sheet ahead of playback.
+// Keep the two independent players idle until they are visible.
 export function replay(){
-  const hero=document.querySelector('#arm'),lab=document.querySelector('#replay');
-  const pick=document.querySelector('#pick'),seek=document.querySelector('#reach');
-  const still=new Image(),sheets=new Map();
-  let frames,position=0,running=true,active=true,inLab=false,last=0,shown=-1;
-  function sheet(i){
-    const key=Math.floor(i/16);
-    if(!sheets.has(key)){
-      const img=new Image();
-      sheets.set(key,img);
-      img.src='assets/pose'+key+'.webp';
-    }
-    return sheets.get(key)
+  const videos=[...document.querySelectorAll('.run')];
+  const inView=new Set(),held=new WeakSet();
+  const paused=()=>document.documentElement.classList.contains('paused');
+  function load(v){
+    v.muted=true;
+    v.dataset.loading='1';
+    v.src=v.dataset.file;
   }
-  function display(i){
-    const img=sheet(i);
-    if(!img.naturalWidth)return false;
-    if(i===shown)return true;
-    shown=i;
-    for(const c of [hero,lab]){
-      const ctx=c.getContext('2d');
-      ctx.clearRect(0,0,600,500);
-      ctx.drawImage(img,(i%4)*600,(i>>2)%4*500,600,500,0,0,600,500);
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const v=entry.target;
+      if(entry.isIntersecting&&entry.intersectionRatio>=.28){
+        inView.add(v);
+        if(!v.dataset.loading)load(v);
+      }else inView.delete(v);
     }
-    seek.value=i;
-    if(frames){
-      const [t,z,pan,lift,elbow]=frames[i];
-      document.querySelector('#readout').textContent=t.toFixed(2)+' s  ·  Cube centre '+z+' mm';
-      document.querySelector('#axes').textContent='Shoulder '+pan+'°  /  Lift '+lift+'°  /  Elbow '+elbow+'°';
+    update();
+  },{threshold:[0,.28]});
+  function update(){
+    for(const v of videos){
+      if(!inView.has(v)||paused()||document.hidden){
+        if(!v.paused){v.dataset.stopped='1';v.pause()}
+      }else if(v.hasAttribute('src')&&!held.has(v)&&v.paused)v.play().catch(()=>{});
     }
-    return true;
   }
-  function sync(){
-    pick.textContent=running&&!document.documentElement.classList.contains('paused')?'Pause replay':'Play replay';
+  for(const v of videos){
+    v.addEventListener('pause',()=>{
+      if(!v.dataset.stopped)held.add(v);
+      delete v.dataset.stopped;
+    });
+    v.addEventListener('play',()=>held.delete(v));
+    observer.observe(v);
   }
-  const watch=new IntersectionObserver(entries=>{
-    for(const e of entries)if(e.target===hero)active=e.isIntersecting;else inLab=e.isIntersecting
+  const run=videos[1],readout=document.querySelector('#readout');
+  let trace;
+  run.addEventListener('loadedmetadata',async()=>{
+    try{trace=await (await fetch('trace.json')).json();report()}catch{ /* playback remains available */ }
   });
-  watch.observe(hero);watch.observe(lab);
-  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  sync();
-  pick.onclick=()=>{
-    if(document.documentElement.classList.contains('paused')){
-      document.querySelector('#pause').click();running=true;
-    }else running=!running;
-    sync();
-  };
-  seek.oninput=()=>{running=false;position=+seek.value;sync();display(position)};
-  fetch('trace.json').then(r=>r.json()).then(data=>{frames=data;shown=-1});
-  still.onload=()=>{if(shown<0)for(const c of [hero,lab])c.getContext('2d').drawImage(still,0,0)};
-  still.src='assets/arm.webp';
-  function loop(now){
-    requestAnimationFrame(loop);
-    const dt=Math.min(100,now-last);last=now;
-    if(!active&&!inLab)return;
-    const paused=document.documentElement.classList.contains('paused');
-    const i=Math.min(175,Math.floor(position));
-    if(!display(i)||paused||(!running&&inLab))return;
-    const next=(Math.floor(i/16)+1)%11;
-    sheet(next*16);
-    for(const k of sheets.keys())if(k!==next&&k!==Math.floor(i/16))sheets.delete(k);
-    position=(position+dt*(inLab?1/68:.032))%186;
+  function report(){
+    const point=trace?.[Math.min(175,Math.floor(run.currentTime/.068))];
+    readout.textContent=run.currentTime.toFixed(2)+' s'+(point?' · Cube centre '+point[1]+' mm':'');
   }
-  requestAnimationFrame(loop);
+  run.addEventListener('timeupdate',report);
+  run.addEventListener('seeked',report);
+  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',update);
 }

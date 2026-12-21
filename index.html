@@ -14,10 +14,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=circuit7">
+  <link rel="stylesheet" href="site.css?v=g18">
   <noscript><style>#lab{display:none}header nav a[href="#lab"]{display:none}.project-list article{display:block!important}.bench{display:none}.featured{display:block}</style></noscript>
-  <script type="module" src="main.js?v=circuit7"></script>
-<link rel=stylesheet href="electric.css"><script type=module src="circuits.js"></script></head>
+  <script type="module" src="main.js?v=g18"></script>
+  <link rel="stylesheet" href="electric.css?v=g18">
+  <script type="module" src="circuits.js?v=g18"></script>
+</head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -28,7 +30,7 @@
 <main>
 <header>
   <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="46" height="32" alt=""></a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
   <div class="controls" hidden>
     <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
     <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg><span>Motion on</span></button>
@@ -39,14 +41,14 @@
     <div class="lunar-landscape" aria-hidden="true"></div>
     <canvas id="planet" aria-hidden="true"></canvas>
     <div class="starlight" aria-hidden="true"></div>
-    <canvas id="arm" width="600" height="500" aria-hidden="true"></canvas>
+
     <canvas id="space" aria-hidden="true"></canvas>
     <button id="play-scene" hidden><span aria-hidden="true">▶</span> Play animation</button>
   </div>
   <div class="intro">
     <div class="location"><span></span>Espoo, Finland <time></time></div>
     <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
-    <p>I study Digital Systems and Design at <strong>Aalto University</strong>. The SO-101 arm you see here is replaying one of my <a href="#lab">simulation runs</a>.</p>
+    <p>I build robot simulators and design electronics. I study Digital Systems and Design at <strong>Aalto University</strong>.</p>
     <div class="actions">
       <a href="#work">See my work <svg><use href="#down"/></svg></a>
       <button id="fire" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Fire laser</span></button>
@@ -56,7 +58,7 @@
   <div class="baseline">
     <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
     <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
-    <span id="hits" hidden>Hits <b>00</b></span>
+    <span id="hits" hidden>Unitree G1 · Animation</span>
   </div>
 </section>
 <section id="about" tabindex="-1">
@@ -67,10 +69,19 @@
         <figcaption>From Doha to Espoo</figcaption>
       </figure>
       <div class="prose">
-        <h2>About me.</h2>
-        <p class="lead">I’m still in my first year at Aalto. Over the past year I’ve won national wrestling tournaments, trained robots in simulation and got involved in semiconductor research. I like diving into things I know very little about.</p>
+        <h2 aria-label="About me">Ab<span class="diode">o</span>ut me.</h2>
+        <p class="lead">I like following a question past the point where it stops being my field. In my first year at Aalto, I’ve gone from training robots to studying how a material can remember an electrical pulse.</p>
         <p>At Junction I nearly gave up after we kept failing to get our robot arm working. I took a break at the sauna, came back, and worked until six in the morning. When the arm finally ran on its own, I was already thinking about what we could do better.</p>
         <p>Sometimes I ask questions that probably sound stupid to someone who’s studied the subject for years. Those are usually the ones I want to follow. Robotics made me wonder how many of the problems we try to fix in software could be solved in hardware or in the material itself. Working on <a href="#memristors">memristors</a> through the University of Turku’s OCEANAut project has given me another way to think about that.</p>
+      </div>
+    </div>
+    <div class="story-run" id="lab">
+      <figure><video class="run" aria-label="Reflex arm simulation in About" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>Reflex · Recorded MuJoCo simulation</figcaption></figure>
+      <div class="prose">
+        <h3>A few centimetres.</h3>
+        <p>At Junction we got a physical arm running on its own. In a separate simulation project, I wanted to see what would happen if I moved the cube just a few centimetres before each run.</p>
+        <p>The original motion worked on five of twelve new layouts. Once I let the arm adjust its path to the positions of the cube and the bin, it managed all twelve.</p>
+        <a href="#so101">Inside Reflex ↗</a>
       </div>
     </div>
     <div class="photo-spread">
@@ -86,7 +97,7 @@
     <div class="about-closing">
       <div class="prose">
         <h3>On the mat.</h3>
-        <p>I’ve always been competitive. Even when I won a tournament, I’d come away thinking about what I could have done better. I felt exactly the same way at six in the morning at Junction. I want to be able to compete with the best in the world, whatever I’m working on.</p>
+        <p>I’ve always been competitive. Even after winning national wrestling tournaments, I’d come away thinking about what I could have done better. I felt exactly the same way at six in the morning at Junction. I want to be able to compete with the best in the world, whatever I’m working on.</p>
       </div>
       <div class="sport-photos">
         <figure><a href="assets/photos/on-the-mat.webp"><img src="assets/photos/on-the-mat.webp" width="491" height="780" loading="lazy" alt="A referee raising Abdullah’s hand after a wrestling match"></a></figure>
@@ -107,12 +118,14 @@
       <nav class="directory" aria-label="Projects" hidden></nav>
       <div class="project-list" aria-live="polite">
         <article id="so101">
-          <h3>SO-101 pick and place</h3>
-          <small>RealSim · MuJoCo simulation</small>
-          <p>How far can I move a cube before the arm starts grabbing thin air? I wanted the arm to adjust its reach each time I moved the cube or the bin.</p>
-          <figure class="project-photo armshot"><a href="#lab"><img src="assets/arm.webp" width="600" height="500" alt="SO-101 gripper holding the orange cube above the bin"></a><figcaption>Frame 77 of the recorded simulation</figcaption></figure>
-          <p>I used 31 successful demonstrations to fit a model that predicts where the arm should move next from the two starting positions. On 12 new layouts, it succeeded 12 times. Repeating the original path worked 5 times. The simulator supplied the positions directly.</p>
-          <a class="external" href="#lab">Inspect the replay ↓</a>
+          <h3>Reflex</h3>
+          <small>Adaptive manipulation · SO-101 · MuJoCo</small>
+          <p>I trained a simulated arm to move a cube into a bin even when I changed where they were on the table.</p>
+          <figure class="experiment"><video class="run" aria-label="Reflex recorded simulation with playback controls" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video>
+            <figcaption>Simulation replay · <output id="readout">0.00 s</output></figcaption>
+          </figure>
+          <p>I used 31 successful demonstrations to fit a model that turns the cube and bin positions into a sequence of joint targets. The simulator supplied those positions. I wanted to test the movement first, before introducing errors from a camera.</p>
+          <p>On twelve unseen layouts the model completed all twelve transfers. Repeating the same path each time worked on five.</p>
         </article>
         <article id="realsim">
           <h3>RealSim</h3>
@@ -129,17 +142,6 @@
           <p>I worked on the offer setup and redemption flow. Opiske records what students actually saved once the restaurant confirms the bill. We’ve started working with restaurant clients.</p>
           <figure class="project-photo software phone-preview"><img src="assets/opiske.webp" width="430" height="850" loading="lazy" alt="Opiske mobile home screen showing categories and offers labeled Preview"><figcaption>Opiske’s guest view with sample offers</figcaption></figure>
           <a class="external" href="https://opiske.vercel.app/">Visit Opiske <svg><use href="#up"/></svg></a>
-        </article>
-        <article id="handoff">
-          <h3>Two robots, one box</h3>
-          <small>MuJoCo · Cooperative robotics</small>
-          <p>I trained a cart to collect a box. It passed every solo test. Then I had a second robot deliver the box, and the cart failed all 144 handoffs. Most of the time it reached the box too early.</p>
-          <figure class="results">
-            <div>Trained alone <b>0 / 144</b></div><meter min="0" max="144" value="0">0</meter>
-            <div>Trained together <b>138 / 144</b></div><meter min="0" max="144" value="138">138</meter>
-            <figcaption>Successful simulated handoffs across three training seeds</figcaption>
-          </figure>
-          <p>When I trained the cart with the other robot present, it completed 138 handoffs. The part I found most interesting was how little code it took to match that result. A rule that waited for the box to be ready passed the same 46 of 48 cases as each trained cart.</p>
         </article>
         <article id="robotics-week">
           <h3>Helsinki Robotics Week</h3>
@@ -189,25 +191,6 @@
         </article>
       </div>
     </div>
-  </div>
-</section>
-<section id="lab" tabindex="-1">
-  <div class="wrap">
-  <article class="featured">
-    <div class="bench" hidden>
-      <canvas id="replay" width="600" height="500" aria-label="Recorded SO-101 simulation moving an orange cube into a blue bin"></canvas>
-      <div id="axes"></div>
-      <button id="pick">Pause replay</button>
-    </div>
-    <div class="projectText">
-      <p class="eyebrow">RealSim · MuJoCo replay</p>
-      <h2>SO-101</h2>
-      <p>Watch the orange cube as the gripper closes. It shifts sideways before it clears the table. I can go back through the run frame by frame to see where the fingers made contact.</p>
-      <label for="reach">Replay <output for="reach" id="readout"></output></label>
-      <input id="reach" type="range" min="0" max="175" value="0" step="1">
-      <p class="caption">Recorded joint angles and cube position in simulation. <a href="#so101">How I trained the arm</a></p>
-    </div>
-  </article>
   </div>
 </section>
 <footer id="contact" tabindex="-1">

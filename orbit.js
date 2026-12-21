@@ -1,24 +1,29 @@
 // Fictional lunar scene. The shot and the flight own independent timers.
-export function orbit(canvas, sound, onHit, onState) {
+export function orbit(canvas, sound, onState) {
   const ctx = canvas.getContext('2d');
   const rocket = new Image();
 
   rocket.src = 'assets/rocket.webp';
 
-  const shotDuration = .56;
+  const robot=new Image();
+  robot.src='assets/g1.webp';
+  // Orthographic position of the light on the G1 wrist in each rendered pose.
+  const tip=[[0.5987,0.5449],[0.5834,0.5392],[0.5683,0.533],[0.5533,0.5263],[0.5386,0.5191],[0.5241,0.5114],[0.5099,0.5033],[0.496,0.4947],[0.4825,0.4858],[0.4693,0.4764],[0.4565,0.4666],[0.4442,0.4565],[0.4324,0.4461],[0.421,0.4353],[0.4102,0.4242],[0.3999,0.4129],[0.3902,0.4013],[0.381,0.3894],[0.3725,0.3774],[0.3646,0.3652],[0.3574,0.3528],[0.3509,0.3403],[0.345,0.3278],[0.3398,0.3151],[0.3354,0.3024],[0.3316,0.2896],[0.3286,0.2769],[0.3263,0.2642],[0.3248,0.2515],[0.324,0.239],[0.324,0.2265],[0.3247,0.2142],[0.3261,0.202],[0.3283,0.19],[0.3313,0.1782],[0.3349,0.1666],[0.3393,0.1553],[0.3443,0.1443],[0.3501,0.1335],[0.3565,0.1231],[0.3636,0.113],[0.3714,0.1033],[0.3797,0.0939],[0.3887,0.0849],[0.3983,0.0763],[0.4084,0.0682],[0.419,0.0605],[0.4301,0.0532]];
+  let aim=7, lastHit=-5;
+  const shotDuration = .67;
   const flightDuration = 2.25;
   let seconds = 0, width, height, phone;
   let shot = null, launchAt = -.38, enemyAt = -1, nextShot = 1.95;
-  let impact = null, hits = 0;
+  let impact = null;
   const particles = [];
-  const stars = Array.from({length:230},()=>[Math.random(),Math.random(),Math.random()]);
+  const stars = Array.from({length:112},()=>[Math.random(),Math.random(),Math.random()]);
   let lastState = '';
 
   function size() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     phone = width <= 760;
-    const ratio = Math.min(devicePixelRatio,1.65);
+    const ratio = Math.min(devicePixelRatio,1.25);
     canvas.width = Math.max(1,Math.round(width*ratio));
     canvas.height = Math.max(1,Math.round(height*ratio));
     ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -27,8 +32,8 @@ export function orbit(canvas, sound, onHit, onState) {
   function target() {
     const travel=Math.max(0,1-(seconds-enemyAt)/.67);
     return {
-      x:width*(phone?.23:.535)+Math.sin(seconds*1.78)*width*(phone?.088:.052)+travel*width*.12,
-      y:height*(phone?.26:.245)+Math.cos(seconds*3)*height*.054-travel**2*height*.28
+      x:width*(phone?.19:.527)+Math.sin(seconds*1.78)*width*(phone?.061:.041)+travel*width*.12,
+      y:height*(phone?.27:.277)+Math.cos(seconds*3)*height*.108-travel**2*height*.28
     }
   }
   function glow(x,y,r,color) {
@@ -72,10 +77,10 @@ export function orbit(canvas, sound, onHit, onState) {
     if(lastState!==key){lastState=key;onState({firing,flying})}
   }
   function shoot(){
-    if(shot || impact && seconds-impact.start<.72)return false;
+    if(!robot.naturalWidth || shot || impact && seconds-impact.start<.72)return false;
     const point=target();
     shot={start:seconds,x:point.x/width,y:point.y/height};
-    nextShot=seconds+4.9;
+    nextShot=seconds+4.5;
     sound('zap');updateControls();return true;
   }
   function launch(){
@@ -89,7 +94,7 @@ export function orbit(canvas, sound, onHit, onState) {
       particles.push({x:x/width,y:y/height,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-18,
         age:0,life:.4+Math.random()*.78,hot:i%3===0});
     }
-    sound('hit');onHit(++hits)
+    sound('hit')
   }
   function renderRocket(elapsed){
     const progress=Math.min(1,elapsed/flightDuration);
@@ -147,27 +152,45 @@ export function orbit(canvas, sound, onHit, onState) {
       glow(x,y,6,'#cbfaff');
     }
     ctx.globalAlpha=1;
-    // A separate laser emplacement keeps the science replay untouched.
-    const origin={x:width*(phone?.13:.48),y:height*.82};
-    const {x:ox,y:oy}=origin;
-    const scale=phone?.67:1;
-    stroke(ox-22*scale,oy+17*scale,ox+22*scale,oy+17*scale,8,'#27304c');
-    stroke(ox,oy+15*scale,ox,oy,17*scale,'#566886');
-    glow(ox,oy,14,'#70eeff');
-    ctx.fillStyle='#c7ffff';ctx.beginPath();ctx.arc(ox,oy,4,0,Math.PI*2);ctx.fill();
     const appearance=target();
+    const targetX=shot?shot.x*width:appearance.x,targetY=shot?shot.y*height:appearance.y;
+    const h=Math.min(height*(phone?.94:.81),width*(phone?1.04:.65)),w=h*.75;
+    const x=width*(phone?.607:.754)-w*.5,y=height*.89-h*.916;
+    const shoulderX=x+w*.67,shoulderY=y+h*.31;
+    const angle=Math.atan2(shoulderY-targetY,Math.max(5,shoulderX-targetX));
+    const tracking=Math.max(10,Math.min(45,25+angle*21));
+    const desired=seconds-lastHit<.81?3:tracking;
+    aim+=Math.sign(desired-aim)*Math.min(Math.abs(desired-aim),dt*(shot?112:48));
+    const pose=Math.round(aim);
+    const origin={x:x+w*tip[pose][0],y:y+h*tip[pose][1]};
+    const deck=y+h*.912;
+    ctx.fillStyle='#0c1027';ctx.beginPath();
+    ctx.ellipse(x+.57*w,deck,w*.365,h*.032,0,0,2*Math.PI);ctx.fill();
+    stroke(x+w*.27,deck+h*.018,x+w*.87,deck+h*.018,1,'#707ba8');
+    if(robot.naturalWidth){
+      ctx.drawImage(robot,(pose%8)*480,(pose>>3)*640,480,640,x,y,w,h);
+      glow(origin.x,origin.y,h*.032,shot?'#45ffff':'#46d5ff99');
+    }
+    // The incoming sweep converges on the robot before the countershot.
+    const lock=nextShot-seconds;
+    if(!shot&&lock<1.4&&lock>0){
+      const cy=shoulderY+lock*h*.145;
+      ctx.setLineDash([6,6]);
+      stroke(targetX,targetY,shoulderX,cy,1,'#ff926bb0');
+      ctx.setLineDash([]);glow(shoulderX,cy,11,'#ff6f38')
+    }
     if(!impact||seconds-impact.start>.72)drawDrone(shot?shot.x*width:appearance.x,shot?shot.y*height:appearance.y);
     if(!shot && seconds>=nextShot)shoot();
     if(shot){
       const elapsed=seconds-shot.start;
-      const progress=Math.min(elapsed/shotDuration,1);
+      const progress=Math.max(0,Math.min((elapsed-.29)/(shotDuration-.29),1));
       const x=origin.x+(shot.x*width-origin.x)*progress, y=origin.y+(shot.y*height-origin.y)*progress;
       glow(origin.x,origin.y,24,'#71fbffcf');
       ctx.lineCap='round';
       stroke(origin.x,origin.y,x,y,8,'#56b5ff57');
       stroke(origin.x,origin.y,x,y,2,'#e1ffff');
       glow(x,y,18,'#72f8ffb8');
-      if(progress===1){burst(x,y);enemyAt=seconds+.16;shot=null}
+      if(progress===1){lastHit=seconds;burst(x,y);enemyAt=seconds+.16;shot=null}
     }
     if(impact){
       const age=seconds-impact.start;
@@ -191,7 +214,7 @@ export function orbit(canvas, sound, onHit, onState) {
 
   const observer=new ResizeObserver(size);
   observer.observe(canvas);
-  rocket.onload=()=>draw(0);
+  robot.onload=rocket.onload=()=>draw(0);
   size();
   return {draw,shoot,launch};
 }
