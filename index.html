@@ -9,14 +9,14 @@
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas — Robotics &amp; Electronics">
   <meta property="og:description" content="From teaching a simulated arm to pick up a block to modeling how body heat might power a sensor. Selected engineering work from Espoo, Finland.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/preview.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/orbit.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/manrope-700.woff2">
-  <link rel="stylesheet" href="site.css">
-  <noscript><style>.featured{display:block}.sky{background:#020810 url(assets/rocket.png) right 5% center/49% auto no-repeat}.earth{opacity:.6}@media(max-width:760px){.sky{background-position:center 15%;background-size:auto 45%}}</style></noscript>
-  <script type="module" src="main.js"></script>
+  <link rel="preload" href="assets/jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=orbit">
+  <noscript><style>#lab{display:none}header nav a[href="#lab"]{display:none}.project-list article{display:block!important}.bench{display:none}.featured{display:block}</style></noscript>
+  <script type="module" src="main.js?v=orbit"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,37 +26,66 @@
 </svg>
 <a href="#work" class="skip">Skip to projects</a>
 <main>
-<section class="hero" id="home" aria-label="Introduction">
-  <div class="sky" aria-hidden="true">
-    <img class="earth" fetchpriority="high" src="assets/earth.webp" alt="" width="1672" height="941">
-    <canvas id="space"></canvas>
-    <div id="ship"><canvas id="vehicle"></canvas></div>
+<header>
+  <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="46" height="32" alt=""></a>
+  <nav aria-label="Main"><a href="#about">Story</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
+  <div class="controls" hidden>
+    <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
+    <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg></button>
   </div>
-  <header>
-    <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="55" height="35" alt=""></a>
-    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <svg><use href="#up"/></svg></a></nav>
-    <div class="controls" hidden>
-      <button id="sound" aria-pressed="false" aria-label="Launch sound"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
-      <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg></button>
-    </div>
-  </header>
+</header>
+<section class="hero" id="home" aria-label="Introduction">
+  <div class="sky"><canvas id="space" aria-hidden="true"></canvas></div>
   <div class="intro">
     <div class="location"><span></span>Espoo, Finland <time></time></div>
-    <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas<b>.</b></span></h1>
-    <p>I build robots in simulation and design electronics at <strong>Aalto University.</strong></p>
+    <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
+    <p>I study at <strong>Aalto University</strong>. I teach robots to pick things up. This one prefers to blow things up.</p>
     <div class="actions">
-      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M8 14c2-6 6-11 14-12 0 8-6 13-12 14ZM9 11H3l5-5 5 .25M13 15v6l5-5-.3-5M6 16q-3 1-3.5 5.5Q7 21 8 18"/><circle cx="16" cy="8" r="1.5"/></svg><span>Launch rocket</span></button>
-      <a href="#work">View work <svg><use href="#down"/></svg></a>
+      <a href="#work">See my work <svg><use href="#down"/></svg></a>
+      <button id="fire" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Fire cannon</button>
     </div>
   </div>
   <div class="baseline">
-    <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub <svg><use href="#up"/></svg></a>
-    <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email <svg><use href="#up"/></svg></a>
-    <div class="telemetry" aria-hidden="true"><span>AA–01</span><em></em><span id="flight">In orbit</span></div>
+    <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
+    <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+    <span id="hits" hidden>Hits <b>00</b></span>
   </div>
 </section>
-<section id="work" class="wrap" tabindex="-1" aria-labelledby="workTitle">
-  <h2 id="workTitle">Selected work<b>.</b></h2>
+<section id="about" class="wrap story">
+  <div class="story-title">
+    <p class="eyebrow">Doha → Espoo</p>
+    <h2>How I<br>got here.</h2>
+    <div class="souvenir"><canvas id="pocket" width="196" height="112" aria-label="A pixel robot wandering between Doha and Espoo"></canvas></div>
+  </div>
+  <div class="prose">
+    <p>Hey, I’m Abdullah. In high school in Doha I built a little machine to pull water out of the air. Then I spent a lot of time thinking about humidity. Which, if you’ve ever been to Doha in the summer, is a funny thing to do voluntarily.</p>
+    <p>I tested the collector at different humidity levels and started wondering if the same idea could help cool buildings in Qatar. Eventually I had to sit down and work out how much energy it would take to dry the collector out again.</p>
+    <p>That question followed me into a much smaller project. I wanted to know whether body heat and movement could power a <a href="#sensor">pressure sensor inside the body</a>. The part that kept me busy was figuring out how long the radio had to sleep between transmissions.</p>
+    <p>I also started the coding club at school. We put on our first interschool hackathon. After moving to Finland, I got to compete in one myself. A teammate and I took <a href="#jury">second place at AaltoAI</a>.</p>
+    <p>Now I’m studying Digital Systems and Design at Aalto. My current rabbit hole is <a href="#lab">robotics</a>. I can teach a simulated arm to pick up a block. Move the block a few centimetres and things get interesting.</p>
+  </div>
+</section>
+<section id="work" tabindex="-1" aria-labelledby="workTitle">
+  <div class="wrap">
+    <div class="work-head"><h2 id="workTitle">Things I’ve built</h2><div class="arrows" hidden><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div></div>
+    <div class="project-layout">
+      <nav class="directory" aria-label="Projects" hidden></nav>
+      <div class="project-list" aria-live="polite">
+        <canvas hidden id="display" width="300" height="68" aria-hidden="true"></canvas>
+        <article id="training"><h3>Robot Training Ground</h3><small>MuJoCo · Robotics simulation</small>
+          <p>Picking up a block once makes a good demo. I wanted to know what happened on attempt two, with the block somewhere else.</p><p>I built a studio where you can demonstrate a task with a simulated SO-101 arm. It learns a sequence of movements from those examples. Then you can watch it try 12 placements you kept out of training.</p>
+          <a class="external" href="https://robot-training-ground.vercel.app/">Open the studio <svg><use href="#up"/></svg></a></article>
+        <article id="motor"><h3>CAN motor controller</h3><small>Embedded electronics</small><p>I started with a failure case. The motor is running, the cable carrying commands comes loose, and the motor still has power. I want the controller to know when to stop.</p><p>I picked an STM32 for the 12 V drive, worked out the current sensing circuit and sketched out the shutdown logic in C. Bench validation and the custom board are next.</p><a class="external" href="https://github.com/abdullah-EE/industrial-can-sensor-node">Explore the design <svg><use href="#up"/></svg></a></article>
+        <article id="sensor"><h3>Can body heat power a sensor?</h3><small>Energy harvesting</small><p>One burst from a radio can use up energy that took a sensor much longer to collect. I wanted to know how long an implantable pressure sensor would have to wait between readings.</p><p>I modeled heat and motion harvesting in Python and used LTspice to study storage and leakage between bursts. The result is a feasibility study. The key variable is how often the radio wakes up.</p><a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device">Read the models <svg><use href="#up"/></svg></a></article>
+        <article id="jury"><h3>JuryAI</h3><small>2nd place · AaltoAI hackathon</small><p>A loan model turns someone down. What would it take to challenge that decision? At AaltoAI’s 2026 Data Sovereignty & Responsible AI Hackathon, a teammate and I built a review process that keeps conflicting evidence visible.</p><p>Specialist agents examine the evidence independently and test what would change the outcome. A human reviewer sees where they disagree and makes the final call. We placed second overall.</p><a class="external" href="https://github.com/abdullah-EE/JuryAI">View JuryAI <svg><use href="#up"/></svg></a></article>
+        <article id="mergero"><h3>Mergero</h3><small>Aaltoes hackathon</small><p>I pitched two prototypes in one weekend at the Aaltoes Prompt Marketing Hackathon. Mergero helps you decide which companies to investigate first. Python pulls together public information, Java ranks them, and a React interface lets you dig into the reasons behind each score.</p><p>The second was Prenew, a way to find European gaming and tech creators for outreach.</p><a class="external" href="https://prompt-marketing-1.vercel.app/">Open Mergero <svg><use href="#up"/></svg></a></article>
+        <article id="padel"><h3>974 Padel</h3><small>Mobile development</small><p>Finding a court is only half the problem when you need four people to play. I built a React Native prototype for players in Qatar to find courts, match with other players and set up challenges.</p><p>The prototype connects matches, tournaments and rankings so players can follow their progress across games.</p><a class="external" href="https://github.com/abdullah-EE/974-padel">Explore the prototype <svg><use href="#up"/></svg></a></article>
+        <article id="perfumes"><h3>974 Perfumes</h3><small>Commerce</small><p>The orders already happened over WhatsApp. I designed a storefront where customers coming from social media could browse fragrances and carry their choice straight into that conversation.</p><p>I built the responsive frontend with React and Vite for a fragrance brand in Qatar.</p><a class="external" href="https://github.com/abdullah-EE/974-perfumes-storefront">View the storefront code <svg><use href="#up"/></svg></a></article>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="lab" class="wrap">
   <article class="featured">
     <div class="bench" hidden>
       <svg class="rig" viewBox="0 0 600 405" role="img" aria-label="Interactive illustration of a two-link robot arm moving a block between two stations">
@@ -83,11 +112,11 @@
         </defs>
         <rect width="600" height="405" fill="url(#grid)" stroke="none"/>
         <g stroke="#6997b5" stroke-width="1"><path d="M18 22h10m-5-5v10M572 22h10m-5-5v10M18 383h10m-5-5v10M572 383h10m-5-5v10M50 352H550"/>
-        <path d="M315 340V224H510V340" stroke-dasharray="4 7" opacity=".65"/>
-        <path d="M273 351h84m111 0h84" stroke="#6fdbff" stroke-width="3"/>
+        <path d="M315 340V224H510V340" id="trace" stroke-dasharray="4 7" opacity=".65"/>
+        <path id="pads" d="M273 351h84m111 0h84" stroke="#6fdbff" stroke-width="3"/>
         </g>
         <g fill="#87b8d6" font-family="monospace" font-size="14" text-anchor="middle" stroke="none">
-          <text x="315" y="376">A</text><text x="510" y="376">B</text>
+          <text x="315" y="376">A</text><text id="padB" x="510" y="376">B</text>
         </g>
         <g stroke="url(#edge)" stroke-width="1.6">
           <path d="M119 348V334L144 325 159 264H201L216 325 241 334V348Z" fill="url(#steel)"/>
@@ -107,57 +136,19 @@
       <span class="reader" role="status" id="picked"></span>
     </div>
     <div class="projectText">
-      <p class="tag">Robotics simulation</p>
-      <h3>Robot Training Ground</h3>
-      <p>Can a robot pick up a block when you move it a few centimetres from where it learned the task?</p>
-      <p>I built a studio for that experiment. Record demonstrations with a simulated SO-101 arm, fit a policy, then replay it on 12 placements it hasn’t seen. The arm and its surroundings run entirely in MuJoCo.</p>
-      <a class="external" href="https://robot-training-ground.vercel.app/">Open the studio <svg><use href="#up"/></svg></a>
+      <p class="eyebrow">The lab</p>
+      <h2>Give it a hand.</h2>
+      <p>This arm only has two joints. Pick a target and it works backwards from the tip of the gripper to figure out where the elbow should go.</p>
+      <p>Try moving the landing pad. See how far you can get the arm to stretch.</p>
+      <label for="reach">Landing pad B <output for="reach">510</output></label>
+      <input id="reach" type="range" min="405" max="517" value="510" step="1">
+      <p class="caption">This is a 2D illustration. For the physics simulation, <a href="https://robot-training-ground.vercel.app/">open Training Ground ↗</a></p>
     </div>
   </article>
-  <div class="index">
-    <details id="motor">
-      <summary><span>CAN motor controller</span><small>Embedded electronics</small><i aria-hidden="true"></i></summary>
-      <div class="detail"><p>What happens when a motor stops receiving commands but still has power? I designed the fault logic for a 12 V controller around that question. An STM32 monitors current, voltage, temperature and the CAN connection so it can shut down the drive when a fault occurs.</p><p>I’ve mapped out the power stage, chosen components and written the firmware scaffold in C. Bench validation and the custom board are next.</p><a class="external" href="https://github.com/abdullah-EE/industrial-can-sensor-node">Explore the design <svg><use href="#up"/></svg></a></div>
-    </details>
-    <details id="sensor">
-      <summary><span>Can body heat power a sensor?</span><small>Energy harvesting</small><i aria-hidden="true"></i></summary>
-      <div class="detail"><p>A radio can use more power in a short burst than a tiny sensor harvests over many seconds. I wanted to know how long an implantable pressure sensor would have to wait between readings.</p><p>I modeled heat and motion harvesting in Python and used LTspice to study storage and leakage between bursts. The result is a feasibility study. The key variable is how often the radio wakes up.</p><a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device">Read the models <svg><use href="#up"/></svg></a></div>
-    </details>
-    <details id="jury">
-      <summary><span>JuryAI</span><small>2nd place · AaltoAI hackathon</small><i aria-hidden="true"></i></summary>
-      <div class="detail"><p>A loan model turns someone down. What would it take to challenge that decision? At AaltoAI’s 2026 Data Sovereignty & Responsible AI Hackathon, a teammate and I built a review process that keeps conflicting evidence visible.</p><p>Specialist agents examine the evidence independently and test what would change the outcome. A human reviewer sees where they disagree and makes the final call. We placed second overall.</p><a class="external" href="https://github.com/abdullah-EE/JuryAI">View JuryAI <svg><use href="#up"/></svg></a></div>
-    </details>
-    <details id="mergero">
-      <summary><span>Mergero</span><small>Aaltoes hackathon</small><i aria-hidden="true"></i></summary>
-      <div class="detail"><p>How do you decide which company to investigate first? At the Aaltoes Prompt Marketing Hackathon, I built a tool that gathers public signals in Python, scores companies in Java and lets you inspect the ranking in React.</p><p>That weekend I also built and pitched Prenew, a way to find European gaming and tech creators for outreach.</p><a class="external" href="https://prompt-marketing-1.vercel.app/">Open Mergero <svg><use href="#up"/></svg></a></div>
-    </details>
-    <details id="padel">
-      <summary><span>974 Padel</span><small>Mobile development</small><i aria-hidden="true"></i></summary>
-      <div class="detail"><p>Finding a court is only half the problem when you need four people to play. I built a React Native prototype for players in Qatar to find courts, match with other players and set up challenges.</p><p>The prototype connects matches, tournaments and rankings so players can follow their progress across games.</p><a class="external" href="https://github.com/abdullah-EE/974-padel">Explore the prototype <svg><use href="#up"/></svg></a></div>
-    </details>
-    <details id="perfumes">
-      <summary><span>974 Perfumes</span><small>Commerce</small><i aria-hidden="true"></i></summary>
-      <div class="detail"><p>The orders already happened over WhatsApp. I designed a storefront where customers coming from social media could browse fragrances and carry their choice straight into that conversation.</p><p>I built the responsive frontend with React and Vite for a fragrance brand in Qatar.</p><a class="external" href="https://github.com/abdullah-EE/974-perfumes-storefront">View the storefront code <svg><use href="#up"/></svg></a></div>
-    </details>
-  </div>
-</section>
-<section id="about" class="wrap bio">
-  <div><h2>About me<b>.</b></h2>
-    <div class="route" aria-hidden="true">
-      <svg viewBox="0 0 340 105"><path d="M9 91Q139-32 328 31" stroke="#5bcfff" stroke-dasharray="2 6"/><circle cx="9" cy="91" r="4"/><circle cx="328" cy="31" r="4"/></svg>
-      <span>Doha</span><span>Espoo</span>
-    </div>
-  </div>
-  <div>
-    <p class="big">In Doha, I tried to pull water out of the air. In Espoo, I’m teaching a simulated robot to pick up a block.</p>
-    <p>I built a small water collector and tested it at different humidity levels. That led me to study whether the same idea could help cool buildings in Qatar, and how much energy it would take.</p>
-    <p>At school I started the MIS Coding Club, organized our first interschool hackathon and taught an SAT prep course to about 30 students.</p>
-    <p>Now I study Digital Systems and Design at Aalto University in Finland. I’m especially interested in the moment a program has to deal with a real sensor, a noisy signal or a motor that stalls.</p>
-  </div>
 </section>
 <footer id="contact">
   <div class="wrap">
-    <h2>Let’s talk<b>.</b></h2>
+    <h2>Say hello.</h2>
     <a class="email" href="mailto:abdullahhaydar75@gmail.com">abdullahhaydar75@gmail.com <svg><use href="#up"/></svg></a>
     <div class="end"><span>© Abdullah Al Abbas</span>
       <a href="https://github.com/abdullah-EE">GitHub <svg><use href="#up"/></svg></a>

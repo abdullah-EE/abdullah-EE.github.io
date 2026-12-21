@@ -2,19 +2,17 @@
 
 [Visit the portfolio](https://abdullah-ee.github.io/)
 
-My engineering projects and research in robotics, electronics and energy harvesting. Launch the rocket to explore the work, or jump straight to a project such as [JuryAI](https://abdullah-ee.github.io/#jury).
+Robots, circuits, and a trip from Doha to Espoo. Tap the sky or fire the cannon with Space. The robot defends itself while you read.
 
-## Run locally
+## Local preview
 
-Serve this directory over HTTP, for example with `python -m http.server 8000`, then open [localhost](http://localhost:8000/). There is no build step. GitHub Pages serves the root of `main`.
+Run `python -m http.server 8000` from this directory, then visit [localhost](http://localhost:8000/). GitHub Pages serves the root of `main`. There is no build step.
 
-## How it works
+## Inside
 
-- `index.html` contains the portfolio and the inline SVG arm. Each project uses a native disclosure with a shareable fragment.
-- `main.js` coordinates canvas particles, synthesized launch audio, individually animated letters and a two-link inverse kinematics illustration. The linked Robot Training Ground studio runs the actual MuJoCo simulation.
-- `vehicle.js` builds the AA–01 model with Three.js. Devices without WebGL use a raster render of the same model.
-- `site.css` defines the responsive layout. The motion control and system preference can disable animation. Audio starts off.
+- `index.html` contains the story, project descriptions and SVG arm. Each project has a permanent link, for instance [JuryAI](https://abdullah-ee.github.io/#jury).
+- `orbit.js` draws a low-resolution canvas scene with an articulated mech, rockets, drones, bolts and debris. `scenes.js` draws a different loop for each project.
+- `main.js` drives the shared animation clock, text effects, synthesized sound, project navigation and two-link inverse kinematics illustration. The full MuJoCo simulation is in the [training studio](https://robot-training-ground.vercel.app/).
+- `site.css` handles responsive layout. The pause control and system motion preference can stop autoplay. Sound is opt-in.
 
-## Credits
-
-[Three.js](https://threejs.org/) r187 is distributed under the [MIT license](vendor/LICENSE). [Manrope](https://fonts.google.com/specimen/Manrope) uses the [SIL Open Font License](assets/OFL.txt). Latin WOFF2 files are from Fontsource. The orbital backdrop was generated for this site.
+[Manrope](assets/OFL.txt) and [Jersey 10](assets/Jersey-OFL.txt) are distributed under the SIL Open Font License. Latin WOFF2 files come from Fontsource. The lunar background was generated for this site.
