@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090722">
-  <title>Abdullah Al Abbas — Robotics &amp; Electronics</title>
+  <title>Abdullah Al Abbas | Robotics and electronics</title>
   <meta name="description" content="I study Digital Systems and Design at Aalto University. Explore my robotics simulations, embedded electronics, and research into energy harvesting.">
   <link rel="canonical" href="https://abdullah-ee.github.io/">
-  <meta property="og:title" content="Abdullah Al Abbas — Robotics &amp; Electronics">
+  <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
   <meta property="og:description" content="From teaching a simulated arm to pick up a block to modeling how body heat might power a sensor. Selected engineering work from Espoo, Finland.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/workbench.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=flight3">
+  <link rel="stylesheet" href="site.css?v=orbit4">
   <noscript><style>#lab{display:none}header nav a[href="#lab"]{display:none}.project-list article{display:block!important}.bench{display:none}.featured{display:block}</style></noscript>
-  <script type="module" src="main.js?v=flight3"></script>
+  <script type="module" src="main.js?v=orbit4"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,7 +36,7 @@
 </header>
 <section class="hero" id="home" aria-label="Introduction">
   <div class="sky">
-    <div class="lunar-landscape" aria-hidden="true"></div>
+    <div class="lunar-landscape" aria-hidden="true"><canvas id="planet" width="180" height="180"></canvas></div>
     <div class="starlight" aria-hidden="true"></div>
     <div class="scene-poster" aria-hidden="true"></div>
     <canvas id="space" aria-hidden="true"></canvas>
@@ -45,11 +45,11 @@
   <div class="intro">
     <div class="location"><span></span>Espoo, Finland <time></time></div>
     <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
-    <p>I study at <strong>Aalto University</strong>. I teach robots to pick things up. This one prefers to blow things up.</p>
+    <p>I study engineering at <strong>Aalto University</strong>. I work on robot simulation, electronics and Opiske, a student deals app.</p>
     <div class="actions">
       <a href="#work">See my work <svg><use href="#down"/></svg></a>
-      <button id="fire" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Fire cannon</button>
-      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg>Launch rocket</button>
+      <button id="fire" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Fire cannon</span></button>
+      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Launch rocket</span></button>
     </div>
   </div>
   <div class="baseline">
@@ -67,9 +67,9 @@
       </figure>
       <div class="prose">
         <h2>About me.</h2>
-        <p class="lead">At Junction, I almost gave up on a robot arm. I went to the sauna, came back, and kept working until six in the morning.</p>
-        <p>When the arm finally ran on its own, I was already thinking about the next thing I wanted it to do. I’ve had that same feeling after winning national wrestling tournaments. A good result usually makes me want another go.</p>
-        <p>I study Digital Systems and Design at Aalto University. I like throwing myself into things I barely understand and asking the questions that feel too obvious to ask. Robotics and AI made me wonder how often we ask software to fix something that could be solved in the circuit or even in the material itself. Working on memristors through the University of Turku’s OCEANAut project has given me a way to explore that.</p>
+        <p class="lead">Over the past year I’ve spent my time on national wrestling tournaments, AI applications, autonomous robots and semiconductors. I’m still in my first year at Aalto.</p>
+        <p>At Junction I nearly gave up after we kept failing to get our robot arm working. I took a break at the sauna, came back, and worked until six in the morning. When the arm finally ran on its own, I was already thinking about what we could do better.</p>
+        <p>I like getting into things I know very little about. Sometimes I ask questions that probably sound stupid to someone who’s studied the subject for years. Those are usually the ones I want to follow. Robotics made me wonder how many of the problems we try to fix in software could be solved in hardware or in the material itself. Working on <a href="#memristors">memristors</a> through the University of Turku’s OCEANAut project has given me another way to think about that.</p>
       </div>
     </div>
     <div class="photo-spread">
@@ -85,7 +85,7 @@
     <div class="about-closing">
       <div class="prose">
         <h3>On the mat.</h3>
-        <p>Wrestling taught me how to go back over a loss and figure out what I could change for the next match. I bring that habit to the lab too. What changed between the run that worked and the one right before it?</p>
+        <p>I’ve always been competitive. Winning national wrestling tournaments made me think about how I train after a good result. I want to get to a point where I can hold my own with people doing their PhDs at places like ETH Zurich. I know how much catching up that takes.</p>
       </div>
       <div class="sport-photos">
         <figure><a href="assets/photos/on-the-mat.webp"><img src="assets/photos/on-the-mat.webp" width="491" height="780" loading="lazy" alt="A referee raising Abdullah’s hand after a wrestling match"></a></figure>
@@ -94,7 +94,7 @@
       <figure class="stage-photo"><a href="assets/photos/on-stage.webp"><img src="assets/photos/on-stage.webp" width="1280" height="854" loading="lazy" alt="Abdullah speaking on stage in a suit and red tie"></a><figcaption>Presenting in Finland</figcaption></figure>
       <div class="prose campus">
         <h3>Around Aalto.</h3>
-        <p>A teammate and I took <a href="#jury">second place with JuryAI</a>. My hackathon work also earned a cash prize in IBM’s AI Governance competition. I’ve also helped organise Helsinki Robotics Week, worked with AaltoAI, and become the Founder School ambassador for ELEC. A lot of the people I build with now are people I met through those communities.</p>
+        <p>I like being part of the student community at Aalto. Helping organise <a href="#robotics-week">Helsinki Robotics Week</a>, working with AaltoAI, and becoming the Founder School ambassador for ELEC have introduced me to people I probably wouldn’t have met otherwise. I’ve learned a lot from them, and I like getting other students into those rooms too.</p>
       </div>
     </div>
   </div>
@@ -105,16 +105,77 @@
     <div class="project-layout">
       <nav class="directory" aria-label="Projects" hidden></nav>
       <div class="project-list" aria-live="polite">
-        <canvas hidden id="display" width="300" height="68" aria-hidden="true"></canvas>
-        <article id="training"><h3>Robot Training Ground</h3><small>MuJoCo · Robotics simulation</small>
-          <p>Picking up a block once makes a good demo. I wanted to know what happened on attempt two, with the block somewhere else.</p><p>I built a studio where you can demonstrate a task with a simulated SO-101 arm. It learns a sequence of movements from those examples. Then you can watch it try 12 placements you kept out of training.</p>
-          <a class="external" href="https://robot-training-ground.vercel.app/">Open the studio <svg><use href="#up"/></svg></a></article>
-        <article id="motor"><h3>CAN motor controller</h3><small>Embedded electronics</small><p>I started with a failure case. The motor is running, the cable carrying commands comes loose, and the motor still has power. I want the controller to know when to stop.</p><p>I picked an STM32 for the 12 V drive, worked out the current sensing circuit and sketched out the shutdown logic in C. Bench validation and the custom board are next.</p><a class="external" href="https://github.com/abdullah-EE/industrial-can-sensor-node">Explore the design <svg><use href="#up"/></svg></a></article>
-        <article id="sensor"><h3>Can body heat power a sensor?</h3><small>Energy harvesting</small><p>One burst from a radio can use up energy that took a sensor much longer to collect. I wanted to know how long an implantable pressure sensor would have to wait between readings.</p><p>I modeled heat and motion harvesting in Python and used LTspice to study storage and leakage between bursts. The result is a feasibility study. The key variable is how often the radio wakes up.</p><a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device">Read the models <svg><use href="#up"/></svg></a></article>
-        <article id="jury"><h3>JuryAI</h3><small>2nd place · AaltoAI hackathon</small><p>A loan model turns someone down. What would it take to challenge that decision? At AaltoAI’s 2026 Data Sovereignty & Responsible AI Hackathon, a teammate and I built a review process that keeps conflicting evidence visible.</p><p>Specialist agents examine the evidence independently and test what would change the outcome. A human reviewer sees where they disagree and makes the final call. We placed second overall.</p><figure class="project-photo"><a href="assets/photos/juryai-demo.webp"><img src="assets/photos/juryai-demo.webp" width="1280" height="853" loading="lazy" alt="Abdullah and a teammate presenting JuryAI with the decision review screen behind them"></a><figcaption>Presenting JuryAI at Aalto</figcaption></figure><a class="external" href="https://github.com/abdullah-EE/JuryAI">View JuryAI <svg><use href="#up"/></svg></a></article>
-        <article id="mergero"><h3>Mergero</h3><small>Aaltoes hackathon</small><p>I pitched two prototypes in one weekend at the Aaltoes Prompt Marketing Hackathon. Mergero helps you decide which companies to investigate first. Python pulls together public information, Java ranks them, and a React interface lets you dig into the reasons behind each score.</p><p>The second was Prenew, a way to find European gaming and tech creators for outreach.</p><a class="external" href="https://prompt-marketing-1.vercel.app/">Open Mergero <svg><use href="#up"/></svg></a></article>
-        <article id="padel"><h3>974 Padel</h3><small>Mobile development</small><p>Finding a court is only half the problem when you need four people to play. I built a React Native prototype for players in Qatar to find courts, match with other players and set up challenges.</p><p>The prototype connects matches, tournaments and rankings so players can follow their progress across games.</p><a class="external" href="https://github.com/abdullah-EE/974-padel">Explore the prototype <svg><use href="#up"/></svg></a></article>
-        <article id="perfumes"><h3>974 Perfumes</h3><small>Commerce</small><p>The orders already happened over WhatsApp. I designed a storefront where customers coming from social media could browse fragrances and carry their choice straight into that conversation.</p><p>I built the responsive frontend with React and Vite for a fragrance brand in Qatar.</p><a class="external" href="https://github.com/abdullah-EE/974-perfumes-storefront">View the storefront code <svg><use href="#up"/></svg></a></article>
+        <article id="realsim">
+          <h3>RealSim</h3>
+          <small>Current project · Robot simulation</small>
+          <p>A robot can get through a course once and still fail as soon as you move a box. I’m building RealSim so I can change the course, repeat the trial, and see exactly where the robot’s behavior diverges.</p>
+          <p>I’ve built workflows for rover recovery, drone flight replay, and contact experiments with a simulated Unitree G1. The flight workspace compares planned paths with PX4 recordings. The rover workspace preserves layouts and trial results so the same case can be run again.</p>
+          <figure class="project-photo software"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt="RealSim showing a simulated Unitree G1 beside a drum and the task settings"><figcaption>Setting up a contact trial in the Unitree G1 simulator</figcaption></figure>
+
+        </article>
+        <article id="opiske">
+          <h3>Opiske</h3>
+          <small>Student discounts · Restaurant pilot</small>
+          <p>I’m working on Opiske with restaurants that want to reach students. Students can find offers nearby and redeem them in person. Staff confirm the discount on the student’s phone with a restaurant PIN.</p>
+          <p>I worked on the offer setup and redemption flow. Opiske records what students actually saved once the restaurant confirms the bill. We’ve started working with restaurant clients.</p>
+          <figure class="project-photo software phone-preview"><img src="assets/opiske.webp" width="430" height="850" loading="lazy" alt="Opiske mobile home screen showing categories and offers labeled Preview"><figcaption>Opiske’s guest view with sample offers</figcaption></figure>
+          <a class="external" href="https://opiske.vercel.app/">Visit Opiske <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="robotics-week">
+          <h3>Helsinki Robotics Week</h3>
+          <small>Event website · 2026</small>
+          <p>I helped organise Helsinki Robotics Week and worked on its event website. I wanted someone arriving for the first time to be able to find the programme without digging through separate announcements.</p>
+          <p>The site renders a Booster T1 as an animated point cloud sampled from the manufacturer’s CAD meshes. I worked on getting the model and motion to hold up on smaller screens.</p>
+
+        </article>
+        <article id="jury">
+          <h3>JuryAI</h3>
+          <small>Second place · AaltoAI hackathon</small>
+          <p>At the AaltoAI hackathon, a teammate and I built a prototype that lets a person challenge an automated lending decision. We showed how a reviewer could trace a rejected application back to the evidence and see where the reviewers disagreed.</p>
+          <p>The prototype runs separate reviews of the same case, records contradictory findings and leaves the final decision to a human. We placed second.</p>
+          <figure class="project-photo"><a href="assets/photos/juryai-demo.webp"><img src="assets/photos/juryai-demo.webp" width="1280" height="853" loading="lazy" alt="Abdullah and a teammate presenting JuryAI with the decision review screen behind them"></a><figcaption>Presenting JuryAI at Aalto</figcaption></figure><a class="external" href="https://github.com/abdullah-EE/JuryAI">View the code <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="motor">
+          <h3>CAN motor controller</h3>
+          <small>Embedded electronics · In progress</small>
+          <p>I’m designing a controller for a 12 V motor. I started by asking what it should do if it loses the CAN connection while the motor is still drawing current.</p>
+          <p>I selected an STM32, worked out the current-sensing circuit, and wrote the first version of the shutdown logic. I still need to validate the design on the bench before laying out a custom board.</p>
+          <a class="external" href="https://github.com/abdullah-EE/industrial-can-sensor-node">See the design <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="sensor">
+          <h3>Energy harvesting for a pressure sensor</h3>
+          <small>Independent feasibility study</small>
+          <p>I wanted to see how long an implantable pressure sensor would have to wait between readings if it could draw energy from heat and motion.</p>
+          <p>I compared candidate sources with Python models and used LTspice to estimate what the storage circuit loses while it waits. The study gave me a power budget for the sensing and transmission cycle.</p>
+          <a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device">Read the models <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="memristors">
+          <h3>Memristor research</h3>
+          <small>University of Turku · OCEANAut</small>
+          <p>I got involved in memristor research through the University of Turku’s OCEANAut project. I want to understand how a device with memory can change the way we design circuits and decide which jobs should be left to software.</p>
+
+        </article>
+        <article id="mergero">
+          <h3>Mergero</h3>
+          <small>Aaltoes Prompt Marketing Hackathon</small>
+          <p>At Aaltoes I built a prototype for sorting through companies when you have more leads than time to investigate. Python gathers public information, Java scores the companies, and the React interface lets you see why a company ranked where it did.</p>
+          <p>I also pitched Prenew that weekend. It was a separate prototype for finding gaming and tech creators in Europe.</p>
+          <a class="external" href="https://prompt-marketing-1.vercel.app/">Open Mergero <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="padel">
+          <h3>974 Padel</h3>
+          <small>Mobile prototype · Qatar</small>
+          <p>Finding a court was only one part of setting up a game. I built a React Native prototype that brings court discovery, finding players, and organising a match into one place.</p>
+          <p>I carried the results into challenges, rankings, and tournament views so players could see how they were doing across games.</p>
+          <a class="external" href="https://github.com/abdullah-EE/974-padel">Explore the prototype <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="perfumes">
+          <h3>974 Perfumes</h3>
+          <small>Storefront prototype · Qatar</small>
+          <p>The fragrance brand already took orders over WhatsApp. I built a mobile-friendly catalogue that lets customers browse first, then open a message with the perfume they chose.</p>
+          <p>That gave visitors arriving from social media a clear path from seeing a product to asking about it.</p>
+          <a class="external" href="https://github.com/abdullah-EE/974-perfumes-storefront">View the storefront code <svg><use href="#up"/></svg></a>
+        </article>
       </div>
     </div>
   </div>
@@ -177,7 +238,7 @@
       <p>Try moving the landing pad. See how far you can get the arm to stretch.</p>
       <label for="reach">Landing pad B <output for="reach">510</output></label>
       <input id="reach" type="range" min="405" max="517" value="510" step="1">
-      <p class="caption">This is a 2D illustration. For the physics simulation, <a href="https://robot-training-ground.vercel.app/">open Training Ground ↗</a></p>
+      <p class="caption">This is a 2D illustration. Read about my simulation work in <a href="#realsim">RealSim</a></p>
     </div>
   </article>
   </div>

@@ -1,5 +1,5 @@
-import {display} from './scenes.js';
-import {orbit} from './orbit.js?v=flight3';
+import {clouds} from './planet.js';
+import {orbit} from './orbit.js?v=orbit4';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,10 +91,17 @@ function fall(){
     el.animate([{transform:'translateY(0)'},{transform:'translateY(.23em) rotate(7deg)',color:'#72f6fe',offset:.36},{transform:'translateY(-.06em)',offset:.7},{transform:'none'}],{duration:460,delay:(15-i)*28})
   })
 }
-let hits=0,elapsed=0,last=0,visible=true,workVisible=false,manual=false;
-const engine=orbit($('#space'),play,()=>{
-  $('#hits b').textContent=String(++hits).padStart(2,'0');
-  if(manual||hits===1||hits%3===0){fall();manual=false}
+let elapsed=0,last=0,visible=true,manual=false;
+const animatePlanet=clouds($('#planet'));
+animatePlanet(0);
+const engine=orbit($('#space'),play,total=>{
+  $('#hits b').textContent=String(total).padStart(2,'0');
+  if(manual||total===1||total%3===0){fall();manual=false}
+},({firing,flying})=>{
+  $('#fire').setAttribute('aria-disabled',String(firing));
+  $('#launch').setAttribute('aria-disabled',String(flying));
+  $('#fire span').textContent=firing?'Recharging':'Fire cannon';
+  $('#launch span').textContent=flying?'In flight':'Launch rocket';
 });
 $('.sky').classList.add('scene-ready');
 $('#play-scene').onclick=()=>{
@@ -103,7 +110,7 @@ $('#play-scene').onclick=()=>{
 };
 function fire(){
   if(paused)enableMotion();
-  manual=true;engine.shoot(true)
+  if(engine.shoot())manual=true
 }
 $('#fire').onclick=fire;
 $('#launch').onclick=()=>{
@@ -116,18 +123,16 @@ document.addEventListener('keydown',e=>{
 });
 updatePause();
 const watch=new IntersectionObserver(entries=>{for(const e of entries){
-  if(e.target.id==='home')visible=e.isIntersecting;else workVisible=e.isIntersecting
+  if(e.target.id==='home')visible=e.isIntersecting
 }});
-watch.observe($('#work'));watch.observe($('#home'));
-const projectScene=display($('#display'));
+watch.observe($('#home'));
 function tick(now){
   requestAnimationFrame(tick);
-  if(paused||(!visible&&!workVisible)||document.hidden){last=now;return}
+  if(paused||!visible||document.hidden){last=now;return}
   if(now-last<30)return;
   const dt=Math.min(.1,(now-last)/1000);last=now;elapsed+=dt;
-  if(workVisible)projectScene(current,elapsed);
-  if(!visible)return;
   engine.draw(dt);
+  animatePlanet(elapsed);
   letters.forEach(([el,ch],i)=>{
     const p=elapsed%5.3-i*.045;
     const flash=(p>=0&&p<.13)||(p>.21&&p<.28);
@@ -157,19 +162,19 @@ function choose(i,store){
   $('#count').textContent=(current+1)+' / '+projects.length;
   const page=projects[current];
   $('#work').dataset.project=page.id;
-  projectScene(current,elapsed);
   if(store){history.replaceState(null,'','#'+page.id);play('blip')}
   if(!paused)page.animate([{opacity:.22,transform:'translateX(15px)'},{opacity:1,transform:'none'}],{duration:260})
 }
 function route(){
-  const i=projects.findIndex(p=>'#'+p.id===location.hash);
+  const hash=location.hash==='#training'?'#realsim':location.hash;
+  const i=projects.findIndex(p=>'#'+p.id===hash);
   if(i>=0){
     choose(i,false);
     $('#work').scrollIntoView({behavior:paused?'instant':'smooth'});
   }
 }
 choose(0,false);route();window.addEventListener('hashchange',route);
-document.querySelectorAll('.prose a').forEach(a=>a.onclick=e=>{
+document.querySelectorAll('.prose a,.caption a').forEach(a=>a.onclick=e=>{
   if(!projects.some(p=>'#'+p.id===a.hash))return;
   e.preventDefault();history.pushState(null,'',a.hash);route()
 });
