@@ -196,7 +196,11 @@ footer{--yellow:#ffe0a5}
 @media(max-width:760px){
 }
 
-.project-photo.software img{aspect-ratio:auto;object-fit:contain;border-radius:7px;border:1px solid #ffffff26}
+.project-photo.software img{object-fit:contain;border-radius:7px;border:1px solid #ffffff26}
+/* Keep the landing pad in place while lazy previews decode in WebKit. */
+#realsim .software img{aspect-ratio:1200/745}
+#opiske .software img{aspect-ratio:430/850}
+#mergero .software img{aspect-ratio:1360/850}
 .phone-preview{width:min(100%,300px)}
 .directory{position:sticky;top:90px}
 @media(max-width:760px){.directory{position:static}}
