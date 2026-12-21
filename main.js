@@ -1,5 +1,6 @@
-import {clouds} from './planet.js';
-import {orbit} from './orbit.js?v=orbit4';
+import {globe} from './globe.js';
+import {replay} from './replay.js';
+import {orbit} from './orbit.js?v=circuit7';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,7 +8,7 @@ const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',tim
 const updateClock=()=>$('time').textContent=clock.format(new Date());
 updateClock();setInterval(updateClock,15000);
 
-const tau=Math.PI*2, pause=$('#pause'),sound=$('#sound');
+const pause=$('#pause'),sound=$('#sound');
 let audio,volume,paused=motion.matches;
 function play(type){
   if(!audio||!volume.gain.value)return;
@@ -92,15 +93,15 @@ function fall(){
   })
 }
 let elapsed=0,last=0,visible=true,manual=false;
-const animatePlanet=clouds($('#planet'));
+const animatePlanet=globe($('#planet'));
 animatePlanet(0);
 const engine=orbit($('#space'),play,total=>{
   $('#hits b').textContent=String(total).padStart(2,'0');
-  if(manual||total===1||total%3===0){fall();manual=false}
+  if(!paused&&(manual||total===1||total%3===0)){fall();manual=false}
 },({firing,flying})=>{
   $('#fire').setAttribute('aria-disabled',String(firing));
   $('#launch').setAttribute('aria-disabled',String(flying));
-  $('#fire span').textContent=firing?'Recharging':'Fire cannon';
+  $('#fire span').textContent=firing?'Recharging':'Fire laser';
   $('#launch span').textContent=flying?'In flight':'Launch rocket';
 });
 $('.sky').classList.add('scene-ready');
@@ -206,51 +207,7 @@ addEventListener('scroll',()=>{
 addEventListener('resize',updateNav);
 updateNav();
 
-// A planar two-link illustration, independent of the linked MuJoCo studio.
-const pick=$('#pick');
-let station=0, moving=false;
-function pose(progress){
-  const curve=v=>(1-Math.cos(Math.PI*Math.max(0,Math.min(v,1))))/2;
-  const end=Number($('#reach').value);
-  const from=station?end:315, to=station?315:end;
-  const x=from+(to-from)*curve((progress-.36)/.31);
-  const lower=curve(progress/.2)-curve((progress-.26)/.13)+curve((progress-.64)/.12)-curve((progress-.82)/.18);
-  const grip=curve((progress-.19)/.07)-curve((progress-.76)/.06);
-  const y=164+115*lower,dx=x-180,dy=y-264;
-  const half=Math.acos(Math.min(1,Math.hypot(dx,dy)/360));
-  const base=Math.atan2(dy,dx)-half;
-  const set=(selector,x,y,a=0)=>$(selector).setAttribute('transform','translate('+x+' '+y+') rotate('+a*360/tau+')');
-  set('#shoulder',180,264,base);
-  set('#elbow',180+180*Math.cos(base),264+180*Math.sin(base),base+2*half);
-  set('#hand',x,y);set('#block',x,progress>.23&&progress<.79?y+70:349);
-  const opening=29-grip*8;
-  $('#fingers').setAttribute('d','M-'+opening+' 41v21M'+opening+' 41v21')
-}
-pose(0);
-pick.onclick=()=>{
-  if(moving)return;
-  moving=true;$('#reach').disabled=true;play('blip');
-  const begin=performance.now();
-  function move(now){
-    const p=paused?1:Math.min(1,(now-begin)/2350);
-    pose(p);
-    if(p<1){requestAnimationFrame(move);return}
-    station=1-station;$('#reach').disabled=false;play('blip');moving=false;
-    $('#picked').textContent='Block at '+(station?'B':'A');
-    const label='Move block to '+(station?'A':'B');
-    pick.querySelector('span').textContent=label;pick.setAttribute('aria-label',label)
-  }
-  requestAnimationFrame(move)
-};
-
-$('#reach').oninput=e=>{
-  const x=Number(e.target.value);
-  $('output').value=x;
-  $('#padB').setAttribute('x',x);
-  $('#trace').setAttribute('d','M315 340V224H'+x+'V340');
-  $('#pads').setAttribute('d','M273 351h84M'+(x-42)+' 351h84');
-  pose(0);
-};
+replay();
 
 const reveals=new IntersectionObserver(entries=>{
   for(const e of entries)if(e.isIntersecting){

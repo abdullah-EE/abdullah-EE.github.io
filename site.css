@@ -211,8 +211,6 @@ figcaption{font-size:13px;font-weight:700;margin-top:10px;color:#d6b9cd}
 #work[data-project="sensor"]{--project-glow:#4a2046;--project-accent:#ffc3d4}
 #work[data-project="jury"]{--project-glow:#47345d;--project-accent:#ead0ff}
 #work[data-project="mergero"]{--project-glow:#47333b;--project-accent:#ffd8a7}
-#work[data-project="padel"]{--project-glow:#174b45;--project-accent:#baffd1}
-#work[data-project="perfumes"]{--project-glow:#4b264a;--project-accent:#ffcbeb}
 .directory a[aria-current]{background:var(--project-accent)}
 .project-list small,.project-list .external{color:var(--project-accent)}
 #display{background:#09172e}
@@ -257,14 +255,6 @@ footer{--yellow:#ffe0a5}
   .actions a{grid-column:1/-1;justify-self:start}
 }
 
-/* Anchor the rotating atmosphere to the same proportions as the lunar plate. */
-.sky{container-type:size}
-.lunar-landscape{inset:auto;left:50%;top:50%;translate:-50% -50%;width:max(111cqw,197cqh);aspect-ratio:1672/941;background-size:100% 100%}
-#planet{position:absolute;left:59.5%;top:-24%;width:77%;height:auto;image-rendering:auto;mix-blend-mode:screen;mask-image:linear-gradient(153deg,#000 0 37%,transparent 39% 46%,#000 52%,transparent 74%);pointer-events:none}
-.scene-poster{background:none}
-.scene-poster:before,.scene-poster:after{content:"";position:absolute;background:50% 50%/contain no-repeat}
-.scene-poster:before{width:46%;height:62%;left:53%;top:21%;background-image:url(assets/mech.webp)}
-.scene-poster:after{width:11%;height:27%;right:4%;top:54%;background-image:url(assets/rocket.webp)}
 .actions button[aria-disabled="true"]{opacity:.63;cursor:default}
 #fire,#launch{min-width:122px;justify-content:flex-start}
 html[data-section] header{--nav-light:#a4e9ff;--nav-back:#100d2a}
@@ -272,9 +262,6 @@ html[data-section] header{--nav-light:#a4e9ff;--nav-back:#100d2a}
 #work{background:radial-gradient(ellipse at 94% 0,var(--project-glow,#1a3d65),transparent 58%),#120f2b}
 #lab{background:radial-gradient(ellipse at 4% 95%,#183646,transparent 69%),#110f28}
 @media(max-width:760px){
-  .lunar-landscape{left:36%}
-  .scene-poster:before{left:34%;top:15%;width:55%;height:64%}
-  .scene-poster:after{top:56%;width:13%;right:4%}
   #fire,#launch{min-width:102px}
 }
 

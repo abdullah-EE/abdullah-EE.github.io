@@ -1,0 +1,49 @@
+#space,canvas{image-rendering:auto}
+.starlight{inset:-10%}
+.sky{container-type:size;background:radial-gradient(ellipse at 78% 70%,#4c2ca0,transparent 55%),linear-gradient(155deg,#04051b,#0b093c 56%,#362370)}
+.lunar-landscape{inset:auto -7% -2% -7%;height:44%;background:url(assets/moon.webp) left bottom/183% 240%;mask-image:linear-gradient(transparent,#000 56%);animation:pan 10s ease-in-out infinite alternate}
+@keyframes pan{from{transform:translateX(-4%)}to{transform:translateX(5%)}}
+#planet{position:absolute;width:min(60cqw,93cqh);right:-17%;top:-20%;border-radius:50%;transform:rotate(-26deg);box-shadow:-6px -4px 13px #98e4ff,-13px -7px 52px #4684ff99,0 0 100px #602cff99;mask-image:linear-gradient(165deg,black 56%,transparent 90%)}
+#arm{position:absolute;width:min(48cqw,80cqh);left:71%;top:56%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 16px 24px #09083399)}
+.intro a[href="#lab"]{color:#92faff;text-decoration:underline;text-underline-offset:4px}
+.intro,.baseline{position:relative;z-index:4}
+.baseline{position:absolute}
+#play-scene{z-index:5}
+#replay{width:100%;display:block}
+#axes{color:#b4faff;font-size:clamp(12px,1.1vw,18px);font-variant-numeric:tabular-nums;margin:0 10px 22px}
+#readout{font-size:14px;color:#9ae2ff;font-variant-numeric:tabular-nums}
+.armshot{background:radial-gradient(ellipse at center,#25467b,transparent 75%);margin-bottom:24px}
+.armshot img{object-fit:contain;height:clamp(210px,24vw,360px)}
+.project-photo{margin-bottom:24px}
+.results,.flow,.memory{margin:24px 0;padding:6%;background:#080d22a8;border:1px solid #71d6ff40;border-radius:12px}
+.results div{display:flex;justify-content:space-between;font-size:.9em}
+.results meter{display:block;width:100%;height:22px;margin:6px 0 15px;accent-color:var(--mint)}
+.results b,.memory text{color:var(--mint);fill:var(--mint)}
+.flow div{display:grid;grid-template-columns:1fr 1fr;gap:28px;position:relative}
+.flow span{position:relative;padding:11px 4px;border:1px solid #65ecf6;border-radius:6px;text-align:center;font-size:clamp(13px,1.2vw,19px);background:#13223b;color:#e4fbff}
+.flow span:after{position:absolute;content:"↓";left:48%;top:100%;height:28px;color:var(--mint);line-height:28px}
+.flow span:nth-child(n+3){grid-column:1/-1}
+.flow span:last-child:after{display:none}
+#motor .flow div{grid-template-columns:1fr}
+.memory svg{display:block;width:100%}
+.pulse{stroke-dasharray:530 70;animation:signal 4s linear infinite;filter:drop-shadow(0 0 4px #47d9ff)}
+#about,#work,#lab,#contact{position:relative;isolation:isolate;overflow-x:clip}
+.traces{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:none;stroke:#5388c8;stroke-width:1.2;opacity:.7}
+.traces path{vector-effect:non-scaling-stroke}
+.current{stroke:var(--mint);stroke-width:2.3;stroke-dasharray:18 720;animation:signal 4.6s linear infinite;filter:drop-shadow(0 0 4px #35dcff)}
+@keyframes signal{to{stroke-dashoffset:-738}}
+h2,.about h3{position:relative;width:fit-content}
+.bus{display:block;position:absolute;bottom:-.28em;left:0;width:100%;height:.26em;fill:none;stroke:#579cc3;stroke-width:1.5;pointer-events:none}
+.bus .current{stroke-dasharray:40 329;animation-duration:3s}
+.bus circle{fill:var(--mint);stroke:none}
+h2{animation:charge 5.3s infinite}
+@keyframes charge{0%,7%,100%{text-shadow:0 0 24px #51c9ff38}2%,5%{color:#c4ffff;text-shadow:0 0 12px #23daff,0 0 33px #158aff}}
+@media(max-width:760px){
+ #planet{width:min(90cqw,115cqh);right:-19%;top:-31%}
+ #arm{width:min(84cqw,108cqh);left:49%;top:54%}
+ .lunar-landscape{background-size:183% 240%}
+ .traces{opacity:.48}
+ .projectText h2{margin-bottom:.6em}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){#planet{top:5%}#arm{top:50%}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-override) :is(.pulse,.current,h2){animation-play-state:paused}}

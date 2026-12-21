@@ -14,10 +14,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=orbit4">
+  <link rel="stylesheet" href="site.css?v=circuit7">
   <noscript><style>#lab{display:none}header nav a[href="#lab"]{display:none}.project-list article{display:block!important}.bench{display:none}.featured{display:block}</style></noscript>
-  <script type="module" src="main.js?v=orbit4"></script>
-</head>
+  <script type="module" src="main.js?v=circuit7"></script>
+<link rel=stylesheet href="electric.css"><script type=module src="circuits.js"></script></head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -36,19 +36,20 @@
 </header>
 <section class="hero" id="home" aria-label="Introduction">
   <div class="sky">
-    <div class="lunar-landscape" aria-hidden="true"><canvas id="planet" width="180" height="180"></canvas></div>
+    <div class="lunar-landscape" aria-hidden="true"></div>
+    <canvas id="planet" aria-hidden="true"></canvas>
     <div class="starlight" aria-hidden="true"></div>
-    <div class="scene-poster" aria-hidden="true"></div>
+    <canvas id="arm" width="600" height="500" aria-hidden="true"></canvas>
     <canvas id="space" aria-hidden="true"></canvas>
     <button id="play-scene" hidden><span aria-hidden="true">▶</span> Play animation</button>
   </div>
   <div class="intro">
     <div class="location"><span></span>Espoo, Finland <time></time></div>
     <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
-    <p>I study engineering at <strong>Aalto University</strong>. I work on robot simulation, electronics and Opiske, a student deals app.</p>
+    <p>I study Digital Systems and Design at <strong>Aalto University</strong>. The SO-101 arm you see here is replaying one of my <a href="#lab">simulation runs</a>.</p>
     <div class="actions">
       <a href="#work">See my work <svg><use href="#down"/></svg></a>
-      <button id="fire" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Fire cannon</span></button>
+      <button id="fire" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Fire laser</span></button>
       <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Launch rocket</span></button>
     </div>
   </div>
@@ -67,9 +68,9 @@
       </figure>
       <div class="prose">
         <h2>About me.</h2>
-        <p class="lead">Over the past year I’ve spent my time on national wrestling tournaments, AI applications, autonomous robots and semiconductors. I’m still in my first year at Aalto.</p>
+        <p class="lead">I’m still in my first year at Aalto. Over the past year I’ve won national wrestling tournaments, trained robots in simulation and got involved in semiconductor research. I like diving into things I know very little about.</p>
         <p>At Junction I nearly gave up after we kept failing to get our robot arm working. I took a break at the sauna, came back, and worked until six in the morning. When the arm finally ran on its own, I was already thinking about what we could do better.</p>
-        <p>I like getting into things I know very little about. Sometimes I ask questions that probably sound stupid to someone who’s studied the subject for years. Those are usually the ones I want to follow. Robotics made me wonder how many of the problems we try to fix in software could be solved in hardware or in the material itself. Working on <a href="#memristors">memristors</a> through the University of Turku’s OCEANAut project has given me another way to think about that.</p>
+        <p>Sometimes I ask questions that probably sound stupid to someone who’s studied the subject for years. Those are usually the ones I want to follow. Robotics made me wonder how many of the problems we try to fix in software could be solved in hardware or in the material itself. Working on <a href="#memristors">memristors</a> through the University of Turku’s OCEANAut project has given me another way to think about that.</p>
       </div>
     </div>
     <div class="photo-spread">
@@ -85,7 +86,7 @@
     <div class="about-closing">
       <div class="prose">
         <h3>On the mat.</h3>
-        <p>I’ve always been competitive. Winning national wrestling tournaments made me think about how I train after a good result. I want to get to a point where I can hold my own with people doing their PhDs at places like ETH Zurich. I know how much catching up that takes.</p>
+        <p>I’ve always been competitive. Even when I won a tournament, I’d come away thinking about what I could have done better. I felt exactly the same way at six in the morning at Junction. I want to be able to compete with the best in the world, whatever I’m working on.</p>
       </div>
       <div class="sport-photos">
         <figure><a href="assets/photos/on-the-mat.webp"><img src="assets/photos/on-the-mat.webp" width="491" height="780" loading="lazy" alt="A referee raising Abdullah’s hand after a wrestling match"></a></figure>
@@ -101,10 +102,18 @@
 </section>
 <section id="work" tabindex="-1" aria-labelledby="workTitle">
   <div class="wrap">
-    <div class="work-head"><h2 id="workTitle">Things I’ve built</h2><div class="arrows" hidden><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div></div>
+    <div class="work-head"><h2 id="workTitle">Selected work</h2><div class="arrows" hidden><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div></div>
     <div class="project-layout">
       <nav class="directory" aria-label="Projects" hidden></nav>
       <div class="project-list" aria-live="polite">
+        <article id="so101">
+          <h3>SO-101 pick and place</h3>
+          <small>RealSim · MuJoCo simulation</small>
+          <p>How far can I move a cube before the arm starts grabbing thin air? I wanted the arm to adjust its reach each time I moved the cube or the bin.</p>
+          <figure class="project-photo armshot"><a href="#lab"><img src="assets/arm.webp" width="600" height="500" alt="SO-101 gripper holding the orange cube above the bin"></a><figcaption>Frame 77 of the recorded simulation</figcaption></figure>
+          <p>I used 31 successful demonstrations to fit a model that predicts where the arm should move next from the two starting positions. On 12 new layouts, it succeeded 12 times. Repeating the original path worked 5 times. The simulator supplied the positions directly.</p>
+          <a class="external" href="#lab">Inspect the replay ↓</a>
+        </article>
         <article id="realsim">
           <h3>RealSim</h3>
           <small>Current project · Robot simulation</small>
@@ -121,11 +130,23 @@
           <figure class="project-photo software phone-preview"><img src="assets/opiske.webp" width="430" height="850" loading="lazy" alt="Opiske mobile home screen showing categories and offers labeled Preview"><figcaption>Opiske’s guest view with sample offers</figcaption></figure>
           <a class="external" href="https://opiske.vercel.app/">Visit Opiske <svg><use href="#up"/></svg></a>
         </article>
+        <article id="handoff">
+          <h3>Two robots, one box</h3>
+          <small>MuJoCo · Cooperative robotics</small>
+          <p>I trained a cart to collect a box. It passed every solo test. Then I had a second robot deliver the box, and the cart failed all 144 handoffs. Most of the time it reached the box too early.</p>
+          <figure class="results">
+            <div>Trained alone <b>0 / 144</b></div><meter min="0" max="144" value="0">0</meter>
+            <div>Trained together <b>138 / 144</b></div><meter min="0" max="144" value="138">138</meter>
+            <figcaption>Successful simulated handoffs across three training seeds</figcaption>
+          </figure>
+          <p>When I trained the cart with the other robot present, it completed 138 handoffs. The part I found most interesting was how little code it took to match that result. A rule that waited for the box to be ready passed the same 46 of 48 cases as each trained cart.</p>
+        </article>
         <article id="robotics-week">
           <h3>Helsinki Robotics Week</h3>
           <small>Event website · 2026</small>
           <p>I helped organise Helsinki Robotics Week and worked on its event website. I wanted someone arriving for the first time to be able to find the programme without digging through separate announcements.</p>
-          <p>The site renders a Booster T1 as an animated point cloud sampled from the manufacturer’s CAD meshes. I worked on getting the model and motion to hold up on smaller screens.</p>
+          <figure class="project-photo software"><img src="assets/week.webp" width="1360" height="850" loading="lazy" alt="Helsinki Robotics Week’s homepage with the T1 point cloud"><figcaption>Helsinki Robotics Week’s homepage with the T1 point cloud</figcaption></figure>
+          <p>The site renders a Booster T1 as an animated point cloud sampled from the manufacturer’s CAD meshes. I worked on getting the model and motion to hold up on smaller screens.</p><a class="external" href="https://helsinkiroboticsweek.com/">Visit the site ↗</a>
 
         </article>
         <article id="jury">
@@ -139,6 +160,7 @@
           <h3>CAN motor controller</h3>
           <small>Embedded electronics · In progress</small>
           <p>I’m designing a controller for a 12 V motor. I started by asking what it should do if it loses the CAN connection while the motor is still drawing current.</p>
+          <figure class="flow"><div><span>CAN bus</span><span>STM32G0</span><span>PWM</span><span>MOSFET</span><span>12 V motor</span></div><figcaption>Planned control path. The firmware can disable the drive if messages stop.</figcaption></figure>
           <p>I selected an STM32, worked out the current-sensing circuit, and wrote the first version of the shutdown logic. I still need to validate the design on the bench before laying out a custom board.</p>
           <a class="external" href="https://github.com/abdullah-EE/industrial-can-sensor-node">See the design <svg><use href="#up"/></svg></a>
         </article>
@@ -146,6 +168,7 @@
           <h3>Energy harvesting for a pressure sensor</h3>
           <small>Independent feasibility study</small>
           <p>I wanted to see how long an implantable pressure sensor would have to wait between readings if it could draw energy from heat and motion.</p>
+          <figure class="flow"><div><span>Body heat</span><span>Motion</span><span>Power circuit</span><span>Storage</span><span>Sensor</span></div><figcaption>The two energy sources feed a common store for intermittent readings.</figcaption></figure>
           <p>I compared candidate sources with Python models and used LTspice to estimate what the storage circuit loses while it waits. The study gave me a power budget for the sensing and transmission cycle.</p>
           <a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device">Read the models <svg><use href="#up"/></svg></a>
         </article>
@@ -153,28 +176,16 @@
           <h3>Memristor research</h3>
           <small>University of Turku · OCEANAut</small>
           <p>I got involved in memristor research through the University of Turku’s OCEANAut project. I want to understand how a device with memory can change the way we design circuits and decide which jobs should be left to software.</p>
+          <figure class="memory"><svg viewBox="0 0 420 195" role="img" aria-label="Conceptual pinched hysteresis curve of current against voltage"><path d="M30 98H395M210 12V182" stroke="#7d85ae"/><path class="pulse" d="M210 98C275 87 366 70 366 27C366 2 293 60 210 98S54 176 54 161Q54 119 210 98Z" fill="none" stroke="#68faff" stroke-width="3"/><text x="380" y="121">V</text><text x="222" y="26">I</text></svg><figcaption>Illustration of a memristor’s response. At the same voltage, current can depend on the device’s history.</figcaption></figure>
 
         </article>
         <article id="mergero">
           <h3>Mergero</h3>
           <small>Aaltoes Prompt Marketing Hackathon</small>
           <p>At Aaltoes I built a prototype for sorting through companies when you have more leads than time to investigate. Python gathers public information, Java scores the companies, and the React interface lets you see why a company ranked where it did.</p>
-          <p>I also pitched Prenew that weekend. It was a separate prototype for finding gaming and tech creators in Europe.</p>
+          <figure class="project-photo software"><img src="assets/mergero.webp" width="1360" height="850" loading="lazy" alt="Mergero’s company search by country and industry"><figcaption>Mergero’s company search by country and industry</figcaption></figure>
+          <p>For example, I can start with a country and an industry, then look at the evidence behind a potential seller’s score before deciding whether to reach out.</p>
           <a class="external" href="https://prompt-marketing-1.vercel.app/">Open Mergero <svg><use href="#up"/></svg></a>
-        </article>
-        <article id="padel">
-          <h3>974 Padel</h3>
-          <small>Mobile prototype · Qatar</small>
-          <p>Finding a court was only one part of setting up a game. I built a React Native prototype that brings court discovery, finding players, and organising a match into one place.</p>
-          <p>I carried the results into challenges, rankings, and tournament views so players could see how they were doing across games.</p>
-          <a class="external" href="https://github.com/abdullah-EE/974-padel">Explore the prototype <svg><use href="#up"/></svg></a>
-        </article>
-        <article id="perfumes">
-          <h3>974 Perfumes</h3>
-          <small>Storefront prototype · Qatar</small>
-          <p>The fragrance brand already took orders over WhatsApp. I built a mobile-friendly catalogue that lets customers browse first, then open a message with the perfume they chose.</p>
-          <p>That gave visitors arriving from social media a clear path from seeing a product to asking about it.</p>
-          <a class="external" href="https://github.com/abdullah-EE/974-perfumes-storefront">View the storefront code <svg><use href="#up"/></svg></a>
         </article>
       </div>
     </div>
@@ -184,61 +195,17 @@
   <div class="wrap">
   <article class="featured">
     <div class="bench" hidden>
-      <svg class="rig" viewBox="0 0 600 405" role="img" aria-label="Interactive illustration of a two-link robot arm moving a block between two stations">
-        <defs>
-          <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#6795b7"/><stop offset=".14" stop-color="#254967"/><stop offset=".65" stop-color="#102537"/><stop offset="1" stop-color="#07121c"/></linearGradient>
-          <linearGradient id="edge" x2=".5" y2="1"><stop stop-color="#e4f9ff"/><stop offset="1" stop-color="#559acd"/></linearGradient>
-          <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#5389b5" opacity=".2" stroke-width="1"/></pattern>
-          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="m0 7 7-7" stroke="#9bcfff" opacity=".6"/></pattern>
-          <g id="pivot">
-            <circle r="26" fill="url(#steel)"/><circle r="18" fill="#071828"/>
-            <circle r="12" stroke="#59d6ff" stroke-width="4" stroke-dasharray="1 3"/>
-            <circle r="5" fill="#6be3ff" stroke="none"/>
-            <path d="M-22 0h1M21 0h1M0-22v1M0 21v1" stroke-width="3"/>
-          </g>
-          <g id="link">
-            <path d="M0-25 141-18 155-25 183-24 198-6 195 13 174 27 150 26 134 19 0 25Z" fill="url(#steel)"/>
-            <path d="M29-16 136-10 126 10 31 14Z" fill="#071521"/>
-            <path d="M35-10 73-8 61 8 35 9Z" fill="url(#hatch)" stroke="none"/>
-            <path d="M77-1H123" stroke="#47d5ff" stroke-width="3"/>
-            <path d="M22-22C53-52 136-18 154-29M25-19C52-45 132-15 155-26" stroke="#8bb5d4"/>
-            <path d="M20 26H75L82 22" stroke-width="3"/>
-            <use href="#pivot"/>
-          </g>
-        </defs>
-        <rect width="600" height="405" fill="url(#grid)" stroke="none"/>
-        <g stroke="#6997b5" stroke-width="1"><path d="M18 22h10m-5-5v10M572 22h10m-5-5v10M18 383h10m-5-5v10M572 383h10m-5-5v10M50 352H550"/>
-        <path d="M315 340V224H510V340" id="trace" stroke-dasharray="4 7" opacity=".65"/>
-        <path id="pads" d="M273 351h84m111 0h84" stroke="#6fdbff" stroke-width="3"/>
-        </g>
-        <g fill="#87b8d6" font-family="monospace" font-size="14" text-anchor="middle" stroke="none">
-          <text x="315" y="376">A</text><text id="padB" x="510" y="376">B</text>
-        </g>
-        <g stroke="url(#edge)" stroke-width="1.6">
-          <path d="M119 348V334L144 325 159 264H201L216 325 241 334V348Z" fill="url(#steel)"/>
-          <path d="M130 337H230M146 324H214M153 316H207M163 304H197"/>
-          <path id="block" d="M-18-36H18V0H-18Z" fill="#37c5ff" stroke="#b6f6ff"/>
-          <g id="shoulder"><use href="#link"/></g>
-          <g id="elbow"><use href="#link"/></g>
-          <g id="hand">
-            <path d="M-14 0H14V36H-14Z" fill="url(#steel)"/>
-            <path d="M-32 27H32V39H-32Z" fill="#0b2032"/>
-            <path id="fingers" stroke="#98dbff" stroke-width="6"/>
-            <use href="#pivot" transform="scale(.78)"/>
-          </g>
-        </g>
-      </svg>
-      <button id="pick" aria-label="Move block to B"><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z"/></svg><span>Move block to B</span></button>
-      <span class="reader" role="status" id="picked"></span>
+      <canvas id="replay" width="600" height="500" aria-label="Recorded SO-101 simulation moving an orange cube into a blue bin"></canvas>
+      <div id="axes"></div>
+      <button id="pick">Pause replay</button>
     </div>
     <div class="projectText">
-      <p class="eyebrow">The lab</p>
-      <h2>Give it a hand.</h2>
-      <p>This arm only has two joints. Pick a target and it works backwards from the tip of the gripper to figure out where the elbow should go.</p>
-      <p>Try moving the landing pad. See how far you can get the arm to stretch.</p>
-      <label for="reach">Landing pad B <output for="reach">510</output></label>
-      <input id="reach" type="range" min="405" max="517" value="510" step="1">
-      <p class="caption">This is a 2D illustration. Read about my simulation work in <a href="#realsim">RealSim</a></p>
+      <p class="eyebrow">RealSim · MuJoCo replay</p>
+      <h2>SO-101</h2>
+      <p>Watch the orange cube as the gripper closes. It shifts sideways before it clears the table. I can go back through the run frame by frame to see where the fingers made contact.</p>
+      <label for="reach">Replay <output for="reach" id="readout"></output></label>
+      <input id="reach" type="range" min="0" max="175" value="0" step="1">
+      <p class="caption">Recorded joint angles and cube position in simulation. <a href="#so101">How I trained the arm</a></p>
     </div>
   </article>
   </div>
