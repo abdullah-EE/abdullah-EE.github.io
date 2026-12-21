@@ -3,7 +3,7 @@
 .sky{container-type:size;background:radial-gradient(ellipse at 78% 70%,#4c2ca0,transparent 55%),linear-gradient(155deg,#04051b,#0b093c 56%,#362370)}
 .lunar-landscape{inset:auto -7% -2% -7%;height:44%;background:url(assets/moon.webp) left bottom/183% 240%;mask-image:linear-gradient(transparent,#000 56%);animation:pan 10s ease-in-out infinite alternate}
 @keyframes pan{from{transform:translateX(-4%)}to{transform:translateX(5%)}}
-#planet{position:absolute;width:min(60cqw,93cqh);right:-17%;top:-20%;border-radius:50%;transform:rotate(-26deg);box-shadow:-6px -4px 13px #98e4ff,-13px -7px 52px #4684ff99,0 0 100px #602cff99;mask-image:linear-gradient(165deg,black 56%,transparent 90%)}
+#planet{position:absolute;width:min(60cqw,93cqh);right:-17%;top:-20%;border-radius:50%;transform:rotate(-26deg);box-shadow:-6px -4px 13px #98e4ff,-13px -7px 52px #4684ff99,0 0 100px #602cff99;}
 .intro a[href="#lab"]{color:#92faff;text-decoration:underline;text-underline-offset:4px}
 .intro,.baseline{position:relative;z-index:4}
 .baseline{position:absolute}
@@ -35,7 +35,7 @@ h2,.about h3{position:relative;width:fit-content}
 @media(prefers-reduced-motion:reduce){html:not(.motion-override) :is(.pulse,.current,h2){animation-play-state:paused}}
 
 .starlight{mix-blend-mode:normal;opacity:.65}
-#planet{box-shadow:inset 10px 12px 40px #49abff,0 0 40px #4f7cff;filter:drop-shadow(-4px -2px 8px #67caff)}
+#planet{box-shadow:inset 10px 12px 40px #49abff,0 0 40px #4f7cff;}
 #planet{background:radial-gradient(circle at 20% 20%,#447cc1,#101234 70%)}
 .sky:before{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 56%,#24135277 77%,#0a0621bb)}
 #about .story-run{padding:0;background:none;overflow:visible}
@@ -59,3 +59,10 @@ h2,.about h3{position:relative;width:fit-content}
  .run{max-height:68svh}
 }
 @media(prefers-reduced-motion:reduce){html:not(.motion-override) .diode{animation:none}}
+
+@media(min-width:761px){#space{left:40%;width:60%}}
+.drift{position:absolute;inset:0 -240px 0 0;background:url(assets/dust.svg) repeat;animation:drift 14s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translate3d(-240px,0,0)}}
+.sky{cursor:crosshair}
+.hero.away *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){html:not(.motion-override) .drift{animation-play-state:paused}}

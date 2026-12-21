@@ -1,6 +1,6 @@
-import {globe} from './globe.js?v=g18';
-import {replay} from './replay.js?v=g18';
-import {orbit} from './orbit.js?v=g18';
+import {globe} from './globe.js?v=g19';
+import {replay} from './replay.js?v=g19';
+import {orbit} from './orbit.js?v=g19';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -46,6 +46,7 @@ function updatePause(){
   pause.querySelector('path').setAttribute('d',paused?'M5 3 14 9 5 15Z':'M6 3v12m6-12v12');
   document.documentElement.classList.toggle('paused',paused);
   $('#play-scene').hidden=!paused;
+  schedule();
 
   if(paused){$('h1').getAnimations({subtree:true}).forEach(a=>a.cancel());restore()}
 }
@@ -69,32 +70,26 @@ for(const line of document.querySelectorAll('h1 span')){
   const word=line.textContent;line.replaceChildren();
   for(const ch of word){
     const el=document.createElement('i');el.textContent=ch;line.append(el);
-    el.style.width=(ch===' '?.19:el.getBoundingClientRect().width/parseFloat(getComputedStyle(line).fontSize))+'em';
+    if(ch===' ')el.style.width='.19em';
     if(ch!==' '){
       letters.push([el,ch]);
       el.onpointerenter=()=>{if(!paused)el.animate([{color:'#75fbff',transform:'translateY(-.08em)'},{color:'#fff8ea',transform:'none'}],{duration:330})}
     }
   }
 }
-document.fonts.ready.then(()=>{
-  restore();
-  for(const [el] of letters)el.style.width='auto';
-  const widths=letters.map(([el])=>el.getBoundingClientRect().width/parseFloat(getComputedStyle(el).fontSize));
-  letters.forEach(([el],i)=>el.style.width=widths[i]+'em')
-});
 function fit(){
   $('.hero').style.setProperty('--scene-height',Math.max(210,$('.intro').offsetTop-47)+'px')
 }
 const layout=new ResizeObserver(fit);layout.observe($('.hero'));layout.observe($('.intro'));fit();
 function restore(){for(const [el,ch] of letters){el.textContent=ch;el.classList.remove('lit')}}
-let elapsed=0,last=0,visible=true;
+let elapsed=0,last=0,due=0,visible=true,frame=0;
 const animatePlanet=globe($('#planet'));
 animatePlanet(0);
 const engine=orbit($('#space'),play,({firing,flying})=>{
   $('#fire').setAttribute('aria-disabled',String(firing));
   $('#launch').setAttribute('aria-disabled',String(flying));
   $('#fire span').textContent=firing?'Recharging':'Fire laser';
-  $('#launch span').textContent=flying?'In flight':'Launch rocket';
+  $('#launch span').textContent=flying?'In flight':'Rocket assist';
 });
 $('.sky').classList.add('scene-ready');
 $('#play-scene').onclick=()=>{
@@ -110,25 +105,37 @@ $('#launch').onclick=()=>{
   if(paused)enableMotion();
   engine.launch()
 };
-$('#space').onclick=fire;
+$('.sky').onclick=e=>{if(!e.target.closest('button'))fire()};
 document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&scrollY<100&&!e.repeat&&e.target===document.body){e.preventDefault();fire()}
 });
 updatePause();
 const watch=new IntersectionObserver(entries=>{for(const e of entries){
-  if(e.target.id==='home')visible=e.isIntersecting
-}});
+  if(e.target.id==='home'){
+    visible=e.isIntersecting;
+    e.target.classList.toggle('away',!visible);
+    schedule();
+  }
+}},{rootMargin:'-72px 0px 0px 0px'});
 watch.observe($('#home'));
+function schedule(){
+  if(paused||!visible||document.hidden){
+    cancelAnimationFrame(frame);
+    frame=last=due=0;
+  }else if(!frame)frame=requestAnimationFrame(tick);
+}
 function tick(now){
-  requestAnimationFrame(tick);
-  if(paused||!visible||document.hidden){last=now;return}
-  if(now-last<30)return;
-  const dt=Math.min(.1,(now-last)/1000);last=now;elapsed+=dt;
+  frame=requestAnimationFrame(tick);
+  if(now+.8<due)return;
+  const dt=last?Math.min(.08,(now-last)/1000):0;
+  // Carry fractional frames forward on screens faster than 60 Hz.
+  due=(due&&now-due<12?due:now)+1000/60;
+  last=now;
+  elapsed+=dt;
   engine.draw(dt);
   animatePlanet(elapsed);
-
 }
-requestAnimationFrame(tick);
+document.addEventListener('visibilitychange',schedule);
 
 // The catalogue keeps links usable from the story and from a bookmarked project.
 const projects=[...document.querySelectorAll('.project-list article')],directory=$('.directory');

@@ -2,7 +2,7 @@
 
 [Visit the portfolio](https://abdullah-ee.github.io/)
 
-Robots, circuits, and a trip from Doha to Espoo. Tap the sky or fire the laser with Space. Use Launch rocket for a new takeoff. About includes photos from wrestling, Junction and presentations.
+Robots, circuits, and a trip from Doha to Espoo. Tap the sky or fire the laser with Space. Use Rocket assist to intercept the flanking drone. The G1 steps under the incoming shot before returning fire. About includes photos from wrestling, Junction and presentations.
 
 ## Local preview
 
@@ -19,4 +19,4 @@ Run `python -m http.server 8000` from this directory, then visit [localhost](htt
 
 The SO-101 replay renders 176 saved poses from a local MuJoCo training run (seed 42). The [Rovo Labs model and controller](https://github.com/Rovo-Labs/so-arm101-pick-place/tree/f27633c80eb6d852049fafb7c72a9584ec944ba7) are covered by the [Apache license](assets/SO101-LICENSE.txt). These renders use new lighting, colours and a custom platform. The About section and [Reflex](https://abdullah-ee.github.io/#so101) load the same MP4 on demand. Reflex shows the recorded cube height alongside playback time.
 
-The homepage shows a fictional drone encounter. The humanoid uses 48 original poses rendered from the [Unitree G1](https://www.unitree.com/g1/) model, with a custom wrist light. See the [model license](assets/G1-LICENSE.txt). This animation is separate from the recorded arm experiment.
+The homepage shows a fictional drone encounter. The humanoid uses 60 original poses rendered from the [Unitree G1](https://www.unitree.com/g1/) model, with a custom wrist light. See the [model license](assets/G1-LICENSE.txt). This animation is separate from the recorded arm experiment.
