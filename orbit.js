@@ -213,8 +213,8 @@ export function orbit(canvas, sound, onHit) {
     if(t>autoAt&&enemy&&!shot){shoot(false);autoAt=t+4.35}
     if(enemy)drone(enemy.x,enemy.y);
     const sx=X-24,sy=Y+15+S(t*2.6)*7, recoil=Math.max(0,1-(t-fireAt)*4);
-    const target=shot||enemy||{x:W*.55,y:H*.25};
-    const angle=Math.atan2(sy-target.y,sx-target.x);
+    const target=shot||enemy||{x:W*(phone?.2:.55),y:H*.25};
+    const angle=Math.min(1.36,Math.atan2(sy-target.y,sx-target.x));
     at(X,Y+7*S(t*2.6)+3*recoil,()=>{
       leg(-14,32+3*C(t*3),false);leg(12,36-3*C(t*3),true);
       suit();at(-24+6*recoil,15,cannon,1,angle)

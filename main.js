@@ -1,5 +1,5 @@
 import {display} from './scenes.js';
-import {orbit} from './orbit.js';
+import {orbit} from './orbit.js?v=2';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
