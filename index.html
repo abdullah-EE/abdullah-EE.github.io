@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090722">
+  <meta name="theme-color" content="#050b1d">
   <title>Abdullah Al Abbas | Robotics and electronics</title>
   <meta name="description" content="I study Digital Systems and Design at Aalto University. Explore my robotics simulations, embedded electronics, and research into energy harvesting.">
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
   <meta property="og:description" content="From teaching a simulated arm to pick up a block to modeling how body heat might power a sensor. Selected engineering work from Espoo, Finland.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/workbench.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/aa01.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=g19">
-  <noscript><style>#lab{display:none}header nav a[href="#lab"]{display:none}.project-list article{display:block!important}.bench{display:none}.featured{display:block}</style></noscript>
-  <script type="module" src="main.js?v=g19"></script>
-  <link rel="stylesheet" href="electric.css?v=g19">
-  <script type="module" src="circuits.js?v=g19"></script>
+  <link rel="preload" as="image" href="assets/assembly.webp">
+  <link rel="stylesheet" href="site.css?v=aa01">
+  <noscript><style>.project-list article{display:block!important}#pad,#dock{display:none}</style></noscript>
+  <script type="module" src="main.js?v=aa01"></script>
+  <link rel="stylesheet" href="electric.css?v=aa01">
+  <script type="module" src="circuits.js?v=aa01"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,12 +39,21 @@
 </header>
 <section class="hero" id="home" aria-label="Introduction">
   <div class="sky">
-    <div class="lunar-landscape" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true"></div>
     <canvas id="planet" aria-hidden="true"></canvas>
     <div class="drift" aria-hidden="true"></div>
     <div class="starlight" aria-hidden="true"></div>
 
-    <canvas id="space" aria-hidden="true"></canvas>
+    <div id="pad" aria-hidden="true">
+      <img class="deck" src="assets/deck.webp" width="1120" height="256" alt="">
+      <div id="craft" aria-hidden="true">
+        <div class="exhaust"></div>
+        <img src="assets/hull.webp" alt="" width="240" height="720">
+        <img id="fairing" src="assets/nose.webp" alt="" width="240" height="720">
+      </div>
+      <canvas id="builder" width="264" height="528"></canvas>
+      <div class="joint"></div>
+    </div>
     <button id="play-scene" hidden><span aria-hidden="true">▶</span> Play animation</button>
   </div>
   <div class="intro">
@@ -52,14 +62,13 @@
     <p>I build robot simulators and design electronics. I study Digital Systems and Design at <strong>Aalto University</strong>.</p>
     <div class="actions">
       <a href="#work">See my work <svg><use href="#down"/></svg></a>
-      <button id="fire" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Fire laser</span></button>
-      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Rocket assist</span></button>
+      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Launch rocket</span></button>
     </div>
   </div>
   <div class="baseline">
     <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
     <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
-    <span id="hits" hidden>Unitree G1 · Animation</span>
+    <button id="build" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>Replay build</span></button>
   </div>
 </section>
 <section id="about" tabindex="-1">
@@ -196,6 +205,7 @@
 </section>
 <footer id="contact" tabindex="-1">
   <div class="wrap">
+    <div id="dock" aria-hidden="true"><img src="assets/deck.webp" width="1120" height="256" alt=""></div>
     <h2>Say hello.</h2>
     <a class="email" href="mailto:abdullahhaydar75@gmail.com">abdullahhaydar75@gmail.com <svg><use href="#up"/></svg></a>
     <div class="end"><span>© Abdullah Al Abbas</span>

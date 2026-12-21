@@ -30,10 +30,10 @@ header nav a[aria-current]{color:var(--yellow);text-shadow:0 0 15px #ff97359e}
 #pause{font-size:18px}
 @keyframes wave{to{transform:scaleY(.3)}}
 .hero{isolation:isolate;position:relative;height:max(100svh,665px);overflow:hidden;display:flex;align-items:center;background:#090636}
-.sky,.sky:before,#space{position:absolute;inset:0;width:100%;height:100%}
 .sky{z-index:-1}
 
-#space,canvas{image-rendering:pixelated}
+.sky{position:absolute;inset:0}
+.project-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 .intro{margin-left:var(--inset);padding-bottom:2vh;width:max-content}
 .location{font:700 14px Manrope;letter-spacing:.02em;color:#e1dbff;gap:11px}
 .location span{width:7px;height:7px;background:var(--mint);box-shadow:0 0 12px #5defff;animation:wave 1.3s steps(3) infinite alternate}
@@ -50,23 +50,17 @@ h1 i.lit{color:white;text-shadow:3px 2px #eb3cff,-3px -1px #1cd8ff,0 0 .25em #45
 .actions a,#pick{background:var(--yellow);color:#211333;padding:0 23px;border:3px solid #ffefb3;box-shadow:0 5px #d68436,0 9px #140b3c;clip-path:polygon(5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% + 4px),calc(100% - 5px) calc(100% + 4px),calc(100% - 5px) calc(100% + 9px),5px calc(100% + 9px),5px calc(100% + 4px),0 calc(100% + 4px),0 5px,5px 5px)}
 .actions a:hover,#pick:hover{background:#fff2a7;transform:translateY(-3px)}
 .actions svg,#pick svg{width:21px;height:21px;stroke-width:2.4}
-#fire{color:white;text-shadow:0 2px 4px #110933}
-#fire svg{color:var(--mint);width:24px;height:24px}
-#fire:hover{color:var(--mint)}
 .baseline{position:absolute;left:var(--edge);right:var(--edge);bottom:3.6vh;font-size:15px;font-weight:700;gap:26px}
 .baseline svg{width:20px;height:20px}
-#hits{margin-left:auto;text-transform:uppercase;font:700 14px/1 Manrope;letter-spacing:.07em}
-#hits b{font-weight:400;color:var(--yellow);margin-left:5px}
 .wrap{width:min(calc(100% - 2 * var(--inset)),1380px);margin:auto}
-#work,#lab{padding-block:clamp(95px,10vw,180px)}
-.featured,.project-layout{display:grid;grid-template-columns: .8fr 1.2fr;gap:7vw}
+#work{padding-block:clamp(95px,10vw,180px)}
 h2{font-size:clamp(60px,7vw,118px);letter-spacing:-.06em}
 .eyebrow{color:var(--mint);margin-bottom:20px;font:700 14px Manrope}
 .prose,.projectText,.project-list{font-size:clamp(17px,1.29vw,22px);color:var(--muted);text-wrap:pretty}
 p+p{margin-top:1.2em}
 .prose a,.caption a{text-decoration:underline;text-decoration-color:#69d5ff80;text-underline-offset:4px;color:var(--mint)}
 .prose a:hover,.caption a:hover{color:var(--yellow)}
-#work{background:#151034;position:relative;border-block:1px solid #45356f}
+#work{position:relative}
 #work:focus{outline:none}
 .work-head{justify-content:space-between;margin-bottom:clamp(38px,5vw,86px)}
 .arrows{font:24px Manrope;color:#d1c4ff;gap:20px;white-space:nowrap}
@@ -84,19 +78,11 @@ h3{color:var(--paper);font-size:clamp(31px,4vw,67px);line-height:1.02;letter-spa
 .external{display:inline-flex;color:var(--yellow);gap:12px;margin-top:18px}
 .external svg{width:18px}
 .external:hover{color:white}
-.featured{grid-template-columns:1.1fr 1fr;align-items:center}
-.projectText h2{color:var(--paper);margin-bottom:.34em}
-.projectText p+p{margin-top:.8em}
-.projectText label{display:flex;justify-content:space-between;margin-top:24px;color:white;font-weight:700}
 input[type=range]{width:100%;margin:0;height:40px;accent-color:var(--mint);cursor:pointer}
 .caption{font-size:.82em}
-.bench{position:relative;background:radial-gradient(ellipse at 45% 50%,#242050,#100d2d 83%);border:1px solid #203950;border-radius:16px;padding-bottom:22px;text-align:center}
-.rig{display:block;width:100%;height:auto;stroke-width:1;overflow:visible}
-#block{filter:drop-shadow(0 0 9px #0eb5ff9c)}
-#pick{display:inline-flex;font-size:15px;margin-bottom:8px}
 .reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 
-footer{background:linear-gradient(0deg,#080621 2%,transparent 70%),linear-gradient(90deg,#080722 15%,transparent),url(assets/moon.webp) center 60%/cover;border-top:1px solid #463780;padding:9vw 0 27px}
+footer{padding:9vw 0 27px}
 .email{display:inline-flex;align-items:center;gap:13px;color:var(--yellow);font-size:clamp(17px,2.3vw,44px);margin-top:26px}
 .end{margin-top:10vw;font-size:15px;gap:32px}
 .end span{margin-right:auto}
@@ -105,7 +91,6 @@ footer{background:linear-gradient(0deg,#080621 2%,transparent 70%),linear-gradie
 .paused *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:no-preference){html:not(.paused){scroll-behavior:smooth}}
 @media(max-width:1050px){:root{--inset:6vw}.actions{gap:18px}.actions>*{font-size:14px}.actions a{padding:0 14px}.project-layout{gap:4vw}#soundText{display:none}}
-@media(max-width:900px){.featured{grid-template-columns:1fr;gap:38px}.projectText{order:-1}.bench{width:100%;max-width:580px;margin:auto}.project-layout{grid-template-columns: .85fr 1.15fr}}
 @media(max-width:760px){
   header{padding:10px 4vw;font-size:14px}header nav{gap:4vw;left:47%}.controls{gap:5px}#pause,#sound{width:29px}.wave{gap:2px}.brand img{width:36px}
   .hero{height:max(650px,100svh);align-items:end}
@@ -117,10 +102,9 @@ footer{background:linear-gradient(0deg,#080621 2%,transparent 70%),linear-gradie
   .intro p{max-width:27em;font-size:16px}
   .actions{margin-top:21px;gap:24px}
   .actions>*{min-height:45px;gap:7px;font-size:14px}
-  .baseline{bottom:10px;font-size:14px;gap:20px}#hits{font-size:21px}
   .project-layout{grid-template-columns:1fr;gap:30px}
 
-  #work,#lab{padding-block:84px}
+  #work{padding-block:84px}
   .directory{flex-direction:row;overflow:auto;max-width:100%;scrollbar-width:thin;scrollbar-color:#7e72b0 transparent;padding-bottom:8px}
   .directory a{white-space:nowrap;padding:10px;gap:6px}.directory a:not([aria-current]):before{display:none}
   .work-head{margin-bottom:22px}
@@ -130,11 +114,8 @@ footer{background:linear-gradient(0deg,#080621 2%,transparent 70%),linear-gradie
   .project-list{min-height:470px}
   .end{font-size:14px;gap:20px;flex-wrap:wrap;margin-top:72px}.end span{order:3;width:100%}
 }
-@media(max-width:400px){header nav{gap:3vw;font-size:13px}.actions{gap:15px}.actions>*{font-size:13px}.actions a{padding:0 10px}.intro p{font-size:15px}.actions svg,#fire svg{width:19px}}
 @media(max-width:360px){header nav{font-size:12px;gap:2.6vw}.brand img{width:29px}.controls{gap:0}h1{font-size:13.4vw}.actions{gap:10px}.actions>*{font-size:12px}.arrows span{display:none}}
 
-#display{width:100%;height:auto;display:block;background:#0e0929;margin-bottom:30px;border-block:1px solid #463575}
-#space{cursor:crosshair}
 h1{letter-spacing:-.05em}
 .project-layout{gap:5vw}
 .project-list article{scroll-margin-top:95px}
@@ -145,43 +126,18 @@ h1{letter-spacing:-.05em}
 
 header nav a{position:relative}
 header nav a[aria-current]::after{content:"";position:absolute;bottom:0;background:currentColor;width:5px;height:5px}
-#hits{padding:3px 7px;background:#0b06288c}
-@media(min-width:761px){.hero:after{position:absolute;content:"";inset:auto 0 0;height:12%;background:linear-gradient(transparent,#090722);z-index:-1;pointer-events:none}}
 @media(max-width:760px){.directory{mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 12px),transparent)}}
 
-/* The backdrop moves independently of the canvas so the scene has motion from the first paint. */
-.sky{overflow:hidden}
-.lunar-landscape,.starlight,.scene-poster{position:absolute;inset:0;pointer-events:none}
-.lunar-landscape{inset:-5%;background:url(assets/moon.webp) 54% 58%/cover;animation:landscape-drift 19s ease-in-out infinite alternate}
-.sky::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#090722 0%,transparent 13%),linear-gradient(90deg,#09062575,transparent 64%);z-index:1}
-.starlight{background:radial-gradient(ellipse at 69% 64%,#7bf1ff43,transparent 31%),radial-gradient(ellipse at 94% 32%,#e54fff46,transparent 35%);mix-blend-mode:screen;animation:sky-light 7s ease-in-out infinite alternate}
-.scene-poster{background:url(assets/scene-1440.webp) center/100% 100% no-repeat;image-rendering:pixelated;animation:pilot-hover 3s ease-in-out infinite alternate}
-.scene-ready .scene-poster{display:none}
-#space{z-index:2}
-@keyframes landscape-drift{from{transform:scale(1.03) translate(1%,0)}to{transform:scale(1.15) translate(-3.1%,2.4%)}}
-@keyframes sky-light{from{opacity:.32;transform:translateX(1.6%)}to{opacity:1;transform:translateX(-5%)}}
-@keyframes pilot-hover{to{transform:translateY(-15px)}}
-@property --nav-light{syntax:"<color>";inherits:true;initial-value:#cfbcff}
-@property --nav-back{syntax:"<color>";inherits:true;initial-value:#080624}
-header{--nav-light:#cfbcff;--nav-back:#080624;transition:padding .25s,background .28s,--nav-light .35s,--nav-back .35s}
-html[data-section="about"] header{--nav-light:#ffc39c;--nav-back:#30192d}
-html[data-section="work"] header{--nav-light:#93d8ff;--nav-back:#0a2039}
-html[data-section="lab"] header{--nav-light:#9effd7;--nav-back:#0a292c}
-html[data-section="contact"] header{--nav-light:#ffe09c;--nav-back:#271737}
+header{--nav-light:#9ee8ff;--nav-back:#050b1df7;transition:padding .25s,background .28s,--nav-light .35s,--nav-back .35s}
 header.scrolled{background:var(--nav-back);border-color:color-mix(in srgb,var(--nav-light) 40%,transparent)}
 header nav a[aria-current]{color:var(--nav-light);text-shadow:0 0 14px var(--nav-light)}
 #pause{width:auto;min-width:44px;padding-inline:6px}
 #pause span{font-size:13px;white-space:nowrap}
 #pause svg{width:16px}
-#launch{color:#e9dbff;text-shadow:0 2px 4px #110933}
-#launch:hover{color:var(--yellow)}
-#launch svg{color:#ffca84}
 .actions{gap:21px;flex-wrap:wrap}
 .actions a:focus-visible,#pick:focus-visible{clip-path:none}
 .location time{font-variant-numeric:tabular-nums}
-#hits{font-size:13px;font-weight:800}
-#about,#work,#lab,#contact{scroll-margin-top:48px}
-#about{background:radial-gradient(ellipse at 7% 15%,#482843,transparent 60%),#201329;color:#fff4ec}
+#about,#work,#contact{scroll-margin-top:48px}
 .about{padding-block:clamp(80px,9vw,145px)}
 .about-opening,.about-closing{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(30px,6.3vw,120px);align-items:center}
 figure{margin:0}
@@ -204,33 +160,17 @@ figcaption{font-size:13px;font-weight:700;margin-top:10px;color:#d6b9cd}
 .sport-photos figure:first-child img{object-position:38% 61%}
 .sport-photos figure:nth-child(2) img{object-position:center}
 .stage-photo img{aspect-ratio:1.45;object-position:65% center}
-#work{background:radial-gradient(ellipse at 94% 0,var(--project-glow,#1a3d65),transparent 63%),#0a152d;transition:--project-glow .45s,--project-accent .45s;--project-accent:#aadfff}
-@property --project-glow{syntax:"<color>";inherits:false;initial-value:#1a3d65}
-@property --project-accent{syntax:"<color>";inherits:true;initial-value:#aadfff}
-#work[data-project="motor"]{--project-glow:#14413f;--project-accent:#9efbe3}
-#work[data-project="sensor"]{--project-glow:#4a2046;--project-accent:#ffc3d4}
-#work[data-project="jury"]{--project-glow:#47345d;--project-accent:#ead0ff}
-#work[data-project="mergero"]{--project-glow:#47333b;--project-accent:#ffd8a7}
-.directory a[aria-current]{background:var(--project-accent)}
-.project-list small,.project-list .external{color:var(--project-accent)}
-#display{background:#09172e}
+.project-list small,.project-list .external{color:var(--mint)}
 .project-photo{margin-top:24px}
 .project-photo img{aspect-ratio:1.6;object-position:center 38%}
-#lab{background:radial-gradient(ellipse at 4% 95%,#143635,transparent 69%),#0d212b}
-#lab .bench{background:radial-gradient(ellipse at 45% 50%,#1e4050,#0a1924 83%)}
 footer{--yellow:#ffe0a5}
 @media(max-width:1050px){#pause span{display:none}}
 @media(max-width:900px){.actions{gap:14px}.about-opening,.about-closing{gap:34px}.photo-spread img{height:clamp(200px,33vw,370px)}}
 @media(max-width:760px){
-  .lunar-landscape{background-position:73% center}
-  .sky::after{background:linear-gradient(#090636 0%,transparent 28%,transparent 66%,#090636 100%)}
-  .scene-poster{background-image:url(assets/scene-390.webp)}
   .actions{gap:12px}
   .actions>*{font-size:13px}
   .actions a{padding:0 10px}
-  .actions svg,#fire svg,#launch svg{width:16px;height:16px}
   #pause{min-width:30px;width:30px}
-  #hits{font-size:12px}
   .about-opening,.about-closing{grid-template-columns:1fr;gap:30px}
   .portrait{max-width:450px}
   .portrait img{aspect-ratio:1/1;object-position:50% 66%;border-top-right-radius:54px}
@@ -239,9 +179,7 @@ footer{--yellow:#ffe0a5}
   .campus{grid-row:3}
   .work-head h2{font-size:clamp(32px,7.8vw,57px)}
 }
-@media(max-width:375px){.actions{gap:8px}.actions>*{font-size:11px}.actions svg,#fire svg,#launch svg{width:14px}}
 @media(prefers-reduced-motion:reduce){
-  html:not(.motion-override) .lunar-landscape,html:not(.motion-override) .starlight,html:not(.motion-override) .scene-poster,
   html:not(.motion-override) .location span{animation-play-state:paused}
   html:not(.motion-override) *{transition-duration:0s!important}
 }
@@ -251,18 +189,11 @@ footer{--yellow:#ffe0a5}
 #play-scene:hover{background:#362462}
 @media(max-width:760px){
   #play-scene{right:auto;left:6vw;bottom:15px;font-size:13px}
-  .actions{display:grid;width:max-content;grid-template-columns:auto auto;column-gap:16px;row-gap:0}
-  .actions a{grid-column:1/-1;justify-self:start}
+
 }
 
 .actions button[aria-disabled="true"]{opacity:.63;cursor:default}
-#fire,#launch{min-width:122px;justify-content:flex-start}
-html[data-section] header{--nav-light:#a4e9ff;--nav-back:#100d2a}
-#about{background:radial-gradient(ellipse at 7% 12%,#252445,transparent 63%),#140f29}
-#work{background:radial-gradient(ellipse at 94% 0,var(--project-glow,#1a3d65),transparent 58%),#120f2b}
-#lab{background:radial-gradient(ellipse at 4% 95%,#183646,transparent 69%),#110f28}
 @media(max-width:760px){
-  #fire,#launch{min-width:102px}
 }
 
 .project-photo.software img{aspect-ratio:auto;object-fit:contain;border-radius:7px;border:1px solid #ffffff26}

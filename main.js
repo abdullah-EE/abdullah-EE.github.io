@@ -1,6 +1,6 @@
-import {globe} from './globe.js?v=g19';
-import {replay} from './replay.js?v=g19';
-import {orbit} from './orbit.js?v=g19';
+import {globe} from './globe.js?v=aa01';
+import {replay} from './replay.js?v=aa01';
+import {assembly} from './orbit.js?v=aa01';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,14 +12,14 @@ const pause=$('#pause'),sound=$('#sound');
 let audio,volume,paused=motion.matches;
 function play(type){
   if(!audio||!volume.gain.value)return;
-  const now=audio.currentTime, hit=type==='hit',zap=type==='zap',takeoff=type==='launch';
-  const dur=takeoff?.7:hit?.45:zap?.18:.1;
+  const now=audio.currentTime, hit=type==='lock',takeoff=type==='launch';
+  const dur=takeoff?1.25:hit?.19:.09;
   const amp=audio.createGain();amp.connect(volume);
-  amp.gain.setValueAtTime(.001,now);amp.gain.linearRampToValueAtTime(takeoff?.11:hit?.18:.055,now+.01);
+  amp.gain.setValueAtTime(.001,now);amp.gain.linearRampToValueAtTime(takeoff?.10:hit?.055:.035,now+.01);
   amp.gain.exponentialRampToValueAtTime(.001,now+dur);
-  const tone=audio.createOscillator();tone.type=hit||takeoff?'triangle':zap?'sawtooth':'square';
-  tone.frequency.setValueAtTime(takeoff?80:hit?150:zap?1250:520,now);
-  tone.frequency.exponentialRampToValueAtTime(takeoff?222:hit?32:zap?90:780,now+dur*.8);
+  const tone=audio.createOscillator();tone.type=takeoff?'triangle':'sine';
+  tone.frequency.setValueAtTime(takeoff?53:hit?800:520,now);
+  tone.frequency.exponentialRampToValueAtTime(takeoff?140:hit?460:780,now+dur*.8);
   tone.connect(amp);tone.start();tone.stop(now+dur);
   if(hit||takeoff){
     const noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*dur),audio.sampleRate);
@@ -46,6 +46,7 @@ function updatePause(){
   pause.querySelector('path').setAttribute('d',paused?'M5 3 14 9 5 15Z':'M6 3v12m6-12v12');
   document.documentElement.classList.toggle('paused',paused);
   $('#play-scene').hidden=!paused;
+  engine.motion();
   schedule();
 
   if(paused){$('h1').getAnimations({subtree:true}).forEach(a=>a.cancel());restore()}
@@ -85,30 +86,12 @@ function restore(){for(const [el,ch] of letters){el.textContent=ch;el.classList.
 let elapsed=0,last=0,due=0,visible=true,frame=0;
 const animatePlanet=globe($('#planet'));
 animatePlanet(0);
-const engine=orbit($('#space'),play,({firing,flying})=>{
-  $('#fire').setAttribute('aria-disabled',String(firing));
-  $('#launch').setAttribute('aria-disabled',String(flying));
-  $('#fire span').textContent=firing?'Recharging':'Fire laser';
-  $('#launch span').textContent=flying?'In flight':'Rocket assist';
-});
-$('.sky').classList.add('scene-ready');
+const engine=assembly(play,()=>paused,enableMotion);
 $('#play-scene').onclick=()=>{
   enableMotion();
+  engine.start();
   $('#pause').focus({preventScroll:true})
 };
-function fire(){
-  if(paused)enableMotion();
-  engine.shoot()
-}
-$('#fire').onclick=fire;
-$('#launch').onclick=()=>{
-  if(paused)enableMotion();
-  engine.launch()
-};
-$('.sky').onclick=e=>{if(!e.target.closest('button'))fire()};
-document.addEventListener('keydown',e=>{
-  if(e.code==='Space'&&scrollY<100&&!e.repeat&&e.target===document.body){e.preventDefault();fire()}
-});
 updatePause();
 const watch=new IntersectionObserver(entries=>{for(const e of entries){
   if(e.target.id==='home'){
@@ -132,7 +115,7 @@ function tick(now){
   due=(due&&now-due<12?due:now)+1000/60;
   last=now;
   elapsed+=dt;
-  engine.draw(dt);
+  engine.tick(dt);
   animatePlanet(elapsed);
 }
 document.addEventListener('visibilitychange',schedule);
@@ -180,8 +163,6 @@ $('#work').addEventListener('keydown',e=>{
   if(directory.contains(document.activeElement))links[current].focus({preventScroll:true})
 });
 const nav=[...document.querySelectorAll('header nav a')];
-const theme=document.querySelector('meta[name="theme-color"]');
-const themeColors={home:'#090722',about:'#30192d',work:'#0a2039',lab:'#0a292c',contact:'#271737'};
 let navFrame=0;
 function updateNav(){
   navFrame=0;
@@ -191,7 +172,7 @@ function updateNav(){
   const section=selected?.hash.slice(1)||'home';
   if(document.documentElement.dataset.section===section)return;
   document.documentElement.dataset.section=section;
-  theme.content=themeColors[section];
+
   nav.forEach(a=>{if(a===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
 addEventListener('scroll',()=>{
@@ -213,13 +194,3 @@ const reveals=new IntersectionObserver(entries=>{
   }
 },{threshold:.35});
 document.querySelectorAll('h2').forEach(el=>reveals.observe(el));
-const sectionLinks=document.querySelectorAll('header a,.actions a,.end a[href="#home"]');
-for(const link of sectionLinks)link.addEventListener('click',()=>{
-  if(paused)return;
-  const destination=$(link.hash);
-  const visuals=destination.querySelector('.wrap')||destination.querySelector('.intro');
-  visuals?.animate([
-    {opacity:.7,transform:'translateY(18px)'},
-    {opacity:1,transform:'none'}
-  ],{duration:730,easing:'cubic-bezier(.2,.7,.36,1)'})
-});
