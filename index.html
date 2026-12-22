@@ -9,19 +9,17 @@
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
   <meta property="og:description" content="I build robots and the tools to test them. Follow a launch from assembly to touchdown, then see the experiments behind it.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-16.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-17.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/ridge.webp">
-  <link rel="preload" as="image" href="assets/aerial.webp">
-  <link rel="preload" as="image" href="assets/lander.webp">
   <link rel="stylesheet" href="site.css?v=aa02">
   <noscript><style>.project-list article{display:block!important}#pad,#planet{display:none}</style></noscript>
-  <script type="module" src="main.js?v=16"></script>
+  <script type="module" src="main.js?v=17"></script>
   <link rel="stylesheet" href="electric.css?v=14">
-  <link rel="stylesheet" href="story.css?v=16">
+  <link rel="stylesheet" href="story.css?v=17">
   <script type="module" src="circuits.js?v=aa01"></script>
 </head>
 <body>
@@ -34,12 +32,17 @@
 <main>
 <header>
   <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="46" height="32" alt=""></a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a><button data-index aria-haspopup="dialog" aria-controls="catalog" title="Project index (Ctrl or ⌘ K)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Index</button></nav>
   <div class="controls" hidden>
     <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
     <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg><span>Motion on</span></button>
   </div>
 </header>
+<dialog id="catalog" aria-labelledby="indexTitle">
+  <button aria-label="Close index">×</button>
+  <h2 id="indexTitle">Project index</h2>
+  <nav aria-label="All projects"></nav>
+</dialog>
 <section class="hero" id="home" aria-label="Introduction">
   <div class="sky">
     <div class="horizon" aria-hidden="true"></div>
@@ -122,14 +125,81 @@
 <div class="crossing homebound" aria-hidden="true"><canvas width="1800" height="620"></canvas></div>
 <section id="work" tabindex="-1" aria-labelledby="workTitle">
   <div class="wrap">
-    <div class="work-head"><h2 id="workTitle">Selected work</h2></div>
-    <div class="featured-work" aria-label="Featured projects">
-      <a href="#realsim"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt=""><span><strong>RealSim</strong><small>One virtual wall in 1,988 recorded LiDAR scans</small></span><svg><use href="#up"/></svg></a>
-      <a href="#junction"><img src="assets/sorting.webp" width="480" height="460" loading="lazy" alt=""><span><strong>Brick sorting</strong><small>Physical arm · 48 hours at Junction</small></span><svg><use href="#up"/></svg></a>
-      <a href="#so101"><img src="assets/arm.webp" width="768" height="640" loading="lazy" alt=""><span><strong>SO-101 study</strong><small>Simulation · 12 layouts, 3 controllers</small></span><svg><use href="#up"/></svg></a>
+    <div class="work-head"><h2 id="workTitle">Selected work</h2><button data-index>All 12 projects ↗</button></div>
+    <div class="featured-work" aria-label="Browse work by subject">
+      <section class="volume open">
+        <button aria-expanded="true" aria-controls="robots-list"><span>01</span> Robotics</button>
+        <div id="robots-list" class="page">
+          <div><h3>Robotics</h3>
+            <a href="#realsim"><b>RealSim</b><small>Testing a virtual wall against 1,988 LiDAR scans</small></a>
+            <a href="#junction"><b>Autonomous brick sorting</b><small>Watch our arm at the Intel Physical AI Challenge</small></a>
+            <a href="#so101"><b>SO-101 in simulation</b><small>Compare three controllers on 12 layouts</small></a>
+          </div>
+          <svg viewBox="0 0 260 285" aria-hidden="true">
+            <ellipse cx="134" cy="245" rx="115" ry="18" stroke-dasharray="3 6"/>
+            <path d="M131 221l-5 16 8 9h83l9-8-10-21zM145 217l-3-33 42-68 33 14-14 86z" fill="var(--page)"/>
+            <path d="M170 210l-8-19 34-57 9 6-14 67zM157 222h44m-63 8h46m-42 6h48"/>
+            <path d="M194 146l-71-74 21-34 73 68z" fill="var(--page)"/>
+            <path d="M185 119l-44-50 7-11 46 43zM153 71l22 24"/>
+            <circle cx="205" cy="125" r="25" fill="var(--page)"/><circle cx="205" cy="125" r="15"/><circle cx="205" cy="125" r="6" fill="currentColor"/>
+            <path d="M134 73L73 112 49 94l59-52z" fill="var(--page)"/>
+            <path d="M110 57L72 92l50-29m-15-26Q65 35 55 81"/>
+            <circle cx="129" cy="54" r="26" fill="var(--page)"/><circle cx="129" cy="54" r="17"/><circle cx="129" cy="54" r="7" fill="currentColor"/>
+            <path d="M46 101h33v29H46zM38 129h49v15H38zM49 144l-16 15 3 28-12-6-3-28 11-11m42 2 16 15-3 28 12-6 3-28-11-11M49 118h28m-26 5h19" fill="var(--page)"/>
+            <path d="M62 156l22 12v24l-22 13-22-13v-24zM41 168l21 12 22-12m-22 12v25"/>
+            <path d="M62 213v25m-11-9 11 11 12-11m-70-93h14M8 122l12 5m91 9h14m-17-10 10-5" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+      </section>
+      <section class="volume">
+        <button aria-expanded="false" aria-controls="electronics-list"><span>02</span> Electronics</button>
+        <div id="electronics-list" class="page" inert>
+          <div><h3>Electronics</h3>
+            <a href="#memristors"><b>Memristor research</b><small>OCEANAut at the University of Turku</small></a>
+            <a href="#motor"><b>12 V CAN motor controller</b><small>STM32G0 circuit design and fault handling</small></a>
+            <a href="#stove"><b>Gesture-controlled stove</b><small>Watch our touchless prototype</small></a>
+            <a href="#sensor"><b>Self-powered pressure sensor</b><small>Modelling the power available from heat and motion</small></a>
+          </div>
+          <svg viewBox="0 0 260 285" aria-hidden="true">
+            <g transform="translate(130 140) rotate(-22)"><rect x="-68" y="-68" width="136" height="136" rx="9"/><rect x="-55" y="-55" width="110" height="110" rx="6"/>
+            <path d="M-44-68v-36m22 36v-45M0-68v-22m22 22v-45m22 45v-32M-44 68v36m22-36v45M0 68v22m22-22v45m22-45v32M-68-44h-36m36 22h-45M-68 0h-22m22 22h-45m45 22h-32M68-44h36m-36 22h45M68 0h22m-22 22h45m-45 22h32"/>
+            <circle cx="-44" cy="-43" r="4"/><path d="M-44 12h14l10-33 13 55L8-41 22 9l6-15 4 18h12"/><path d="M-48 43h93M-46-32h20" stroke-dasharray="3 6"/></g>
+          </svg>
+        </div>
+      </section>
+      <section class="volume">
+        <button aria-expanded="false" aria-controls="software-list"><span>03</span> Software</button>
+        <div id="software-list" class="page" inert>
+          <div><h3>Software</h3>
+            <a href="#jury"><b>JuryAI</b><small>Second place in IBM’s AI Governance track</small></a>
+            <a href="#opiske"><b>Opiske</b><small>Student discounts with restaurant clients</small></a>
+            <a href="#mergero"><b>Mergero</b><small>Finding private companies and verifying sources</small></a>
+          </div>
+          <svg viewBox="0 0 260 285" aria-hidden="true">
+            <g transform="rotate(8 130 130)"><rect x="65" y="43" width="172" height="135" rx="7"/><path d="M65 69H237m-157-13h30" stroke-dasharray="4 6"/></g>
+            <g transform="rotate(-9 130 130)"><rect x="20" y="78" width="185" height="148" rx="7" fill="var(--page)"/><path d="M20 104H205M86 135l-30 26 30 28m51-54 30 26-30 28m-12-66-27 77M34 91h3m6 0h3m6 0h3"/></g>
+            <path d="M185 189l3 60 14-18 21 26 11-8-18-25 24-4z" fill="var(--page)"/>
+          </svg>
+        </div>
+      </section>
+      <section class="volume">
+        <button aria-expanded="false" aria-controls="studio-list"><span>04</span> On the web</button>
+        <div id="studio-list" class="page" inert>
+          <div><h3>On the web</h3>
+            <a href="#robotics-week"><b>Helsinki Robotics Week</b><small>Organising visits and building the event site</small></a>
+            <a href="#flight"><b>First Flight</b><small>Drawing and animating this portfolio</small></a>
+          </div>
+          <svg viewBox="0 0 260 285" aria-hidden="true">
+            <g transform="rotate(34 130 140)"><path d="M101 196V94Q103 52 130 20Q157 52 159 94V196ZM101 100H159M107 68H153M100 174H160M101 133L71 188V220L101 187M159 133L189 188V220L159 187M114 196L110 210H150L146 196M118 214L130 270 142 214M130 24V6"/>
+            <circle cx="130" cy="133" r="17"/><circle cx="130" cy="133" r="12"/></g>
+            <path d="M36 99L127 8M164 273l75-75m-192 49-18 18M32 144h22m-11-11v22m154 8h20m-10-10v20" stroke-dasharray="6 4"/>
+          </svg>
+        </div>
+      </section>
     </div>
+
     <div id="projects" tabindex="-1" aria-label="Project details">
-    <div class="arrows" hidden><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div>
+    <div class="arrows" hidden><button data-index aria-haspopup="dialog">Project index ↗</button><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div>
     <div class="project-layout">
       <nav class="directory" aria-label="Projects" hidden></nav>
       <div class="project-list" aria-live="polite">
@@ -252,8 +322,8 @@
         <article id="flight">
           <h3>First Flight</h3>
           <small>Interactive illustration · JavaScript and Canvas</small>
-          <p>I designed this scene around a simple constraint. If you swap the fuel tank and nose cone on the rack, the robot still has to assemble the rocket in the right order before it can follow it into flight.</p>
-          <figure class="project-photo"><img src="assets/flight-16.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
+          <p>I drew the robot and rocket in Canvas using the colours of the sky above the ridge. Swap the parts on the rack and watch the hands change course. The robot still needs to fit the tank before it can plug in the power module, attach the booster and lock the nose cone.</p>
+          <figure class="project-photo"><img src="assets/flight-17.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
           <p>I used inverse kinematics to keep the hands on each part and the feet planted on the ridge. In flight, scrolling sets a destination. When you stop, the robot brakes, turns upright and holds position with its thrusters. In <a href="#so101">my SO-101 simulation</a>, I gave a model 31 demonstrations and let it learn how to reach a new target.</p>
           <a class="external" href="#home">Back to the launch site ↑</a>
         </article>

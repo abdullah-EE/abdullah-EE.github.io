@@ -1,41 +1,40 @@
-import {studio,clamp,ease,mix,ready} from './machines.js?v=16';
+import {studio,clamp,ease,mix} from './machines.js?v=17';
 
-const buildTime=6.8;
+const cycle=2.52;
+const buildTime=cycle*4+.4;
 const launchTime=3.5;
 const step=(time,start,end)=>ease((time-start)/(end-start));
 const tau=2*Math.PI;
-const rest={turn:-.75,lean:0,bend:0,hold:0,gripX:0,gripY:0,flight:0,fire:0,time:0,look:0};
+const rest={turn:-.85,lean:0,bend:0,hold:0,gripX:0,gripY:0,flight:0,fire:0,time:0,look:0};
+const locks=[0,1,2,3].map(i=>cycle*(i+.824));
 
-function pickup(time,start,x,endY,graspHeight) {
-  const elapsed=time-start;
-  const lift=step(elapsed,.68,1.62);
-  const swing=step(elapsed,1.36,2.42);
-  const seat=step(elapsed,2.41,2.91);
-  const carryHeight=endY-53;
-  const bottom=mix(640,carryHeight,lift)+53*seat;
-  const horizontal=mix(x,241,swing);
-  const gripY=bottom-graspHeight;
-  const hold=step(elapsed,.03,.67)*(1-step(elapsed,2.97,3.33));
-  const reach=step(elapsed,0,.66)*(1-step(elapsed,2.99,3.34));
+// Each piece has an actual resting point, a clearance height and a lock axis.
+// The robot and the part share one grip coordinate throughout the carry.
+function pickup(time,start,x,base,tx,ty,clearance,grasp,span,sideways=false){
+  const t=time/cycle-start;
+  const lift=step(t,.18,.45);
+  const swing=step(t,.38,.72);
+  const join=step(t,.70,.824);
+  const reach=step(t,0,.18)*(1-step(t,.867,1));
+  const bottom=mix(base,clearance,lift)+(ty-clearance)*(sideways?step(t,.52,.72):join);
+  const horizontal=mix(x,tx+(sideways?62:0),swing)-(sideways?62*join:0);
+  const gripY=bottom-grasp;
   const offset=horizontal-534;
-  return {
-    x:horizontal,y:bottom,
-    pose:{...rest,time,hold,gripX:horizontal,gripY,
-      lean:offset*.367*reach,
-      bend:reach*(80*(1-lift)+Math.max(0,gripY-355)*.16),
-      turn:Math.tanh(offset/148),
-      look:reach*Math.tanh(offset/160)*(.27-.54*lift+.27*seat)}
-  };
+  const yaw=Math.tanh(offset/128);
+  return {x:horizontal,y:bottom,pose:{...rest,time,hold:reach,gripX:horizontal,gripY,gripWidth:span,
+    lean:offset*.372*reach,
+    bend:reach*Math.max(0,gripY-360)*.56,
+    turn:yaw,look:reach*yaw*(gripY-335)*.00145}};
 }
-
 function vehicle(painter,x,y,angle,scale,power,time){
   painter.layer(x,y,angle,scale,()=>{
     painter.engine(0,275,power,time);
     painter.tank(0,96);
+    painter.cell(0,65,1,time);
+    for(const side of [-1,1])painter.booster(side*56,251,side,1);
     painter.nose(0,-81);
   });
 }
-
 function dust(painter,x,y,power,spread){
   if(power<=0)return;
   painter.bloom(x,y,146,'#ff9c5c',power,.38);
@@ -45,13 +44,15 @@ function dust(painter,x,y,power,spread){
       radius,i%3?'#e5a29a':'#8c77c1',power*.23,.56);
   }
 }
-
 function assemblyView(painter,seconds,launch,now,rotation){
-  const offset=78*Math.cos(rotation*Math.PI);
-  const tank=pickup(seconds,0,815-offset,521,93);
-  const tip=pickup(seconds,3.35,815+offset,344,55);
-  const pose=seconds<3.35?tank.pose:tip.pose;
-  if(seconds>3.04&&seconds<3.72)pose.turn=2*step(seconds,3.04,3.72)-1;
+  const offset=93*Math.cos(rotation*Math.PI);
+  const tank=pickup(seconds,0,815-offset,640,241,521,444,87,47);
+  const cell=pickup(seconds,1,815,490,241,490,386,32,30,true);
+  const wing=pickup(seconds,2,815,640,297,676,492,90,23,true);
+  const tip=pickup(seconds,3,815+offset,640,241,344,301,47,47);
+  const phase=seconds/cycle;
+  const pose=[tank,cell,wing,tip][Math.min(3,Math.floor(phase))].pose;
+  for(let i=1;i<=3;i++)if(Math.abs(phase-i)<.125)pose.turn=2*step(phase,i-.125,i+.125)-1;
   const ignition=step(launch,0,.43);
   const lift=clamp((launch-.44)/2.35);
   const follow=clamp((launch-1.1)/2.36);
@@ -65,37 +66,35 @@ function assemblyView(painter,seconds,launch,now,rotation){
   painter.foundation(241);
   painter.bloom(240,700,156,'#070720',.97*(1-step(lift,0,.38)),.1);
   painter.bloom(529,700,212,'#04071a',.95*(1-step(follow,0,.33)),.09);
-  for(const foot of [438,630])painter.bloom(foot,700,83,'#050718',1-step(follow,0,.28),.12);
+  for(const foot of [458,610])painter.bloom(foot,700,83,'#050718',1-step(follow,0,.28),.12);
+  const deploy=step(phase,2.87,3.16);
   if(seconds>=buildTime){
     Object.assign(pose,rest,{
       time:now,lean:43*follow+3*Math.sin(now*1.5),bend:54*crouch+1.6*Math.cos(now*2),
-      turn:-.75,look:.42*step(launch,.45,1.36)+.1*fire,
+      look:.42*step(launch,.45,1.36)+.1*fire,
       flight:step(launch,1.16,2.05),hover:.78,fire
     });
     vehicle(painter,rx,ry-275,-lift*.56,1-.19*lift,ignition,now);
   }else{
     painter.engine(241,700,0,now);
+    painter.booster(185,676,-1,deploy);
   }
-  painter.layer(bx,by,0,1,()=>{
-    painter.layer(534,420,-follow*.57,1,()=>{
-      painter.layer(-534,-420,0,1,()=>{
-        painter.robot(pose,()=>{
-          if(seconds<buildTime){
-            const depth=Math.sin(rotation*Math.PI);
-            painter.layer(tank.x,tank.y-16*depth,0,1-.12*depth,()=>painter.tank(0,0));
-            painter.layer(tip.x,tip.y+16*depth,0,1+.08*depth,()=>painter.nose(0,0));
-          }
-        });
-      });
-    });
+  painter.layer(534+bx,420+by,-follow*.57,1,()=>{
+    painter.layer(-534,-420,0,1,()=>painter.robot(pose,()=>{
+      if(seconds>=buildTime)return;
+      const depth=Math.sin(rotation*Math.PI);
+      painter.layer(tank.x,tank.y-16*depth,0,1-.12*depth,()=>painter.tank(0,0));
+      painter.booster(wing.x,wing.y,1,deploy);
+      painter.cell(cell.x,cell.y,step(phase,1.82,2.05),seconds);
+      painter.layer(tip.x,tip.y+16*depth,0,1+.08*depth,()=>painter.nose(0,0));
+    }));
   });
-  for(const [lock,height] of [[2.91,521],[6.26,344]]){
-    const flash=clamp(1-Math.abs(seconds-lock)/.24);
-    if(flash>0)painter.bloom(240,height,112,'#63eaff',flash,.17);
-  }
+  const seams=[[273,520],[265,455],[282,573],[275,343]];
+  locks.forEach((lock,i)=>painter.spark(...seams[i],(seconds-lock)/.36,seconds));
   dust(painter,241,698,ignition*(1-step(launch,.55,2.2)),step(launch,0,2.1));
   dust(painter,540,695,fire*(1-step(launch,1.65,3)),step(launch,1.1,3));
 }
+
 
 // Scroll selects a destination, never a pose. Position and pitch each have
 // their own inertia. Exact critical damping remains stable on slow frames.
@@ -201,10 +200,10 @@ export function assembly(play,paused,resume){
   let rotation=0,swapped=false,resetTime=0;
   let scrollFrame=0,lastDraw='',lastArrival=-1,returning=false;
   let landingFrame=0,destination=0,lastStep=0;
-  let limit=1,loaded=false,airFrame=0;
+  let limit=1,airFrame=0;
   function airborne(now){
     airFrame=0;
-    if(!loaded||document.hidden)return;
+    if(document.hidden)return;
     let visible=false;
     for(const pass of passes){
       if(!pass.active)continue;
@@ -222,7 +221,6 @@ export function assembly(play,paused,resume){
     button.querySelector('span').textContent=requested||playing?'Launching…':'Launch';
   }
   function draw(){
-    if(!loaded)return;
     const idle=seconds===buildTime&&launch===0&&!paused();
     const key=seconds+'|'+launch+'|'+rotation+(idle?'|'+Math.floor(elapsed*18):'');
     if(key===lastDraw)return;
@@ -250,7 +248,6 @@ export function assembly(play,paused,resume){
     draw();
   }
   function tick(dt){
-    if(!loaded)return;
     elapsed+=dt;
     if(resetTime>0){
       resetTime=Math.max(0,resetTime-dt*(requested?1.9:1));
@@ -263,7 +260,7 @@ export function assembly(play,paused,resume){
     }else if(seconds<buildTime){
       const before=seconds;
       seconds=Math.min(buildTime,seconds+dt*(requested?1.65:1));
-      for(const lock of [2.91,6.26])if(before<lock&&seconds>=lock)play('lock');
+      for(const lock of locks)if(before<lock&&seconds>=lock)play('lock');
       if(seconds===buildTime){
         if(requested)depart();
         controls();
@@ -302,7 +299,6 @@ export function assembly(play,paused,resume){
     scrollFrame=0;
     const distance=Math.max(0,scrollY);
     const still=paused();
-    if(!loaded)return;
     const progress=clamp(distance/home.offsetHeight);
     if(still||progress>=1){
       if(resetTime>0){
@@ -371,17 +367,8 @@ export function assembly(play,paused,resume){
   window.addEventListener('resize',measure);
   new ResizeObserver(measure).observe(document.body);
   document.addEventListener('visibilitychange',schedule);
-  ready.then(()=>{
-    loaded=true;
-    seconds=paused()||scrollY>1?buildTime:0;
-    pad.classList.add('loaded');
-    controls();
-    update();
-    draw();
-  },()=>{
-    pad.hidden=button.hidden=build.hidden=true;
-  });
-  if(paused()||scrollY>1)seconds=buildTime;
+  seconds=paused()||scrollY>1?buildTime:0;
+  pad.classList.add('loaded');
   measure();
   draw();
   controls();
