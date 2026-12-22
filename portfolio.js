@@ -120,7 +120,7 @@ const artwork=new IntersectionObserver(entries=>{
     entry.target.classList.add('ready');
     artwork.unobserve(entry.target);
     if(entry.target.id==='contact'){
-      import('./touchdown.js?v=23').then(({mountLanding})=>mountLanding($('.landing-scene')));
+      import('./touchdown.js?v=24').then(({mountLanding})=>mountLanding($('.landing-scene')));
     }
   }
 },{rootMargin:'640px 0px'});
