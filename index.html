@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#050b1d">
   <title>Abdullah Al Abbas | Robotics and electronics</title>
-  <meta name="description" content="I study Digital Systems and Design at Aalto University. Explore my robotics simulations, embedded electronics, and research into energy harvesting.">
+  <meta name="description" content="Abdullah Al Abbas, Digital Systems and Design at Aalto University. Robot learning, simulation, and the electronics that make machines move.">
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
-  <meta property="og:description" content="From teaching a simulated arm to pick up a block to modeling how body heat might power a sensor. Selected engineering work from Espoo, Finland.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/saturn-preview.jpg">
+  <meta property="og:description" content="I build robots and the tools to test them. Follow a launch from assembly to touchdown, then see the experiments behind it.">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/first-flight.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
@@ -17,9 +17,9 @@
   <link rel="preload" as="image" href="assets/ridge.webp">
   <link rel="stylesheet" href="site.css?v=aa02">
   <noscript><style>.project-list article{display:block!important}#pad,#planet{display:none}</style></noscript>
-  <script type="module" src="main.js?v=13"></script>
-  <link rel="stylesheet" href="electric.css?v=13">
-  <link rel="stylesheet" href="story.css?v=13">
+  <script type="module" src="main.js?v=14"></script>
+  <link rel="stylesheet" href="electric.css?v=14">
+  <link rel="stylesheet" href="story.css?v=14">
   <script type="module" src="circuits.js?v=aa01"></script>
 </head>
 <body>
@@ -46,33 +46,24 @@
     <div class="starlight" aria-hidden="true"></div>
 
     <div id="pad" aria-hidden="true">
-      <div class="footprints"></div>
-      <canvas id="plume" width="560" height="512"></canvas>
-      <div id="craft" aria-hidden="true">
-        <div class="exhaust"></div>
-        <img src="assets/hull13.webp" alt="" width="240" height="720">
-        <img id="barrel" src="assets/mid13.webp" width="240" height="720" alt="">
-        <img id="fairing" src="assets/nose13.webp" alt="" width="240" height="720">
-      </div>
-      <canvas id="builder" width="208" height="400"></canvas>
-      <div class="joint"></div>
+      <canvas id="builder" width="1200" height="1460"></canvas>
     </div>
     <button id="play-scene" hidden><span aria-hidden="true">▶</span> Play animation</button>
   </div>
   <div class="intro">
-    <div class="location"><span></span>Robotics &amp; electronics</div>
+    <div class="location"><span></span>Robotics &amp; electronics · Aalto University</div>
     <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
-    <p>I study Digital Systems and Design at <strong>Aalto University</strong>. I build <a href="#realsim">robot simulators</a> and design embedded electronics.</p>
+    <p>I build <a href="#realsim">simulators</a> to test how robots handle situations they’ve never seen before.</p>
     <div class="actions">
-      <a href="#about">Read my story <svg><use href="#down"/></svg></a>
-      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Watch launch</span></button>
+      <a href="#work">See my work <svg><use href="#down"/></svg></a>
+      <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Launch</span></button>
     </div>
   </div>
   <div class="baseline">
     <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
     <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
-    <a class="scene-credit" href="#realsim">Meet the G1 in RealSim <svg><use href="#up"/></svg></a>
-    <button id="build" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>Replay build</span></button>
+    <a class="scene-credit" href="#flight">How I built this scene <svg><use href="#up"/></svg></a>
+    <button id="build" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>Swap &amp; replay</span></button>
   </div>
 </section>
 <section id="about" tabindex="-1">
@@ -84,16 +75,17 @@
       </figure>
       <div class="prose">
         <h2 aria-label="About me">Ab<span class="diode">o</span>ut me.</h2>
-        <p class="lead">This past year I’ve won national wrestling tournaments, trained robots and started researching semiconductors.</p>
-        <p>I like diving into things I know very little about. I’ll happily spend an afternoon asking someone who’s worked in a field for years what they’d probably consider very basic questions.</p>
-        <p>Working on robots got me wondering how often we try to fix something in software when we could change the circuit, or even the material itself. That question led me to <a href="#memristors">memristors</a> and the University of Turku’s OCEANAut project.</p>
+        <p class="lead">How much does a robot need to know before it can work on its own?</p>
+        <p>For the <a href="#flight">launch scene</a>, I gave the robot the exact position of each part. Swap the parts on the rack and it knows where to reach. On a real workbench, even figuring out where a part ends and the table begins can be a project of its own.</p>
+        <p>I study Digital Systems and Design at Aalto University. Working on robots got me wondering how often we try to solve a problem in software that we could solve in the circuit, or even in the material itself. That’s how I ended up working on both <a href="#motor">motor control</a> and <a href="#memristors">memristor research</a>.</p>
       </div>
     </div>
+    <div class="crossing" aria-hidden="true"><canvas width="1800" height="620"></canvas></div>
     <div class="story-run" id="lab">
       <figure><video class="run" aria-label="Reflex arm simulation in About" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>Reflex · Recorded MuJoCo simulation</figcaption></figure>
       <div class="prose">
-        <h3>A few centimetres.</h3>
-        <p>At Junction, my team taught a robot arm to inspect and sort bricks from demonstrations. By six in the morning it was running on its own. I still wanted to know how much we could change before it stopped working.</p>
+        <h3>Move the cube.</h3>
+        <p>At Junction, my team taught a robot arm to inspect and sort bricks from demonstrations. I remember taking a break in the sauna after hours of failed attempts. I went back to work and by six in the morning the arm was sorting on its own.</p>
         <p>In Reflex, I tried moving the cube and the bin between runs in a simulator. Replaying a fixed path worked on five of twelve layouts. The policy I trained on 31 demonstrations managed all twelve.</p>
         <a href="#so101">Inside Reflex ↗</a>
       </div>
@@ -111,7 +103,7 @@
     <div class="about-closing">
       <div class="prose">
         <h3>On the mat.</h3>
-        <p>I’ve always been competitive. Even after winning a tournament, I’d go home thinking about the points I gave away. I’d like to be able to compete with the best in the world at the things I’m working on now, too.</p>
+        <p>I won national wrestling tournaments in Qatar. I could win a match and still go home thinking about the points I’d given away. I recognise that part of myself every time I stay up trying to get one more run out of a robot.</p>
       </div>
       <div class="sport-photos">
         <figure><a href="assets/photos/on-the-mat.webp"><img src="assets/photos/on-the-mat.webp" width="491" height="780" loading="lazy" alt="A referee raising Abdullah’s hand after a wrestling match"></a></figure>
@@ -120,11 +112,12 @@
       <figure class="stage-photo"><a href="assets/photos/on-stage.webp"><img src="assets/photos/on-stage.webp" width="1280" height="854" loading="lazy" alt="Abdullah speaking on stage in a suit and red tie"></a><figcaption>Presenting in Finland</figcaption></figure>
       <div class="prose campus">
         <h3>Around Aalto.</h3>
-        <p>I like being part of the student community at Aalto. Helping organise <a href="#robotics-week">Helsinki Robotics Week</a>, working with AaltoAI, and becoming the Founder School ambassador for ELEC have introduced me to people I probably wouldn’t have met otherwise. I’ve learned a lot from them, and I like getting other students into those rooms too.</p>
+        <p>I helped organise <a href="#robotics-week">Helsinki Robotics Week</a>, work with AaltoAI and represent ELEC as a Founder School ambassador. I like being the person who can introduce two students working on opposite ends of the same problem.</p>
       </div>
     </div>
   </div>
 </section>
+<div class="crossing homebound" aria-hidden="true"><canvas width="1800" height="620"></canvas></div>
 <section id="work" tabindex="-1" aria-labelledby="workTitle">
   <div class="wrap">
     <div class="work-head"><h2 id="workTitle">Selected work</h2></div>
@@ -152,9 +145,17 @@
           <h3>RealSim</h3>
           <small>Current project · Robot simulation</small>
           <p>I’m building RealSim to test how a robot reacts to a new obstacle without rearranging the room for every run. The idea is to insert virtual objects into the sensor data the robot receives.</p>
-          <p>I built ROS 2 replay and policy training workflows, a rover recovery test and a way to compare planned drone paths with PX4 flight recordings. The Unitree G1 from the opening animation also appears here, in a simulator where I set up contact tests.</p>
+          <p>I built ROS 2 replay and policy training workflows, a rover recovery test and a way to compare planned drone paths with PX4 flight recordings. For contact tests, I can place a simulated Unitree G1 next to an object, change its position and repeat the trial.</p>
           <figure class="project-photo software"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt="RealSim showing a simulated Unitree G1 beside a drum and the task settings"><figcaption>Setting up a contact trial in the Unitree G1 simulator</figcaption></figure>
 
+        </article>
+        <article id="flight">
+          <h3>First Flight</h3>
+          <small>Interactive illustration · JavaScript and Canvas</small>
+          <p>I designed this scene around a simple constraint. If you swap the fuel tank and nose cone on the rack, the robot still has to assemble the rocket in the right order before it can follow it into flight.</p>
+          <figure class="project-photo"><img src="assets/first-flight.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
+          <p>In this animation, the rack supplies the coordinates. I calculate how the joints bend as the hands follow each part and the feet stay planted. In <a href="#so101">Reflex</a>, I gave a model 31 demonstrations and let it learn how to reach a new target.</p>
+          <a class="external" href="#home">Back to the launch site ↑</a>
         </article>
         <article id="opiske">
           <h3>Opiske</h3>
@@ -223,9 +224,9 @@
 </section>
 <footer id="contact" tabindex="-1">
   <div class="wrap">
-    <div id="dock" aria-hidden="true"></div>
+    <canvas id="dock" width="1000" height="1410" aria-hidden="true"></canvas>
     <h2>Say hello.</h2>
-    <p class="contact-note">I’m in Espoo. Get in touch if you’re working on robotics or electronics, or have a project you’d like to talk through.</p>
+    <p class="contact-note">I’m based in Espoo. If you’re trying to get a robot to do something it keeps getting wrong, I’d love to hear about it.</p>
     <a class="email" href="mailto:abdullahhaydar75@gmail.com">abdullahhaydar75@gmail.com <svg><use href="#up"/></svg></a>
     <div class="end"><span>© Abdullah Al Abbas</span>
       <a href="https://github.com/abdullah-EE">GitHub <svg><use href="#up"/></svg></a>

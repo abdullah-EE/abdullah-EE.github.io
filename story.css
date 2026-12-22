@@ -17,53 +17,6 @@
 @keyframes sky-glow {
   to{opacity:.45;transform:translate3d(1.5%,-1%,0)}
 }
-#planet {
-  width:min(41cqw,63cqh);
-  right:1.5%;
-  top:2%;
-  opacity:.94;
-  transform:none;
-  mask-image:none;
-  box-shadow:none;
-  filter:drop-shadow(0 0 20px #4789ff50);
-}
-#pad {
-  width:min(39cqw,60cqh);
-  left:77%;
-  top:auto;
-  bottom:10%;
-  transform:translateX(-50%);
-}
-#pad::before {
-  inset:83% -13% -5%;
-  background:radial-gradient(ellipse at 50% 82%,#050714fc 9%,#090d2abf 43%,transparent 72%);
-}
-#pad::after {
-  z-index:4;
-  inset:88% -8% -5%;
-  background:radial-gradient(ellipse at 26% 57%,#956db449,transparent 50%),
-    radial-gradient(ellipse at 77% 67%,#718fc835,transparent 39%);
-}
-#pad .deck{filter:drop-shadow(0 5px 5px #030512e6)}
-#plume {inset:0;width:100%;height:100%;z-index:3}
-#craft{z-index:2}
-#builder{z-index:3}
-.joint{z-index:4}
-#craft .exhaust {
-  display:block;
-  opacity:var(--fire,0);
-  position:absolute;
-  left:35%;
-  width:30%;
-  height:52%;
-  top:96%;
-  background:radial-gradient(ellipse at 50% 5%,white 1%,#ffeac7 12%,#f5b38c 27%,#e8887860 51%,transparent 76%);
-  clip-path:none;
-  filter:blur(.5px);
-  animation:flare .12s ease-in-out infinite alternate;
-}
-#craft:not(.firing) .exhaust{animation:none}
-@keyframes flare{to{transform:scale(.87,1.12)}}
 .baseline .scene-credit {
   margin-left:auto;
   color:#c2d5ed;
@@ -147,8 +100,8 @@
   .hero .sky::after{
     background:linear-gradient(0deg,var(--ink),transparent 15%,transparent 89%,var(--ink));
   }
-  #planet{width:min(61cqw,75cqh);right:22%;top:-4%}
-  #pad{width:min(83cqw,90cqh);left:57%;bottom:9%}
+
+
   .baseline .scene-credit{display:none}
   .baseline #build{margin-left:auto}
   .featured-work{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
@@ -160,56 +113,84 @@
   #about::before,#work::after{background-position:70% top}
   #projects{scroll-margin-top:70px}
 }
-/* Keep the ground plane aligned with the feet across aspect ratios. */
+
 .hero .horizon {background-size:100% 100%}
 #planet {
-  width:min(54cqw,92cqh);
-  top:-6%;
-  right:-12%;
+  position:absolute;
+  width:min(78cqw,125cqh);
+  top:-16%;
+  right:-18%;
   height:auto;
+  opacity:.94;
+  transform:rotate(-21deg);
+  box-shadow:none;
   border-radius:0;
-  transform:rotate(-19deg);
-  filter:none;
-  opacity:.92;
+  mask-image:none;
 }
+header:not(.scrolled){background:linear-gradient(#040a1b99,transparent);text-shadow:0 1px 6px #041029}
+header .controls button{text-shadow:0 1px 6px #041029}
+header.scrolled{background:#060d20;transition:padding .22s}
 #pad {
-  width:min(46cqw,69cqh);
-  bottom:10.6%;
-  left:77%;
-  transform:translate(-50%,16%);
+  aspect-ratio:1000/810; width:min(51cqw,84cqh);
+  top:auto;
+  left:73.8%;
+  bottom:11%;
+  transform:translate(-50%,13.58%);
 }
 #pad::before,#pad::after{display:none}
-#builder{left:38.39286%;top:15.13672%;width:33.75%;height:70.9961%}
-#pad .footprints {
-  width:100%;
-  height:22%;
-  bottom:5%;
-  background:radial-gradient(ellipse 15% 6% at 38% 48%,#010419ed,transparent),
-    radial-gradient(ellipse 16% 7% at 62% 44%,#03041bfa,transparent),
-    radial-gradient(ellipse 40% 12% at 56% 51%,#0a071c9c,transparent);
+#pad #builder{bottom:0;left:-10%;width:120%;height:auto}
+.intro p{max-width:min(23em,39vw);text-wrap:pretty}
+#about .lead{font-size:clamp(23px,2.1vw,34px)}
+.crossing {
+  position:relative;
+  width:100vw;
+  height:clamp(320px,36vw,680px);
+  margin:4vw 0 1vw calc(50% - 50vw);
+  overflow:hidden;
+  background:url(assets/stratosphere.webp) center/cover;
+  mask-image:linear-gradient(transparent,#000 21%,#000 82%,transparent);
 }
-#pad .joint{top:41%}
-#craft .exhaust{height:40%;width:42%;left:29%;top:95%}
-body>#craft {z-index:5;pointer-events:none}
+.crossing canvas {display:block;width:100%;height:100%}
+#about .story-run{margin-top:4vw}
+.homebound{margin:0;width:100%;background-image:url(assets/ridge.webp);background-position:60% 75%}
 #contact {
-  background:linear-gradient(180deg,var(--ink),transparent 68%),linear-gradient(90deg,var(--ink),transparent 90%),url(assets/ridge.webp) 0 0/100% 100%;
+  background:linear-gradient(180deg,var(--ink),transparent 55%),linear-gradient(90deg,var(--ink),transparent 82%),url(assets/ridge.webp) 0 0/100% 100%;
+  min-height:clamp(560px,51vw,890px);
 }
-#contact #dock {width:min(9vw,130px);height:2px;top:88%;right:9%;opacity:0}
 #contact .wrap{position:static}
-#contact .end{position:relative;z-index:6}
-#contact .contact-note{max-width:min(35ch,55vw)}
-#contact .email{color:var(--mint)}
-#about .lead{font-size:clamp(22px,2vw,32px)}
+#contact #dock{
+  position:absolute;
+  height:auto;
+  width:min(50vw,880px);
+  right:0;
+  top:auto;
+  bottom:12%;
+  transform:translateY(7.8%);
+  visibility:visible;
+  pointer-events:none;
+}
+@media(min-width:761px){#contact #dock{mask-image:linear-gradient(transparent,#000 17%)}}
+#contact .end{position:absolute;inset:auto var(--inset) 14px;z-index:3}
+#contact .contact-note{max-width:min(35ch,48vw)}
+#contact .email{color:var(--mint);font-size:clamp(18px,2.4vw,38px)}
+#flight p a{color:var(--mint);text-decoration:underline}
 @media(max-width:760px){
- .hero .horizon{background-size:164% 100%;background-position:right bottom}
- #planet{width:min(91cqw,112cqh);top:-8%;right:-18%}
- #pad{width:min(96cqw,90cqh);left:57%;bottom:11%}
- .hero .sky::after{background:linear-gradient(0deg,var(--ink),transparent 10%,transparent 93%,var(--ink))}
- #about .wrap,#work .wrap{width:84%;margin-right:11%}
- #contact #dock{width:12vw;right:6%;top:88%}
- #contact .contact-note{max-width:67vw}
- #contact .email{font-size:4.35vw}
- #contact .end{width:76%}
- #contact .wrap{width:84%}
- #contact .end a{font-size:12px}
+  .hero .horizon{background-size:175% 100%;background-position:right bottom}
+  #planet{width:min(124cqw,166cqh);top:-16%;right:-29%}
+  #pad{width:min(100cqw,108cqh);left:49%;bottom:11%}
+  .hero .sky::after{background:linear-gradient(0deg,var(--ink),transparent 10%,transparent 92%,var(--ink))}
+  .intro p{max-width:28em}
+  .location{font-size:12px}
+  #about .wrap,#work .wrap{width:88%;margin-inline:auto}
+  .crossing{height:clamp(255px,67vw,410px);margin-block:34px}
+  #contact{min-height:690px;background-size:100% 100%,100% 100%,176% 100%;background-position:right bottom;padding-top:75px}
+  #contact .contact-note{max-width:85vw}
+  #contact .wrap{width:89%;margin:auto}
+  #contact .email{font-size:4.75vw;margin-top:0}
+  #contact #dock{width:min(94vw,425px);right:2%;bottom:12%;mask-image:linear-gradient(transparent 32%,#000 47%)}
+  #contact .end{position:absolute;inset:auto 5% 12px;gap:12px;font-size:12px;margin:0}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .baseline .scene-credit{font-size:11px}
+ .intro .location{font-size:12px}
 }

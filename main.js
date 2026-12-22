@@ -1,6 +1,6 @@
-import {saturn} from './saturn.js?v=13';
+import {saturn} from './saturn.js?v=14';
 import {replay} from './replay.js?v=aa01';
-import {assembly} from './orbit.js?v=13';
+import {assembly} from './orbit.js?v=14';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -148,7 +148,7 @@ function route(){
   }
 }
 choose(0,false);route();window.addEventListener('hashchange',route);
-document.querySelectorAll('.prose a,.caption a,.featured-work a,.scene-credit,.intro p a').forEach(a=>a.onclick=e=>{
+document.querySelectorAll('.prose a,.caption a,.featured-work a,.scene-credit,.intro p a,#flight p a').forEach(a=>a.onclick=e=>{
   if(!projects.some(p=>'#'+p.id===a.hash))return;
   e.preventDefault();
   history.pushState(null,'',a.hash);

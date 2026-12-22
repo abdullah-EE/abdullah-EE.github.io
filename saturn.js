@@ -1,5 +1,5 @@
-// Prepaint the ring system, limb lighting and gas bands once. Only the
-// atmospheric layer moves. The rings occult the lower hemisphere.
+// Cache the ring system, limb lighting and gas bands. Storms move in
+// longitude and foreshorten as they approach either limb.
 export function saturn(canvas) {
   canvas.width=960;
   canvas.height=600;
@@ -68,20 +68,69 @@ export function saturn(canvas) {
   rim.addColorStop(1,'#c3dfefad');
   light.fillStyle=rim;
   light.fill(disk);
+  const storms=Array.from({length:39},(_,i)=>({
+    latitude:i<4?[-.28,.16,-.4,.01][i]:random()*1.44-.72,
+    phase:i<4?[-.74,.61,2.2,4.4][i]:random()*Math.PI*2,
+    radius:i<4?28:random()*11+4
+  }));
+  function vortices(seconds){
+    for(const storm of storms){
+      const {latitude,phase,radius:r}=storm;
+      const longitude=phase+seconds*(.53+latitude*.13);
+      const z=Math.cos(longitude);
+      if(z<=0)continue;
+      const x=220+Math.sin(longitude)*220*Math.sqrt(1-latitude*latitude);
+      const y=220+latitude*220;
+      context.save();
+      context.translate(x,y);
+      context.scale(z,1);
+      const swirl=context.createRadialGradient(0,0,0,0,0,r*1.6);
+      swirl.addColorStop(0,'#834456ba');
+      swirl.addColorStop(.31,'#c06d6188');
+      swirl.addColorStop(.49,'#ffe7bdb8');
+      swirl.addColorStop(.63,'#f5b69286');
+      swirl.addColorStop(1,'#facaac00');
+      context.scale(1,.34);
+      context.fillStyle=swirl;
+      context.fillRect(-r*1.6,-r*1.6,3.2*r,3.2*r);
+      context.restore();
+    }
+  }
+  function ringMotion(seconds,front){
+    context.save();
+    context.translate(480,300);
+    context.scale(1,.27);
+    context.beginPath();
+    context.rect(-480,front?0:-480,960,480);
+    context.clip();
+    for(let i=0;i<32;i++){
+      const r=295+(i*31)%167;
+      const angle=seconds*.88*Math.pow(340/r,1.5)+i*2.4;
+      context.strokeStyle=i%3===0?'#ffeaccaa':'#85d8ff96';
+      context.lineWidth=i%3===0?3:1.7;
+      context.beginPath();
+      context.arc(0,0,r,angle,angle+.18+i%5*.03);
+      context.stroke();
+    }
+    context.restore();
+  }
   let previous=-1;
   return seconds=>{
     if(seconds-previous<1/32)return;
     previous=seconds;
     context.clearRect(0,0,960,600);
     context.drawImage(rings.canvas,0,0);
+    ringMotion(seconds,false);
     context.save();
     context.translate(260,80);
     context.clip(disk);
-    const x=seconds*35%1024;
-    context.drawImage(clouds.canvas,-x,0);
-    if(x>584)context.drawImage(clouds.canvas,1024-x,0);
+    const x=seconds*97%1024;
+    context.drawImage(clouds.canvas,x-1024,0);
+    if(x<440)context.drawImage(clouds.canvas,x,0);
+    vortices(seconds);
     context.drawImage(light.canvas,0,0);
     context.restore();
     context.drawImage(rings.canvas,0,300,960,300,0,300,960,300);
+    ringMotion(seconds,true);
   };
 }
