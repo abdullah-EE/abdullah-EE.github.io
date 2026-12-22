@@ -196,7 +196,7 @@ header.scrolled{background:#060d20;transition:padding .22s}
 }
 .project-list h4{font-size:1.12em;line-height:1.28;color:#f4f9ff;letter-spacing:-.024em;margin:1.65em 0 .55em}
 .project-list .hardware{max-width:464px;margin:1.5em auto}
-.hardware video{aspect-ratio:464/392}
+.hardware video{aspect-ratio:480/460}
 .project-list .external{max-width:100%;white-space:normal;line-height:1.5}
 .directory a{padding-block:10px}
 .range-demo,.trials{
@@ -229,4 +229,10 @@ header.scrolled{background:#060d20;transition:padding .22s}
  #scoreboard>div{grid-template-columns:4.8em 1fr 3.5em;gap:7px;font-size:12px}
  #scoreboard span{gap:2px}
  #scoreboard i.picked{outline-width:1px}
+}
+
+.project-list .gestures{max-width:380px;margin:1.5em auto}
+.gestures video{aspect-ratio:300/166}
+@media(max-width:760px){
+ #play-scene{left:auto;right:4%;bottom:4%;min-height:36px;font-size:12px}
 }

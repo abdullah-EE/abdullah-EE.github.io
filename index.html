@@ -9,17 +9,19 @@
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
   <meta property="og:description" content="I build robots and the tools to test them. Follow a launch from assembly to touchdown, then see the experiments behind it.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/first-flight.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-16.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/ridge.webp">
+  <link rel="preload" as="image" href="assets/aerial.webp">
+  <link rel="preload" as="image" href="assets/lander.webp">
   <link rel="stylesheet" href="site.css?v=aa02">
   <noscript><style>.project-list article{display:block!important}#pad,#planet{display:none}</style></noscript>
-  <script type="module" src="main.js?v=15"></script>
+  <script type="module" src="main.js?v=16"></script>
   <link rel="stylesheet" href="electric.css?v=14">
-  <link rel="stylesheet" href="story.css?v=15">
+  <link rel="stylesheet" href="story.css?v=16">
   <script type="module" src="circuits.js?v=aa01"></script>
 </head>
 <body>
@@ -123,7 +125,7 @@
     <div class="work-head"><h2 id="workTitle">Selected work</h2></div>
     <div class="featured-work" aria-label="Featured projects">
       <a href="#realsim"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt=""><span><strong>RealSim</strong><small>One virtual wall in 1,988 recorded LiDAR scans</small></span><svg><use href="#up"/></svg></a>
-      <a href="#junction"><img src="assets/junction.webp" width="464" height="392" loading="lazy" alt=""><span><strong>Brick sorting</strong><small>Physical arm · 48 hours at Junction</small></span><svg><use href="#up"/></svg></a>
+      <a href="#junction"><img src="assets/sorting.webp" width="480" height="460" loading="lazy" alt=""><span><strong>Brick sorting</strong><small>Physical arm · 48 hours at Junction</small></span><svg><use href="#up"/></svg></a>
       <a href="#so101"><img src="assets/arm.webp" width="768" height="640" loading="lazy" alt=""><span><strong>SO-101 study</strong><small>Simulation · 12 layouts, 3 controllers</small></span><svg><use href="#up"/></svg></a>
     </div>
     <div id="projects" tabindex="-1" aria-label="Project details">
@@ -153,8 +155,8 @@
           <small>Team ABA · Intel Physical AI Challenge · Junction 2026</small>
           <p>In 48 hours we went from a tabletop and loose bricks to a physical arm that could inspect and sort them autonomously.</p>
           <figure class="experiment hardware">
-            <video class="run" aria-label="Team ABA’s physical robot arm lifting a piece at Junction, shown at three times normal speed" width="464" height="392" muted loop playsinline controls preload="none" poster="assets/junction.webp" data-file="assets/junction.mp4"></video>
-            <figcaption>Our workbench at Hype Areena, Finland · 15 November 2026<br>Grasp and lift · Continuous excerpt at 3× speed</figcaption>
+            <video class="run" aria-label="Team ABA’s robot arm transferring two bricks to different trays at Junction, at twice normal speed" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video>
+            <figcaption>Our workbench at Hype Areena, Finland · Junction 2026<br>Two complete transfers · 2× speed</figcaption>
           </figure>
           <h4>Building the training data</h4>
           <p>We built the workspace you see in the clip, recorded demonstrations with the real arm and made a second dataset in simulation. The trays gave the arm two destinations. It had to inspect a brick, grip it and bring it to the right tray.</p>
@@ -225,6 +227,10 @@
           <h3>Gesture-controlled stove</h3>
           <small>Aalto DTEP · Team 27</small>
           <p>We built a model stove you can control with hand gestures. I designed and 3D-printed the housings, rewired the Arduino electronics and rewrote the control code.</p>
+          <figure class="experiment gestures">
+            <video class="run" aria-label="A hand gesture changes the model stove’s illuminated controls" width="300" height="166" muted loop playsinline controls preload="none" poster="assets/gestures.webp" data-file="assets/gestures.mp4"></video>
+            <figcaption>Our prototype responding to gestures · 1.5× speed</figcaption>
+          </figure>
           <figure class="flow"><div><span>Burner selection</span><span>Heat adjustment</span><span>Arduino</span><span>OLED and LED feedback</span></div><figcaption>The display and lights show which burner is selected and how high it’s set.</figcaption></figure>
         </article>
         <article id="sensor">
@@ -247,8 +253,8 @@
           <h3>First Flight</h3>
           <small>Interactive illustration · JavaScript and Canvas</small>
           <p>I designed this scene around a simple constraint. If you swap the fuel tank and nose cone on the rack, the robot still has to assemble the rocket in the right order before it can follow it into flight.</p>
-          <figure class="project-photo"><img src="assets/first-flight.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
-          <p>In this animation, the rack supplies the coordinates. I calculate how the joints bend as the hands follow each part and the feet stay planted. In <a href="#so101">my SO-101 simulation</a>, I gave a model 31 demonstrations and let it learn how to reach a new target.</p>
+          <figure class="project-photo"><img src="assets/flight-16.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
+          <p>I used inverse kinematics to keep the hands on each part and the feet planted on the ridge. In flight, scrolling sets a destination. When you stop, the robot brakes, turns upright and holds position with its thrusters. In <a href="#so101">my SO-101 simulation</a>, I gave a model 31 demonstrations and let it learn how to reach a new target.</p>
           <a class="external" href="#home">Back to the launch site ↑</a>
         </article>
       </div>

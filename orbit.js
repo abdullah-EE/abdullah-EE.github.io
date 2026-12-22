@@ -1,4 +1,4 @@
-import {studio,clamp,ease,mix} from './machines.js?v=14';
+import {studio,clamp,ease,mix,ready} from './machines.js?v=16';
 
 const buildTime=6.8;
 const launchTime=3.5;
@@ -11,8 +11,8 @@ function pickup(time,start,x,endY,graspHeight) {
   const lift=step(elapsed,.68,1.62);
   const swing=step(elapsed,1.36,2.42);
   const seat=step(elapsed,2.41,2.91);
-  const carryHeight=endY-65;
-  const bottom=mix(640,carryHeight,lift)+65*seat;
+  const carryHeight=endY-53;
+  const bottom=mix(640,carryHeight,lift)+53*seat;
   const horizontal=mix(x,241,swing);
   const gripY=bottom-graspHeight;
   const hold=step(elapsed,.03,.67)*(1-step(elapsed,2.97,3.33));
@@ -21,10 +21,10 @@ function pickup(time,start,x,endY,graspHeight) {
   return {
     x:horizontal,y:bottom,
     pose:{...rest,time,hold,gripX:horizontal,gripY,
-      lean:offset*.31*reach,
-      bend:reach*(70*(1-lift)+Math.max(0,gripY-355)*.19),
-      turn:mix(start===0?mix(.48,-.75,step(elapsed,.7,2.7)):-.75,Math.tanh(offset/143),reach),
-      look:reach*Math.tanh(offset/160)*(.39-.47*lift+.25*seat)}
+      lean:offset*.367*reach,
+      bend:reach*(80*(1-lift)+Math.max(0,gripY-355)*.16),
+      turn:Math.tanh(offset/148),
+      look:reach*Math.tanh(offset/160)*(.27-.54*lift+.27*seat)}
   };
 }
 
@@ -51,6 +51,7 @@ function assemblyView(painter,seconds,launch,now,rotation){
   const tank=pickup(seconds,0,815-offset,521,93);
   const tip=pickup(seconds,3.35,815+offset,344,55);
   const pose=seconds<3.35?tank.pose:tip.pose;
+  if(seconds>3.04&&seconds<3.72)pose.turn=2*step(seconds,3.04,3.72)-1;
   const ignition=step(launch,0,.43);
   const lift=clamp((launch-.44)/2.35);
   const follow=clamp((launch-1.1)/2.36);
@@ -58,24 +59,25 @@ function assemblyView(painter,seconds,launch,now,rotation){
   const fire=step(launch,.98,1.46);
   const rx=241-575*lift**3;
   const ry=700-1630*lift**2;
-  const bx=428*follow**3;
+  const bx=-315*follow**3;
   const by=-1660*follow**2;
   painter.rack();
+  painter.foundation(241);
   painter.bloom(240,700,156,'#070720',.97*(1-step(lift,0,.38)),.1);
   painter.bloom(529,700,212,'#04071a',.95*(1-step(follow,0,.33)),.09);
   for(const foot of [438,630])painter.bloom(foot,700,83,'#050718',1-step(follow,0,.28),.12);
   if(seconds>=buildTime){
     Object.assign(pose,rest,{
-      time:now,lean:43*follow,bend:46*crouch,
-      turn:-.75+1.75*step(launch,.73,1.9),look:.42*step(launch,.45,1.36)-.87*fire,
-      flight:step(launch,1.22,2.18),fire
+      time:now,lean:43*follow+3*Math.sin(now*1.5),bend:54*crouch+1.6*Math.cos(now*2),
+      turn:-.75,look:.42*step(launch,.45,1.36)+.1*fire,
+      flight:step(launch,1.16,2.05),hover:.78,fire
     });
     vehicle(painter,rx,ry-275,-lift*.56,1-.19*lift,ignition,now);
   }else{
     painter.engine(241,700,0,now);
   }
   painter.layer(bx,by,0,1,()=>{
-    painter.layer(534,420,follow*.74,1,()=>{
+    painter.layer(534,420,-follow*.57,1,()=>{
       painter.layer(-534,-420,0,1,()=>{
         painter.robot(pose,()=>{
           if(seconds<buildTime){
@@ -95,53 +97,86 @@ function assemblyView(painter,seconds,launch,now,rotation){
   dust(painter,540,695,fire*(1-step(launch,1.65,3)),step(launch,1.1,3));
 }
 
-// Each panorama has its own world coordinates. Flight paths pass through the
-// frame behind the text sections rather than binding a sprite to the viewport.
-function flyby(ctx,painter,t,time,returning){
-  const h=ctx.canvas.height,w=ctx.canvas.width;
-  const size=Math.min(h/1150,w/1650);
-  const point=(progress,wing)=>{
-    const x=(progress*1.6-.3)*w;
-    const curve=progress*Math.PI*1.35;
-    const y=h*(.55+.19*Math.cos(curve)+wing*(.21-.075*Math.sin(tau*progress)));
-    return [returning?w-x:x,y];
-  };
-  for(let wing=0;wing<2;wing++){
-    const progress=t-wing*.095;
-    const [x,y]=point(progress,wing);
-    const [prevX,prevY]=point(progress-.012,wing);
-    const heading=Math.atan2(x-prevX,prevY-y);
-    ctx.save();
-    ctx.globalCompositeOperation='lighter';
-    for(let k=1;k<=34;k++){
-      const a=point(progress-.006*k,wing),b=point(progress-.006*(k+1),wing);
-      ctx.strokeStyle=wing?'#5adaff':'#ffa97b';
-      ctx.lineWidth=(wing?9:13)*size*(1+k/18);
-      ctx.globalAlpha=.32*(1-k/35);
-      ctx.beginPath();
-      ctx.moveTo(...a);
-      ctx.lineTo(...b);
-      ctx.stroke();
-    }
-    ctx.restore();
-    if(!wing)vehicle(painter,x,y,heading,size,1,time);
-    else painter.layer(x,y,heading*.81,size*.91,()=>{
-      painter.layer(-534,-430,0,1,()=>painter.robot({...rest,flight:1,time,fire:1,turn:1,look:-.7},()=>{}));
-    });
-  }
+// Scroll selects a destination, never a pose. Position and pitch each have
+// their own inertia. Exact critical damping remains stable on slow frames.
+function spring(body,key,goal,rate,dt){
+  const v=key+'Rate';
+  const delta=body[key]-goal;
+  const impulse=(body[v]+rate*delta)*dt;
+  const damping=Math.exp(-rate*dt);
+  body[key]=goal+(delta+impulse)*damping;
+  body[v]=(body[v]-rate*impulse)*damping;
 }
+function flyby(pass,now,still){
+  const {ctx,painter,returning}=pass;
+  const {width:w,height:h}=ctx.canvas;
+  const dt=pass.last?clamp((now-pass.last)/1000):0;
+  pass.last=now;
+  const dir=returning?-1:1;
+  const time=still?0:now/1000;
+  if(still){
+    pass.position=.5;pass.bank=0;pass.positionRate=pass.bankRate=0;
+  }else{
+    spring(pass,'position',pass.target,10,Math.min(dt,.12));
+    const velocity=pass.positionRate;
+    const cruising=Math.tanh(velocity*3.5);
+    // Angle the jets against momentum on deceleration, then trim upright.
+    const brake=clamp(1-Math.abs(pass.target-pass.position)*40);
+    spring(pass,'bank',cruising*(1-1.65*brake),12,Math.min(dt,.12));
+  }
+  const t=pass.position,bank=pass.bank;
+  const cruise=Math.abs(bank),hover=1-cruise;
+  const size=Math.min(h/1020,w/1600);
+  const spacing=Math.max(280*size,w*.092);
+  const centre=w*(.5+dir*(t-.5)*1.09);
+  const y=h*(.5+.085*Math.cos(t*Math.PI*1.6));
+  const bob=Math.sin(time*2.4);
+  const angle=dir*bank*(1.32+.16*Math.sin(t*tau));
+  const x1=centre+dir*spacing;
+  const x2=centre-dir*spacing+hover*size*9*Math.sin(time*1.72);
+  const y1=y+size*(-51-50*cruise+hover*9*bob);
+  const y2=y+size*(70+67*cruise+hover*(17*Math.sin(time*2.4-1)+4*Math.sin(time*4.8)));
+  const jet=.52+.66*cruise+hover*(.07*bob+.045*Math.cos(time*4.8));
+  ctx.clearRect(0,0,w,h);
+  // Emit short-lived vapour at the actual nozzles. Old particles continue
+  // drifting on their original heading when the vehicle brakes or reverses.
+  const exhaust=(x,y,a,offset,colour)=>{
+    const dx=-Math.sin(a),dy=Math.cos(a);
+    if(!still&&now-pass.emission>25){
+      pass.wake.push({x:x+dx*size*offset,y:y+dy*size*offset,dx,dy,born:now,colour,power:jet});
+    }
+  };
+  exhaust(x1,y1,angle,275,'#ffb269');
+  exhaust(x2,y2,angle*.94,110,'#8ddcff');
+  if(now-pass.emission>25)pass.emission=now;
+  pass.wake=pass.wake.filter(p=>now-p.born<520&&!still);
+  for(const p of pass.wake){
+    const age=(now-p.born)/520;
+    const travel=age*size*375*p.power;
+    painter.bloom(p.x+p.dx*travel,p.y+p.dy*travel,size*(30+age*63),p.colour,.19*(1-age)**2);
+  }
+  vehicle(painter,x1,y1,angle+.023*bob*hover,size,jet,time);
+  painter.layer(x2,y2,angle*.85+.035*bob*hover,size*.97,()=>{
+    painter.layer(-534,-423,0,1,()=>painter.robot({
+      ...rest,flight:1,hover,time,fire:jet*1.18,turn:dir,
+      look:-dir*(.07+.25*cruise+.06*Math.cos(time*2.4)),vector:angle*.12
+    },()=>{}));
+  });
+}
+
 
 function arrival(painter,t,time){
   const rocket=1-step(t,.03,.81);
   const pilot=1-step(t,.19,.945);
   const compression=step(t,.925,.96)*(1-step(t,.96,1));
   const power=1-step(t,.875,.985);
+  painter.foundation(251);
   painter.bloom(251,700,150,'#05091d',1-rocket,.1);
   painter.bloom(631,701,201,'#030821',1-pilot,.10);
   vehicle(painter,251-610*rocket*rocket,425-1100*rocket,.52*rocket,1-.32*rocket,
     1-step(t,.67,.83),time);
   painter.layer(95+654*pilot*pilot,-1080*pilot,-.43*pilot,1,()=>{
-    painter.robot({...rest,flight:step(pilot,0,.44),fire:power,time,bend:60*compression,look:.22*pilot},()=>{});
+    painter.robot({...rest,flight:step(pilot,0,.44),hover:.91,fire:power,time,bend:60*compression,look:.22*pilot},()=>{});
   });
   dust(painter,251,692,step(t,.5,.72)*(1-step(t,.77,.97)),step(t,.5,.95));
   dust(painter,632,698,step(t,.66,.9)*(1-step(t,.91,1)),step(t,.7,1));
@@ -157,15 +192,28 @@ export function assembly(play,paused,resume){
   // Leave sky above each ridge so the jets cross the frame boundary.
   canvas.getContext('2d').translate(100,650);
   dock.getContext('2d').translate(0,600);
-  const passes=[...document.querySelectorAll('.crossing canvas')].map(element=>{
+  const passes=[...document.querySelectorAll('.crossing canvas')].map((element,index)=>{
     const ctx=element.getContext('2d');
-    return {element,ctx,painter:studio(ctx)};
+    return {element,ctx,painter:studio(ctx),returning:index===1,
+      active:false,position:.5,positionRate:0,bank:0,bankRate:0,wake:[],emission:0};
   });
   let seconds=0,elapsed=0,launch=0,requested=false,playing=false;
   let rotation=0,swapped=false,resetTime=0;
   let scrollFrame=0,lastDraw='',lastArrival=-1,returning=false;
   let landingFrame=0,destination=0,lastStep=0;
-  let travel=1,limit=1;
+  let limit=1,loaded=false,airFrame=0;
+  function airborne(now){
+    airFrame=0;
+    if(!loaded||document.hidden)return;
+    let visible=false;
+    for(const pass of passes){
+      if(!pass.active)continue;
+      visible=true;
+      const holding=Math.abs(pass.positionRate)<.015&&Math.abs(pass.bank)<.02;
+      if(!pass.last||now-pass.last>(holding?30:14)||paused())flyby(pass,now,paused());
+    }
+    if(visible&&!paused())airFrame=requestAnimationFrame(airborne);
+  }
   function controls(){
     const building=seconds<buildTime||resetTime>0;
     build.setAttribute('aria-disabled',String(building||requested||playing));
@@ -174,7 +222,9 @@ export function assembly(play,paused,resume){
     button.querySelector('span').textContent=requested||playing?'Launching…':'Launch';
   }
   function draw(){
-    const key=seconds+'|'+launch+'|'+rotation;
+    if(!loaded)return;
+    const idle=seconds===buildTime&&launch===0&&!paused();
+    const key=seconds+'|'+launch+'|'+rotation+(idle?'|'+Math.floor(elapsed*18):'');
     if(key===lastDraw)return;
     lastDraw=key;
     const ctx=canvas.getContext('2d');
@@ -200,6 +250,7 @@ export function assembly(play,paused,resume){
     draw();
   }
   function tick(dt){
+    if(!loaded)return;
     elapsed+=dt;
     if(resetTime>0){
       resetTime=Math.max(0,resetTime-dt*(requested?1.9:1));
@@ -222,17 +273,19 @@ export function assembly(play,paused,resume){
       if(launch>=launchTime){
         playing=false;
         controls();
-        if(scrollY<home.offsetHeight*.22){
+        if(!returning&&scrollY<home.offsetHeight*.22){
           returning=true;
           get('about').focus({preventScroll:true});
           get('about').scrollIntoView({behavior:'smooth'});
+        }else if(scrollY<home.offsetHeight*.025){
+          returning=false;
+          launch=0;
         }
       }
     }
     draw();
   }
-  // Limit descent speed when an anchor jump covers the whole approach in
-  // one frame. The feet compress on contact even on a fast scroll.
+  // Descent is time-based even when one scroll event crosses the entire approach.
   function land(now){
     const dt=Math.min(.07,(now-lastStep)/1000);
     lastStep=now;
@@ -249,7 +302,8 @@ export function assembly(play,paused,resume){
     scrollFrame=0;
     const distance=Math.max(0,scrollY);
     const still=paused();
-    const progress=clamp(distance/travel);
+    if(!loaded)return;
+    const progress=clamp(distance/home.offsetHeight);
     if(still||progress>=1){
       if(resetTime>0){
         resetTime=0;
@@ -260,19 +314,31 @@ export function assembly(play,paused,resume){
       playing=requested=returning=false;
       launch=still?0:launchTime;
       if(changed)controls();
-    }else if(!returning&&!playing){
-      launch=seconds<buildTime||resetTime?0:launchTime*progress;
+    }else if(!playing&&progress<.025){
+      returning=false;
+      launch=0;
+    }else if(!playing&&progress>.14&&!returning&&launch===0){
+      returning=true;
+      if(seconds===buildTime&&!resetTime)depart();
+      else {requested=true;controls()}
     }
     if(distance<home.offsetHeight)draw();
-    for(const [index,pass] of passes.entries()){
+    for(const pass of passes){
       const box=pass.element.getBoundingClientRect();
-      if(box.bottom<0||box.top>innerHeight)continue;
-      const t=still?.51:clamp((innerHeight-box.top)/(innerHeight+box.height));
-      const {ctx}=pass;
-      ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
-      flyby(ctx,pass.painter,t,t*7,index===1);
+      const active=box.bottom>0&&box.top<innerHeight;
+      pass.target=clamp((innerHeight-box.top)/(innerHeight+box.height));
+      if(active&&!pass.active){
+        pass.position=pass.target;
+        pass.bank=pass.bankRate=pass.positionRate=pass.last=0;
+        pass.wake.length=0;
+      }
+      pass.active=active;
     }
-    destination=still?1:clamp(1-(limit-distance)/Math.min(innerHeight*.81,750));
+    if(!airFrame&&passes.some(p=>p.active))airFrame=requestAnimationFrame(airborne);
+    // Complete final descent once the landing area comes into view.
+    const remaining=limit-distance;
+    if(still||remaining<Math.min(210,innerHeight*.23))destination=1;
+    else if(remaining>Math.min(400,innerHeight*.55))destination=0;
     if(!landingFrame&&destination!==lastArrival){
       lastStep=performance.now();
       landingFrame=requestAnimationFrame(land);
@@ -282,10 +348,9 @@ export function assembly(play,paused,resume){
     if(!scrollFrame)scrollFrame=requestAnimationFrame(update);
   }
   function measure(){
-    travel=Math.max(1,home.offsetHeight*.52);
     limit=document.documentElement.scrollHeight-innerHeight;
     for(const {element} of passes){
-      const width=Math.min(1800,Math.round(element.clientWidth*1.5));
+      const width=Math.min(1600,Math.round(element.clientWidth*Math.min(1.7,window.devicePixelRatio||1)));
       const height=Math.round(width*element.clientHeight/element.clientWidth);
       if(element.width!==width||element.height!==height){
         element.width=width;
@@ -297,6 +362,7 @@ export function assembly(play,paused,resume){
   button.onclick=()=>{
     if(playing||requested)return;
     if(paused()){get('about').scrollIntoView({behavior:'instant'});return}
+    returning=false;
     if(seconds===buildTime&&!resetTime)depart();
     else {requested=true;controls()}
   };
@@ -304,7 +370,17 @@ export function assembly(play,paused,resume){
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',measure);
   new ResizeObserver(measure).observe(document.body);
-  pad.classList.add('loaded');
+  document.addEventListener('visibilitychange',schedule);
+  ready.then(()=>{
+    loaded=true;
+    seconds=paused()||scrollY>1?buildTime:0;
+    pad.classList.add('loaded');
+    controls();
+    update();
+    draw();
+  },()=>{
+    pad.hidden=button.hidden=build.hidden=true;
+  });
   if(paused()||scrollY>1)seconds=buildTime;
   measure();
   draw();
