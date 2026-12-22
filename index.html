@@ -9,20 +9,20 @@
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
   <meta property="og:description" content="A robot arm, a virtual wall and a question about what belongs in silicon. Engineering projects by Abdullah Al Abbas at Aalto University.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-19.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-20.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/ridge19.webp">
-  <link rel="stylesheet" href="portfolio.css?v=19">
+  <link rel="stylesheet" href="portfolio.css?v=20">
   <noscript><style>
     #reader{display:block;position:static;max-height:none;border:0}
     .bar,#wall,.range-demo label,.trials label,.plate .spark{display:none}
-    .plate img{opacity:1}
+    .filters{display:none}
     .project-list article{padding-block:40px;scroll-margin-top:65px}
   </style></noscript>
-  <script type="module" src="portfolio.js?v=19"></script>
+  <script type="module" src="portfolio.js?v=20"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -33,7 +33,7 @@
 <a href="#work" class="skip">Skip to projects</a>
 <header>
   <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="46" height="32" alt=""></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#machine">Robot</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#machine">Demos</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <div class="controls" hidden>
     <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
     <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg><span>Motion on</span></button>
@@ -44,16 +44,21 @@
   <div class="sky">
     <canvas id="planet" aria-hidden="true"></canvas>
     <div class="stars"></div>
+    <canvas id="rig" width="820" height="720" aria-hidden="true"></canvas>
     <canvas id="signals" aria-hidden="true"></canvas>
-    <a class="cube" href="#machine" aria-label="Explore the robot through five engineering projects"><span>Inside the robot ↓</span></a>
+    <a class="cube" href="#work" aria-label="Open projects"><span>See my work ↓</span></a>
   </div>
   <div class="intro">
-    <div class="location">Robotics &amp; electronics &nbsp; / &nbsp; Aalto University</div>
-    <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
+    <div class="location"><svg viewBox="0 0 64 20" aria-hidden="true"><path d="M1 5H23L32 14H57 M15 1H33L40 8H62"/><circle cx="59" cy="14" r="3"/></svg>Robotics &amp; electronics · Aalto University</div>
+    <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span><svg class="orbit" viewBox="0 0 500 132" aria-hidden="true">
+      <path d="M379 12C565 -10 534 42 280 99S-90 121 44 74"/>
+      <path class="arc" d="M44 74C-90 121 26 156 280 99S565 -10 379 12"/>
+      <path class="star" transform="translate(32 -18)" d="M449 40Q451 58 467 58Q451 60 449 76Q447 60 431 58Q447 56 449 40"/>
+    </svg></h1>
     <p>I train robot arms and design motor controllers. Lately I’ve been wondering how much of a robot’s thinking could happen inside a sensor.</p>
     <div class="actions">
-      <a class="primary" href="#work">See my work <svg><use href="#down"/></svg></a>
-      <a href="#machine">Inside the robot <span>↘</span></a>
+      <a class="primary" href="#work">All projects <svg><use href="#down"/></svg></a>
+      <a href="#machine">Watch both demos <span>↘</span></a>
     </div>
   </div>
   <div class="baseline">
@@ -63,94 +68,62 @@
   </div>
 </section>
 <section id="work" class="wrap" aria-labelledby="workTitle">
-  <div class="heading"><h2 id="workTitle">Selected work</h2><a href="#all">All 12 projects ↓</a></div>
-  <div class="featured">
-    <a href="#junction">
+  <div class="heading"><h2 id="workTitle">Projects</h2>
+    <nav class="filters" aria-label="Filter projects">
+      <button data-kind="all" aria-pressed="true">All 12</button>
+      <button data-kind="robotics" aria-pressed="false">Robotics</button>
+      <button data-kind="electronics" aria-pressed="false">Electronics</button>
+      <button data-kind="software" aria-pressed="false">Software</button>
+    </nav></div>
+  <div class="featured" id="projects">
+    <a data-topic="robotics" href="#junction">
       <div class="cover"><img src="assets/sorting.webp" alt="Our black robot arm sorting coloured bricks" loading="lazy"><span>▶ &nbsp; 15 s</span></div>
       <small>Hardware &nbsp; / &nbsp; Intel Physical AI Challenge</small>
-      <h3>Teaching an arm to sort</h3>
-      <p>I trained a robot arm from demonstrations. By the end of our 48 hours at Junction, it was sorting bricks on its own.</p>
+      <h3>Autonomous sorting</h3>
+      <p>At Junction, my team had 48 hours. I trained the arm to sort bricks on its own.</p>
     </a>
-    <a href="#realsim">
+    <a data-topic="robotics" href="#realsim">
       <div class="cover"><img src="assets/realsim.webp" alt="RealSim workspace with a simulated robot" loading="lazy"></div>
       <small>Independent project &nbsp; / &nbsp; ROS 2</small>
       <h3>RealSim</h3>
-      <p>I added a virtual wall to a room after the robot had left. I replayed 1,988 LiDAR scans to check exactly which readings should change.</p>
+      <p>I replayed 1,988 LiDAR scans with a virtual wall and checked all 717,668 readings.</p>
     </a>
-    <a href="#jury">
+    <a data-topic="software" href="#jury">
       <div class="cover"><img src="assets/photos/juryai-demo.webp" alt="Presenting JuryAI with my teammate" loading="lazy"></div>
       <small>Second place &nbsp; / &nbsp; IBM AI Governance</small>
       <h3>JuryAI</h3>
-      <p>We built a way to challenge an automated lending decision. Our two-person team won €600 at AaltoAI.</p>
+      <p>Our tool lets people challenge an automated loan decision. My teammate and I won €600.</p>
     </a>
   </div>
-  <a class="pilot" href="#opiske"><img src="assets/opiske.webp" loading="lazy" alt=""><div><small>Working with restaurants</small><h3>Opiske</h3></div><p>Students show an offer on their phone. I built the PIN check our restaurant clients use to confirm the discount, and the savings history students see afterwards.</p><span>↗</span></a>
-</section>
-<section id="machine" aria-labelledby="machineTitle">
- <div class="wrap">
-  <div class="opening"><small>Five projects &nbsp; / &nbsp; One illustrated machine</small>
-    <h2 id="machineTitle">Inside the robot</h2>
-    <p>What would it take to pick up that cube? I’d start with the motor. Each part of this drawing leads to something I’ve built, tested or studied.</p>
+  <div class="more" id="all">
+    <a href="#so101" data-topic="robotics"><div class="thumb"><img src="assets/arm.webp" loading="lazy" alt=""></div><div><h3>Learning to reach</h3><p>12 of 12 simulated transfers, up from 5 with a fixed path.</p></div></a>
+    <a href="#opiske" data-topic="software"><div class="thumb"><img src="assets/opiske.webp" loading="lazy" alt=""></div><div><h3>Opiske</h3><p>I built the PIN check our restaurant clients use for student discounts.</p></div></a>
+    <a href="#memristors" data-topic="electronics"><div class="thumb"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M9 49H131M70 8V92M15 78C32 105 42 41 70 49S117 10 126 21S92 61 70 49S6 39 15 78Z"/></svg></div><div><h3>Memristors</h3><p>Comparing on-chip signal recognition with software at the University of Turku.</p></div></a>
+    <a href="#motor" data-topic="electronics"><div class="thumb"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M47 28H93V73H47ZM58 39H82V62H58ZM8 18H24L40 36H47M9 78H23L38 62H47M93 38H101L119 18H133M93 62H104L120 79H132M55 28V14M70 28V14M85 28V14M55 73V86M70 73V86M85 73V86M11 49H47M93 49H129"/></svg></div><div><h3>12 V motor controller</h3><p>A CAN drive with fault shutdown, designed in KiCad and modelled in LTspice.</p></div></a>
+    <a href="#stove" data-topic="electronics"><div class="thumb"><img src="assets/gestures.webp" loading="lazy" alt=""></div><div><h3>Gesture control</h3><p>My team’s model stove responds to hand movements. I rewired and programmed it.</p></div></a>
+    <a href="#robotics-week" data-topic="robotics"><div class="thumb"><img src="assets/week.webp" loading="lazy" alt=""></div><div><h3>Helsinki Robotics Week</h3><p>I built the event site and helped organise visits for about 130 students.</p></div></a>
+    <a href="#sensor" data-topic="electronics"><div class="thumb"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M9 50H30L38 35 47 61 58 9 71 83 82 42 91 50H132 M12 75Q45 97 75 89T129 64 M11 30Q47 3 79 14T130 34"/></svg></div><div><h3>Power from heat</h3><p>I modelled whether heat and motion could power an implanted pressure sensor.</p></div></a>
+    <a href="#mergero" data-topic="software"><div class="thumb"><img src="assets/mergero.webp" loading="lazy" alt=""></div><div><h3>Mergero</h3><p>I traced and verified sources for a private company search tool.</p></div></a>
+    <a href="#flight" data-topic="software"><div class="thumb"><img src="assets/flight-18.jpg" loading="lazy" alt=""></div><div><h3>First Flight</h3><p>The original interactive rocket build, from assembly to landing.</p></div></a>
   </div>
-  <div class="build">
-    <div class="stage">
-      <div class="plate" role="img" aria-label="Exploded drawing of a humanoid robot holding a cube. Parts light up with the projects below.">
-        <img src="assets/diagram19.webp" alt="" loading="lazy" width="1024" height="1536">
-        <i class="drive"></i><i class="chip"></i><i class="vision"></i><i class="reach"></i><i class="grip"></i>
-        <i class="spark"></i>
-      </div>
-      <nav aria-label="Robot parts"></nav>
-    </div>
-    <div class="steps">
-      <article id="drive" data-name="Motor">
-        <small>01 &nbsp; / &nbsp; Motor drive</small><h3>When should a motor stop?</h3>
-        <p>If a robot loses its connection mid-reach, the last command might still be “go”. That’s the failure I want to catch on my 12 V controller.</p>
-        <p>I drew the circuit in KiCad and wrote the first shutdown routines in C. The bench test I still owe it is a disconnected CAN cable under load.</p>
-        <a href="#motor">See the control path ↗</a>
-      </article>
-      <article id="chip" data-name="Chip">
-        <small>02 &nbsp; / &nbsp; Signal processing</small><h3>Does every signal need a processor?</h3>
-        <p>Suppose a joint starts vibrating. Could a sensor recognise the frequency before sending the whole recording upstream?</p>
-        <p>That’s the kind of question I’m exploring with OCEANAut at the University of Turku. I’m comparing the team’s memristor classifier with conventional processing.</p>
-        <a href="#memristors">Read about my research ↗</a>
-      </article>
-      <article id="vision" data-name="Sight">
-        <small>03 &nbsp; / &nbsp; Perception</small><h3>What’s blocking the view?</h3>
-        <p>Before a robot can reach for anything, it needs to know what’s in the way. I built RealSim so I could introduce an obstacle to a recorded trip and run the same test again.</p>
-        <p>Adding a wall changed 8,170 readings. Just as important were the 7,928 that already hit something closer. Those stayed put.</p>
-        <a href="#realsim">Inspect the LiDAR test ↗</a>
-      </article>
-      <article id="reach" data-name="Reach">
-        <small>04 &nbsp; / &nbsp; Learning a reach</small><h3>Move the cube a few millimetres.</h3>
-        <p>A fixed motion missed seven of twelve transfers in simulation. I trained a model on 31 demonstrations and gave it the new positions of the cube and bin. It completed all twelve.</p>
-        <figure><video class="run" aria-label="Simulated SO-101 arm moving a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>SO-101 · MuJoCo simulation</figcaption></figure>
-        <a href="#so101">Compare all 12 trials ↗</a>
-      </article>
-      <article id="grip" data-name="Grip">
-        <small>05 &nbsp; / &nbsp; Physical hardware</small><h3>Now try a real brick.</h3>
-        <p>Our team built this workbench to record demonstrations with the physical arm. We made a second dataset in simulation. Here’s the arm sorting two bricks by itself.</p>
-        <figure><video class="run" aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Team ABA · Finland · 2× speed</figcaption></figure>
-        <a href="#junction">Read the hardware story ↗</a>
-      </article>
-    </div>
-  </div>
- </div>
 </section>
-<section class="wrap" id="all">
-  <h2>All projects</h2>
-  <div class="listing" id="projects">
-    <a href="#realsim"><b>RealSim</b><span>Testing a virtual wall against 1,988 LiDAR scans</span></a>
-    <a href="#junction"><b>Autonomous brick sorting</b><span>Watch our arm at the Intel Physical AI Challenge</span></a>
-    <a href="#so101"><b>SO-101 in simulation</b><span>Compare three controllers on 12 layouts</span></a>
-    <a href="#memristors"><b>Memristor research</b><span>OCEANAut at the University of Turku</span></a>
-    <a href="#motor"><b>12 V CAN motor controller</b><span>STM32G0 circuit design and fault handling</span></a>
-    <a href="#stove"><b>Gesture-controlled stove</b><span>Watch our touchless prototype</span></a>
-    <a href="#sensor"><b>Pressure sensor feasibility</b><span>Modelling the power available from heat and motion</span></a>
-    <a href="#jury"><b>JuryAI</b><span>Second place in IBM’s AI Governance track</span></a>
-    <a href="#opiske"><b>Opiske</b><span>Student discounts with restaurant clients</span></a>
-    <a href="#mergero"><b>Mergero</b><span>Finding private companies and verifying sources</span></a>
-    <a href="#robotics-week"><b>Helsinki Robotics Week</b><span>Organising visits and building the event site</span></a>
-    <a href="#flight"><b>First Flight</b><span>Drawing and animating this portfolio</span></a>
+<section id="machine" class="wrap" aria-labelledby="machineTitle">
+  <div class="pair-title">
+    <img src="assets/diagram19.webp" loading="lazy" width="1024" height="1536" alt="">
+    <div><small>Behind the cube</small><h2 id="machineTitle">One task, two experiments.</h2></div>
+    <a href="#about">Skip to About ↓</a>
+  </div>
+  <div class="pair">
+    <div id="grip"><figure><video class="run" aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Team ABA · Finland · 2× speed</figcaption></figure>
+      <h3>On the workbench</h3>
+      <p>At Junction, we recorded demonstrations in the same setup the arm would use. Here it is sorting two bricks on its own.</p>
+      <a href="#junction">How we trained it ↗</a>
+    </div>
+    <div id="reach"><figure><video class="run" aria-label="Simulated SO-101 arm moving a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>SO-101 · MuJoCo simulation</figcaption></figure>
+      <h3>In simulation</h3>
+      <p>What if I move the cube? In a separate test, I gave a model the new positions. It completed seven transfers the fixed path missed.</p>
+      <a href="#so101">Inspect all 12 trials ↗</a>
+    </div>
   </div>
 </section>
 <section id="about" tabindex="-1">
@@ -181,7 +154,7 @@
     <div class="about-closing">
       <div class="prose">
         <h3>On the mat.</h3>
-        <p>The maroon scarf on the robot comes from my wrestling colours. I’m extremely competitive. Even after winning a match, I’d go home thinking about the points I’d given away. I want to be able to compete with the best in the world, even if I have a ridiculous amount of catching up to do.</p>
+        <p>I gave the robot my wrestling colours. I’m extremely competitive. Even after winning a match, I’d go home thinking about the points I’d given away. I want to be able to compete with the best in the world, even if I have a ridiculous amount of catching up to do.</p>
       </div>
       <div class="sport-photos">
         <figure><a href="assets/photos/on-the-mat.webp"><img src="assets/photos/on-the-mat.webp" width="491" height="780" loading="lazy" alt="A referee raising Abdullah’s hand after a wrestling match"></a></figure>
