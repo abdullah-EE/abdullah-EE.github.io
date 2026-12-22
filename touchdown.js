@@ -34,19 +34,20 @@ export function mountLanding(scene){
     const offsetY=-275-770*descent;
     const tilt=.49*descent;
     vehicle(paint,offsetX,offsetY,tilt,1,power,elapsed,open);
-    // A compressed reflection makes contact with the same ground line.
-    if(open>.25){
-      context.save();
-      const fade=context.createLinearGradient(0,0,0,220);
-      fade.addColorStop(0,'#f9b07348');
-      fade.addColorStop(1,'#d47e7f00');
-      context.fillStyle=fade;
-      context.beginPath();
-      context.ellipse(-5,61,26+open*10,89,0,0,Math.PI*2);
-      context.fill();
-      context.restore();
-    }
     context.restore();
+    // Break the wet-rock reflection into shallow strips that follow the apron.
+    if(open>.55){
+      const span=135*scale;
+      for(let i=0;i<16;i++){
+        const depth=(i+.5)*scale*10;
+        const width=span*(1+i*.015);
+        const shift=Math.sin(i*3.4)*scale*i*.45;
+        context.globalAlpha=(1-i/16)**2*.26*(open-.55)/.45;
+        context.drawImage(canvas,spot-span,ground-depth,span*2,8*scale,
+          spot-width+shift,ground+depth*.29,width*2,2.1*scale);
+      }
+      context.globalAlpha=1;
+    }
   }
 
   function stop(){
