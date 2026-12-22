@@ -20,7 +20,7 @@ export function replay(){
   },{threshold:[0,.28]});
   function update(){
     for(const v of videos){
-      if(!inView.has(v)||paused()||document.hidden){
+      if(!inView.has(v)||(document.querySelector('dialog[open]')&&!v.closest('dialog'))||paused()||document.hidden){
         if(!v.paused){v.dataset.stopped='1';v.pause()}
       }else if(v.hasAttribute('src')&&!held.has(v)&&v.paused)v.play().catch(()=>{});
     }
@@ -45,5 +45,7 @@ export function replay(){
   run.addEventListener('timeupdate',report);
   run.addEventListener('seeked',report);
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  const dialog=document.querySelector('dialog');
+  if(dialog)new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',update);
 }
