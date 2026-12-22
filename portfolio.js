@@ -130,11 +130,9 @@ new ResizeObserver(requestUpdate).observe(document.body);
 update();
 
 // Shareable projects open over the exact place the reader left.
-const cards=all('[data-topic]');
-const allButton=$('[data-kind=all]');
+const cards=all('.project-link');
 for(const link of all('a[href="#work"]')){
   link.addEventListener('click',()=>{
-    if(allButton.getAttribute('aria-pressed')==='false')allButton.click();
     if(!paused&&scrollY<sky.clientHeight*.42)handoff();
   });
 }
@@ -171,50 +169,38 @@ function handoff(){
   }
   requestAnimationFrame(fly);
 }
-const reveal=new IntersectionObserver(entries=>{
-  if(!entries[0].isIntersecting)return;
-  reveal.disconnect();
-  if(paused)return;
-  for(const [i,card] of cards.slice(0,3).entries()){
-    card.animate([{transform:'translateY(24px) scale(.94)',opacity:.4},{transform:'none',opacity:1}],
-      {duration:440,delay:i*70,easing:'cubic-bezier(.23,.78,.35,1)',fill:'backwards'});
-  }
-},{threshold:.18});
-reveal.observe($('.featured'));
 const projects=cards.map(link=>$(link.hash));
-for(const filter of all('[data-kind]')){
-  filter.onclick=()=>{
-    for(const button of all('[data-kind]'))button.setAttribute('aria-pressed',String(filter===button));
-    for(const card of cards){
-      card.hidden=filter.dataset.kind!=='all'&&card.dataset.topic!==filter.dataset.kind;
-      if(!paused&&!card.hidden)card.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:230});
-    }
-    chime(1);
-  };
-}
-let index=0;
+let index=0,projectOpener=null;
 function route(){
   const aliases={'#training':'#realsim','#handoff':'#realsim','#chip':'#memristors','#vision':'#realsim','#drive':'#motor'};
   const hash=aliases[location.hash]||location.hash;
   const n=projects.findIndex(p=>'#'+p.id===hash);
   if(n<0){
-    if(reader.open)reader.close();
+    if(reader.open){
+      reader.close();
+      const opener=projectOpener;
+      projectOpener=null;
+      requestAnimationFrame(()=>{
+        if(!reader.open)opener?.focus({preventScroll:true});
+      });
+    }
     schedule();return;
   }
   if(reader.open&&index===n)return;
   index=n;
   projects.forEach((p,i)=>{p.hidden=i!==n});
-  if(cards[n].hidden)allButton.click();
-  const visibleCards=cards.filter(c=>!c.hidden);
-  $('#count').textContent=(visibleCards.indexOf(cards[n])+1)+' / '+visibleCards.length;
+  $('#count').textContent=(n+1)+' / '+projects.length;
   reader.setAttribute('aria-label',projects[n].querySelector('h3').textContent);
   if(!reader.open)reader.showModal();
   reader.scrollTop=0;schedule();
   if(!paused)projects[n].animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230});
 }
-function openProject(hash){
+function openProject(hash,opener){
   if(reader.open)history.replaceState(history.state,'',hash);
-  else history.pushState({fromPage:true},'',hash);
+  else{
+    projectOpener=opener;
+    history.pushState({fromPage:true},'',hash);
+  }
   route();chime(1);
 }
 function closeProject(){
@@ -226,7 +212,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   if(!projects.some(p=>'#'+p.id===a.hash))return;
-  e.preventDefault();openProject(a.hash);
+  e.preventDefault();openProject(a.hash,a);
 });
 $('#close').onclick=closeProject;
 reader.oncancel=e=>{e.preventDefault();closeProject()};
@@ -236,17 +222,18 @@ reader.onclick=e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProject();
 };
 function change(dir){
-  let n=index;
-  do{n=(n+dir+cards.length)%cards.length}while(cards[n].hidden&&n!==index);
-  openProject(cards[n].hash);
+  const next=(index+dir+cards.length)%cards.length;
+  openProject(cards[next].hash);
 }
 $('#prev').onclick=()=>change(-1);
 $('#next').onclick=()=>change(1);
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
     e.preventDefault();
-    if(reader.open)reader.close();
-    document.querySelector('[data-kind=all]').click();location.hash='work';$('#work').scrollIntoView();schedule();
+    location.hash='work';
+    route();
+    $('#workTitle').focus({preventScroll:true});
+    $('#work').scrollIntoView();
   }
   if(!reader.open||e.target.closest('video,select,input'))return;
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();change(e.key==='ArrowLeft'?-1:1)}
