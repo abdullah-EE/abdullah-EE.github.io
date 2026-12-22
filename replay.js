@@ -22,7 +22,7 @@ export function replay(){
     for(const v of videos){
       if(!inView.has(v)||(document.querySelector('dialog[open]')&&!v.closest('dialog'))||paused()||document.hidden){
         if(!v.paused){v.dataset.stopped='1';v.pause()}
-      }else if(v.hasAttribute('src')&&!held.has(v)&&v.paused)v.play().catch(()=>{});
+      }else if(!v.hasAttribute('data-manual')&&v.hasAttribute('src')&&!held.has(v)&&v.paused)v.play().catch(()=>{});
     }
   }
   for(const v of videos){

@@ -2,7 +2,7 @@
 
 [Visit the portfolio](https://abdullah-ee.github.io/)
 
-The painted robot tosses a cube into the [project gallery](https://abdullah-ee.github.io/#work). The [demos](https://abdullah-ee.github.io/#machine) put the separate hardware and simulation experiments side by side.
+The painted robot tosses a cube into [Work](https://abdullah-ee.github.io/#work). The four category panels link to twelve projects. The [Robotics demos](https://abdullah-ee.github.io/#machine) put the hardware and simulation experiments side by side.
 
 ## Local preview
 
@@ -13,7 +13,7 @@ Run `python -m http.server 8000` from this directory, then visit [localhost](htt
 - `index.html` contains the story, project descriptions and replay controls. Each project has a permanent link, for instance [JuryAI](https://abdullah-ee.github.io/#jury).
 - `portfolio.css` handles layout, motion preferences and the orbital title. The ridge painting and technical illustration were generated for this site.
 - `catch.js` rotates the forearm, wrist and helmet using painted pivots in the original 1672 by 941 image. The cube follows a ballistic arc between grip positions. `portfolio.js` handles navigation, the handoff, sound and the LiDAR example. `saturn.js` draws Saturn. `replay.js` loads visible videos.
-- Click All projects, check all twelve project links across the four categories. Open a project, use the arrow keys and press Escape. Ctrl/Command + K returns to the whole gallery. Try moving the wall in RealSim beyond 4.36 m to check that the recorded distance takes precedence.
+- Click All projects and switch among the four category panels. Open a project, use the arrow keys and press Escape. Ctrl/Command + K returns to Work. Try moving the wall in RealSim beyond 4.36 m to check that the recorded distance takes precedence. [Replay notes](lidar-replay.txt) document the recorded test.
 - [First Flight](https://abdullah-ee.github.io/flight.html) preserves the previous rocket assembly as a standalone demo. The demo is separate from the homepage rendering loop.
 
 [Manrope](assets/OFL.txt) is distributed under the SIL Open Font License. Latin WOFF2 files come from Fontsource. The twilight landscape was generated for this site.

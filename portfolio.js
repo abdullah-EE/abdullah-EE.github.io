@@ -1,6 +1,6 @@
 import {puppet,crystal} from './catch.js?v=20';
 import {saturn} from './saturn.js?v=14';
-import {replay} from './replay.js?v=19';
+import {replay} from './replay.js?v=22';
 const $=s=>document.querySelector(s);
 const all=s=>Array.from(document.querySelectorAll(s));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -109,7 +109,7 @@ const artwork=new IntersectionObserver(entries=>{
     artwork.unobserve(entry.target);
   }
 },{rootMargin:'640px 0px'});
-for(const el of all('#about,footer'))artwork.observe(el);
+for(const el of all('#work,#about,footer'))artwork.observe(el);
 const nav=all('header nav a');
 let scrollFrame=0;
 function update(){
@@ -131,9 +131,35 @@ update();
 
 // Shareable projects open over the exact place the reader left.
 const cards=all('.project-link');
+const volumes=all('.volume');
+const demos=$('#machine');
+let activeVolume;
+function showVolume(volume){
+  if(!volume||volume===activeVolume)return false;
+  for(const group of volumes){
+    const open=group===volume;
+    group.classList.toggle('is-open',open);
+    group.querySelector('.volume-tab').setAttribute('aria-expanded',String(open));
+    group.querySelector('.volume-panel').hidden=!open;
+  }
+  activeVolume=volume;
+  return true;
+}
+$('#projects').classList.add('is-interactive');
+showVolume(volumes[0]);
+for(const volume of volumes){
+  const button=volume.querySelector('.volume-tab');
+  button.onclick=()=>{
+    if(!showVolume(volume))return;
+    if(button.getBoundingClientRect().top<64){
+      button.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    chime(1);
+  };
+}
 for(const link of all('a[href="#work"]')){
   link.addEventListener('click',()=>{
-    if(!paused&&scrollY<sky.clientHeight*.42)handoff();
+    if(!paused&&scrollY<$('#home').clientHeight*.42)handoff();
   });
 }
 
@@ -143,7 +169,7 @@ for(const link of all('a[href="#work"]')){
 function handoff(){
   if(inTransit)return;
   inTransit=true;
-  const point=cube.getBoundingClientRect(),card=cards[0];
+  const point=cube.getBoundingClientRect(),card=activeVolume.querySelector('.project-link');
   pilot.step(0,false,true);
   const startX=point.x+point.width/2,startY=point.y+point.height/2;
   const token=document.createElement('canvas');
@@ -184,6 +210,14 @@ function route(){
         if(!reader.open)opener?.focus({preventScroll:true});
       });
     }
+    const target=document.getElementById(hash.slice(1));
+    const group=target?.closest('.volume');
+    const opened=showVolume(group);
+    if(target&&(target===demos||demos.contains(target))){
+      const wasClosed=!demos.open;
+      demos.open=true;
+      if(wasClosed||opened)target.scrollIntoView({block:'start',behavior:'instant'});
+    }
     schedule();return;
   }
   if(reader.open&&index===n)return;
@@ -205,6 +239,7 @@ function openProject(hash,opener){
 }
 function closeProject(){
   if(history.state?.fromPage){history.back();return}
+  showVolume(cards[index].closest('.volume'));
   history.replaceState(null,'','#work');route();
   $('#work').scrollIntoView({behavior:'instant'});
 }

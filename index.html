@@ -15,13 +15,14 @@
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/ridge19.webp">
-  <link rel="stylesheet" href="portfolio.css?v=21">
+  <link rel="stylesheet" href="portfolio.css?v=22">
   <noscript><style>
     #reader{display:block;position:static;max-height:none;border:0}
     .bar,#wall,.range-demo label,.trials label,.plate .spark{display:none}
+    .volume-tab{display:none}
     .project-list article{padding-block:40px;scroll-margin-top:65px}
   </style></noscript>
-  <script type="module" src="portfolio.js?v=21"></script>
+  <script type="module" src="portfolio.js?v=22"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,7 +33,7 @@
 <a href="#work" class="skip">Skip to projects</a>
 <header>
   <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="46" height="32" alt=""></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#machine">Demos</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <div class="controls" hidden>
     <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
     <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg><span>Motion on</span></button>
@@ -40,13 +41,6 @@
 </header>
 <main>
 <section class="hero" id="home" aria-label="Introduction">
-  <div class="sky">
-    <canvas id="planet" aria-hidden="true"></canvas>
-    <div class="stars"></div>
-    <canvas id="rig" width="820" height="720" aria-hidden="true"></canvas>
-    <canvas id="signals" aria-hidden="true"></canvas>
-    <a class="cube" href="#work" aria-label="Open projects"><span>See my work ↓</span></a>
-  </div>
   <div class="intro">
     <div class="location"><svg viewBox="0 0 64 20" aria-hidden="true"><path d="M1 5H23L32 14H57 M15 1H33L40 8H62"/><circle cx="59" cy="14" r="3"/></svg>Robotics &amp; electronics · Aalto University</div>
     <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span><svg class="orbit" viewBox="0 0 500 132" aria-hidden="true">
@@ -54,159 +48,199 @@
       <path class="arc" d="M44 74C-90 121 26 156 280 99S565 -10 379 12"/>
       <path class="star" transform="translate(32 -18)" d="M449 40Q451 58 467 58Q451 60 449 76Q447 60 431 58Q447 56 449 40"/>
     </svg></h1>
-    <p>I train robot arms and design motor controllers. Lately I’ve been wondering how much of a robot’s thinking could happen inside a sensor.</p>
+    <p>I study Digital Systems and Design at Aalto. I train robot arms and design the electronics that drive them.</p>
     <div class="actions">
       <a class="primary" href="#work">All projects <svg><use href="#down"/></svg></a>
-      <a href="#machine">Watch both demos <span>↘</span></a>
+      <a href="#junction" class="watch"><span aria-hidden="true">▶</span> Watch the arm</a>
     </div>
   </div>
   <div class="baseline">
     <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
     <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
-    <a href="#junction" class="watch"><span>▶</span> Watch the real arm</a>
+    <a href="assets/Abdullah-Al-Abbas-CV.pdf">CV <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="sky">
+    <canvas id="planet" aria-hidden="true"></canvas>
+    <div class="stars"></div>
+    <canvas id="rig" width="820" height="720" aria-hidden="true"></canvas>
+    <canvas id="signals" aria-hidden="true"></canvas>
+    <a class="cube" href="#work" aria-label="Open projects"><span>See my work ↓</span></a>
   </div>
 </section>
 <section id="work" class="wrap" aria-labelledby="workTitle">
-  <div class="heading" id="all">
-    <h2 id="workTitle" tabindex="-1">Projects</h2>
-    <nav class="project-jumps" aria-label="Project categories">
-      <a href="#work-robotics">Robotics</a>
-      <a href="#work-electronics">Electronics</a>
-      <a href="#work-software">Software</a>
-      <a href="#work-web">On the web</a>
-    </nav>
-  </div>
-  <div class="project-groups" id="projects">
-    <section class="project-group robotics" id="work-robotics" aria-labelledby="title-robotics">
-      <h3 id="title-robotics">Robotics</h3>
-      <a class="project-link project-lead" href="#junction">
-        <div class="project-preview"><img src="assets/sorting.webp" alt="" loading="lazy"><span>▶ &nbsp; 15 s</span></div>
-        <div class="project-summary">
-          <small>Hardware · Intel Physical AI Challenge</small>
-          <h4>Autonomous sorting<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>My team had 48 hours at Junction. I trained the arm from demonstrations until it could sort bricks autonomously.</p>
+  <div class="heading" id="all"><h2 id="workTitle" tabindex="-1">Projects</h2></div>
+  <div class="volumes" id="projects">
+    <section class="volume robotics" id="work-robotics" aria-labelledby="title-robotics">
+      <button class="volume-tab" type="button" aria-expanded="true" aria-controls="panel-robotics"><span aria-hidden="true">01</span> Robotics</button>
+      <div class="volume-panel" id="panel-robotics">
+        <div class="volume-content">
+          <h3 id="title-robotics">Robotics</h3>
+        <a class="project-link" href="#junction">
+          <div class="project-preview"><img src="assets/sorting.webp" alt="" loading="lazy"></div>
+          <div class="project-summary">
+            <h4>Autonomous sorting<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>I trained our physical arm to sort bricks in a 48-hour Intel challenge at Junction.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#realsim">
+          <div class="project-preview"><span class="beam-thumb" aria-hidden="true"><b>4.36 m</b><i></i><b>1.50 m</b><i></i></span></div>
+          <div class="project-summary">
+            <h4>RealSim<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>I added a virtual wall to 1,988 recorded LiDAR scans and verified every reading.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#so101">
+          <div class="project-preview"><img src="assets/arm.webp" loading="lazy" alt=""></div>
+          <div class="project-summary">
+            <h4>SO-101 in simulation<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>12 of 12 simulated transfers, up from 5 with a fixed path.</p>
+          </div>
+        </a>
+        <details id="machine" class="robotics-demos">
+          <summary>Watch both arm demos</summary>
+          <div class="pair">
+            <div id="grip"><figure><video class="run" data-manual aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Team ABA · Finland · 2× speed</figcaption></figure>
+              <h4>On the workbench</h4>
+
+              <a href="#junction">How we trained it ↗</a>
+            </div>
+            <div id="reach"><figure><video class="run" data-manual aria-label="Simulated SO-101 arm moving a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>SO-101 · MuJoCo simulation</figcaption></figure>
+              <h4>In simulation</h4>
+
+              <a href="#so101">Inspect all 12 trials ↗</a>
+            </div>
+          </div>
+        </details>
         </div>
-      </a>
-      <a class="project-link" href="#realsim">
-        <div class="project-preview"><img src="assets/realsim.webp" alt="" loading="lazy"></div>
-        <div class="project-summary">
-          <h4>RealSim<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>I added a virtual wall to 1,988 recorded LiDAR scans and verified every reading.</p>
-        </div>
-      </a>
-      <a class="project-link" href="#so101">
-        <div class="project-preview"><img src="assets/arm.webp" loading="lazy" alt=""></div>
-        <div class="project-summary">
-          <h4>SO-101 in simulation<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>12 of 12 simulated transfers, up from 5 with a fixed path.</p>
-        </div>
-      </a>
+        <svg class="category-art" viewBox="0 0 260 285" aria-hidden="true">
+            <ellipse cx="134" cy="245" rx="115" ry="18" stroke-dasharray="3 6"/>
+            <path d="M131 221l-5 16 8 9h83l9-8-10-21zM145 217l-3-33 42-68 33 14-14 86z" fill="var(--page)"/>
+            <path d="M170 210l-8-19 34-57 9 6-14 67zM157 222h44m-63 8h46m-42 6h48"/>
+            <path d="M194 146l-71-74 21-34 73 68z" fill="var(--page)"/>
+            <path d="M185 119l-44-50 7-11 46 43zM153 71l22 24"/>
+            <circle cx="205" cy="125" r="25" fill="var(--page)"/><circle cx="205" cy="125" r="15"/><circle cx="205" cy="125" r="6" fill="currentColor"/>
+            <path d="M134 73L73 112 49 94l59-52z" fill="var(--page)"/>
+            <path d="M110 57L72 92l50-29m-15-26Q65 35 55 81"/>
+            <circle cx="129" cy="54" r="26" fill="var(--page)"/><circle cx="129" cy="54" r="17"/><circle cx="129" cy="54" r="7" fill="currentColor"/>
+            <path d="M46 101h33v29H46zM38 129h49v15H38zM49 144l-16 15 3 28-12-6-3-28 11-11m42 2 16 15-3 28 12-6 3-28-11-11M49 118h28m-26 5h19" fill="var(--page)"/>
+            <path d="M62 156l22 12v24l-22 13-22-13v-24zM41 168l21 12 22-12m-22 12v25"/>
+            <path d="M62 213v25m-11-9 11 11 12-11m-70-93h14M8 122l12 5m91 9h14m-17-10 10-5" stroke-dasharray="4 4"/>
+          </svg>
+      </div>
     </section>
-    <section class="project-group electronics" id="work-electronics" aria-labelledby="title-electronics">
-      <h3 id="title-electronics">Electronics</h3>
-      <a class="project-link project-lead" href="#motor">
-        <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M47 28H93V73H47ZM58 39H82V62H58ZM8 18H24L40 36H47M9 78H23L38 62H47M93 38H101L119 18H133M93 62H104L120 79H132M55 28V14M70 28V14M85 28V14M55 73V86M70 73V86M85 73V86M11 49H47M93 49H129"/></svg></div>
-        <div class="project-summary">
-          <small>KiCad design · LTspice model</small>
-          <h4>12 V motor controller<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>I designed a 12 V CAN motor drive with fault shutdown. Next is testing a disconnected cable under load.</p>
+    <section class="volume electronics" id="work-electronics" aria-labelledby="title-electronics">
+      <button class="volume-tab" type="button" aria-expanded="false" aria-controls="panel-electronics"><span aria-hidden="true">02</span> Electronics</button>
+      <div class="volume-panel" id="panel-electronics">
+        <div class="volume-content">
+          <h3 id="title-electronics">Electronics</h3>
+        <a class="project-link" href="#motor">
+          <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M47 28H93V73H47ZM58 39H82V62H58ZM8 18H24L40 36H47M9 78H23L38 62H47M93 38H101L119 18H133M93 62H104L120 79H132M55 28V14M70 28V14M85 28V14M55 73V86M70 73V86M85 73V86M11 49H47M93 49H129"/></svg></div>
+          <div class="project-summary">
+            <h4>12 V motor controller<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>STM32G0 and CAN drive design. Fault shutdown is modelled, and a bench test is next.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#memristors">
+          <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M9 49H131M70 8V92M15 78C32 105 42 41 70 49S117 10 126 21S92 61 70 49S6 39 15 78Z"/></svg></div>
+          <div class="project-summary">
+            <h4>Memristor research<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>Comparing on-chip signal recognition with software at the University of Turku.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#stove">
+          <div class="project-preview"><img src="assets/gestures.webp" loading="lazy" alt=""></div>
+          <div class="project-summary">
+            <h4>Gesture-controlled stove<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>My team’s model stove responds to hand movements. I rewired and programmed it.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#sensor">
+          <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M9 50H30L38 35 47 61 58 9 71 83 82 42 91 50H132 M12 75Q45 97 75 89T129 64 M11 30Q47 3 79 14T130 34"/></svg></div>
+          <div class="project-summary">
+            <h4>Power for a pressure sensor<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>I modelled whether heat and motion could power an implanted pressure sensor.</p>
+          </div>
+        </a>
         </div>
-      </a>
-      <a class="project-link" href="#memristors">
-        <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M9 49H131M70 8V92M15 78C32 105 42 41 70 49S117 10 126 21S92 61 70 49S6 39 15 78Z"/></svg></div>
-        <div class="project-summary">
-          <h4>Memristor research<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>Comparing on-chip signal recognition with software at the University of Turku.</p>
-        </div>
-      </a>
-      <a class="project-link" href="#stove">
-        <div class="project-preview"><img src="assets/gestures.webp" loading="lazy" alt=""></div>
-        <div class="project-summary">
-          <h4>Gesture-controlled stove<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>My team’s model stove responds to hand movements. I rewired and programmed it.</p>
-        </div>
-      </a>
-      <a class="project-link" href="#sensor">
-        <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M9 50H30L38 35 47 61 58 9 71 83 82 42 91 50H132 M12 75Q45 97 75 89T129 64 M11 30Q47 3 79 14T130 34"/></svg></div>
-        <div class="project-summary">
-          <h4>Power for a pressure sensor<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>I modelled whether heat and motion could power an implanted pressure sensor.</p>
-        </div>
-      </a>
+        <svg class="category-art" viewBox="0 0 260 285" aria-hidden="true">
+            <g transform="translate(130 140) rotate(-22)"><rect x="-68" y="-68" width="136" height="136" rx="9"/><rect x="-55" y="-55" width="110" height="110" rx="6"/>
+            <path d="M-44-68v-36m22 36v-45M0-68v-22m22 22v-45m22 45v-32M-44 68v36m22-36v45M0 68v22m22-22v45m22-45v32M-68-44h-36m36 22h-45M-68 0h-22m22 22h-45m45 22h-32M68-44h36m-36 22h45M68 0h22m-22 22h45m-45 22h32"/>
+            <circle cx="-44" cy="-43" r="4"/><path d="M-44 12h14l10-33 13 55L8-41 22 9l6-15 4 18h12"/><path d="M-48 43h93M-46-32h20" stroke-dasharray="3 6"/></g>
+          </svg>
+      </div>
     </section>
-    <section class="project-group software" id="work-software" aria-labelledby="title-software">
-      <h3 id="title-software">Software</h3>
-      <a class="project-link project-lead" href="#jury">
-        <div class="project-preview"><img src="assets/photos/juryai-demo.webp" alt="" loading="lazy"></div>
-        <div class="project-summary">
-          <small>Second place · IBM AI Governance</small>
-          <h4>JuryAI<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>A tool for challenging automated loan decisions. Our two-person team won €600.</p>
+    <section class="volume software" id="work-software" aria-labelledby="title-software">
+      <button class="volume-tab" type="button" aria-expanded="false" aria-controls="panel-software"><span aria-hidden="true">03</span> Software</button>
+      <div class="volume-panel" id="panel-software">
+        <div class="volume-content">
+          <h3 id="title-software">Software</h3>
+        <a class="project-link" href="#jury">
+          <div class="project-preview"><img src="assets/photos/juryai-demo.webp" alt="" loading="lazy"></div>
+          <div class="project-summary">
+            <h4>JuryAI<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>Second place in IBM’s AI Governance track. Our two-person team won €600.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#opiske">
+          <div class="project-preview"><img src="assets/opiske.webp" loading="lazy" alt=""></div>
+          <div class="project-summary">
+            <h4>Opiske<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>I built the PIN check our restaurant clients use for student discounts.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#mergero">
+          <div class="project-preview"><img src="assets/mergero.webp" loading="lazy" alt=""></div>
+          <div class="project-summary">
+            <h4>Mergero<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>I traced and verified sources for a private company search tool.</p>
+          </div>
+        </a>
         </div>
-      </a>
-      <a class="project-link" href="#opiske">
-        <div class="project-preview"><img src="assets/opiske.webp" loading="lazy" alt=""></div>
-        <div class="project-summary">
-          <h4>Opiske<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>I built the PIN check our restaurant clients use for student discounts.</p>
-        </div>
-      </a>
-      <a class="project-link" href="#mergero">
-        <div class="project-preview"><img src="assets/mergero.webp" loading="lazy" alt=""></div>
-        <div class="project-summary">
-          <h4>Mergero<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>I traced and verified sources for a private company search tool.</p>
-        </div>
-      </a>
+        <svg class="category-art" viewBox="0 0 260 285" aria-hidden="true">
+            <g transform="rotate(8 130 130)"><rect x="65" y="43" width="172" height="135" rx="7"/><path d="M65 69H237m-157-13h30" stroke-dasharray="4 6"/></g>
+            <g transform="rotate(-9 130 130)"><rect x="20" y="78" width="185" height="148" rx="7" fill="var(--page)"/><path d="M20 104H205M86 135l-30 26 30 28m51-54 30 26-30 28m-12-66-27 77M34 91h3m6 0h3m6 0h3"/></g>
+            <path d="M185 189l3 60 14-18 21 26 11-8-18-25 24-4z" fill="var(--page)"/>
+          </svg>
+      </div>
     </section>
-    <section class="project-group web" id="work-web" aria-labelledby="title-web">
-      <h3 id="title-web">On the web</h3>
-      <a class="project-link project-lead" href="#robotics-week">
-        <div class="project-preview"><img src="assets/week.webp" loading="lazy" alt=""></div>
-        <div class="project-summary">
-          <small>Event website · 130 students</small>
-          <h4>Helsinki Robotics Week<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>I built the programme and registration website and helped organise technical visits.</p>
+    <section class="volume web" id="work-web" aria-labelledby="title-web">
+      <button class="volume-tab" type="button" aria-expanded="false" aria-controls="panel-web"><span aria-hidden="true">04</span> On the web</button>
+      <div class="volume-panel" id="panel-web">
+        <div class="volume-content">
+          <h3 id="title-web">On the web</h3>
+        <a class="project-link" href="#robotics-week">
+          <div class="project-preview"><img src="assets/week.webp" loading="lazy" alt=""></div>
+          <div class="project-summary">
+            <h4>Helsinki Robotics Week<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>I built the registration site and helped organise visits for about 130 students.</p>
+          </div>
+        </a>
+        <a class="project-link" href="#flight">
+          <div class="project-preview"><img src="assets/flight-18.jpg" loading="lazy" alt=""></div>
+          <div class="project-summary">
+            <h4>First Flight<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
+            <p>The original interactive rocket build, from assembly to landing.</p>
+          </div>
+        </a>
         </div>
-      </a>
-      <a class="project-link" href="#flight">
-        <div class="project-preview"><img src="assets/flight-18.jpg" loading="lazy" alt=""></div>
-        <div class="project-summary">
-          <h4>First Flight<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-          <p>The original interactive rocket build, from assembly to landing.</p>
-        </div>
-      </a>
+        <svg class="category-art" viewBox="0 0 260 285" aria-hidden="true">
+            <g transform="rotate(34 130 140)"><path d="M101 196V94Q103 52 130 20Q157 52 159 94V196ZM101 100H159M107 68H153M100 174H160M101 133L71 188V220L101 187M159 133L189 188V220L159 187M114 196L110 210H150L146 196M118 214L130 270 142 214M130 24V6"/>
+            <circle cx="130" cy="133" r="17"/><circle cx="130" cy="133" r="12"/></g>
+            <path d="M36 99L127 8M164 273l75-75m-192 49-18 18M32 144h22m-11-11v22m154 8h20m-10-10v20" stroke-dasharray="6 4"/>
+          </svg>
+      </div>
     </section>
-  </div>
-</section>
-<section id="machine" class="wrap" aria-labelledby="machineTitle">
-  <div class="pair-title">
-    <img src="assets/diagram19.webp" loading="lazy" width="1024" height="1536" alt="">
-    <div><small>Behind the cube</small><h2 id="machineTitle">One task, two experiments.</h2></div>
-    <a href="#about">Skip to About ↓</a>
-  </div>
-  <div class="pair">
-    <div id="grip"><figure><video class="run" aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Team ABA · Finland · 2× speed</figcaption></figure>
-      <h3>On the workbench</h3>
-      <p>At Junction, we recorded demonstrations in the same setup the arm would use. Here it is sorting two bricks on its own.</p>
-      <a href="#junction">How we trained it ↗</a>
-    </div>
-    <div id="reach"><figure><video class="run" aria-label="Simulated SO-101 arm moving a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>SO-101 · MuJoCo simulation</figcaption></figure>
-      <h3>In simulation</h3>
-      <p>What if I move the cube? In a separate test, I gave a model the new positions. It completed seven transfers the fixed path missed.</p>
-      <a href="#so101">Inspect all 12 trials ↗</a>
-    </div>
   </div>
 </section>
 <section id="about" tabindex="-1">
   <div class="wrap about">
     <div class="about-opening">
+      <h2 aria-label="About me">Ab<span class="diode">o</span>ut me.</h2>
       <figure class="portrait">
         <img src="assets/photos/portrait.webp" width="880" height="1100" loading="lazy" alt="Abdullah sitting above a city skyline at sunset">
         <figcaption>Espoo, Finland</figcaption>
       </figure>
       <div class="prose">
-        <h2 aria-label="About me">Ab<span class="diode">o</span>ut me.</h2>
         <p class="lead">I’ve won national wrestling tournaments in Qatar, taught a robot arm to sort bricks in Finland and started researching memristors in my first year at Aalto.</p>
         <p>I like getting into things I know very little about. Half the time I’m convinced I’m about to ask the stupidest question in the room. Those are usually the questions I enjoy chasing most.</p>
         <p>I study Digital Systems and Design. After working with robots, I kept wondering how many of the problems I was trying to solve in software I could solve in a circuit, or even in the material itself. That question took me to <a href="#memristors">OCEANAut</a>.</p>
@@ -247,6 +281,7 @@
     <p class="contact-note">I’m based in Espoo. If you’re trying to get a robot to do something it keeps getting wrong, I’d love to hear about it.</p>
     <a class="email" href="mailto:abdullahhaydar75@gmail.com">abdullahhaydar75@gmail.com <svg><use href="#up"/></svg></a>
     <div class="end"><span>© Abdullah Al Abbas</span>
+      <a href="assets/Abdullah-Al-Abbas-CV.pdf">CV (PDF) <svg aria-hidden="true"><use href="#up"/></svg></a>
       <a href="https://github.com/abdullah-EE">GitHub <svg><use href="#up"/></svg></a>
       <a href="#home">Back to top <svg><use href="#down"/></svg></a>
     </div>
@@ -273,17 +308,17 @@
           <p>With the wall at 1.5 m, 8,170 readings changed across 209 scans. Another 7,928 beams hit something closer and stayed untouched. I checked all 717,668 readings with a second intersection calculation and preserved every original scan.</p>
           <h4>Would a robot take a different route?</h4>
           <p>A recorded robot can’t turn. In a separate synthetic test, I passed both versions of a scan to the Nav2 planner. Its route grew from 8.01 to 8.98 metres as it detoured around the obstacle.</p>
-          <figure class="project-photo software"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt="RealSim showing a simulated Unitree G1 beside a drum and the task settings"><figcaption>Another RealSim experiment. I can change the position of a drum and replay how a simulated Unitree G1 makes contact.</figcaption></figure>
+          <a class="external" href="lidar-replay.txt">Read the test setup and verification results ↗</a>
           <a class="external" href="https://www.ipb.uni-bonn.de/datasets/">MIT CSAIL recording archive ↗</a>
         </article>
         <article id="junction">
           <h3>Autonomous brick sorting</h3>
           <small>Team ABA · Intel Physical AI Challenge · Junction 2026</small>
-          <p>Our team had 48 hours to teach a physical arm to inspect a brick and put it in the right tray. I helped set up the workspace, trained the arm from demonstrations and refined the policy that controlled its movements.</p>
           <figure class="experiment hardware">
             <video class="run" aria-label="Team ABA’s robot arm transferring two bricks to different trays at Junction, at twice normal speed" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video>
             <figcaption>Our workbench at Hype Areena, Finland · Junction 2026<br>Two complete transfers · 2× speed</figcaption>
           </figure>
+          <p>Our team had 48 hours to teach a physical arm to inspect a brick and put it in the right tray. I helped set up the workspace, trained the arm from demonstrations and refined the policy that controlled its movements.</p>
           <h4>Building the training data</h4>
           <p>We built the workspace you see in the clip, recorded demonstrations with the real arm and made a second dataset in simulation. The trays gave the arm two destinations. It had to inspect a brick, grip it and bring it to the right tray.</p>
           <h4>Getting the arm to run on its own</h4>

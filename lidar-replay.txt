@@ -1,0 +1,35 @@
+RealSim recorded LiDAR replay
+Abdullah Al Abbas
+
+Input
+MIT CSAIL new CARMEN laser recording, credited to Cyrill Stachniss.
+Dataset archive: https://www.ipb.uni-bonn.de/datasets/
+
+Setup
+ROS 2 Jazzy replayed 423.997 seconds of recorded scans with one recorded
+pose per scan, normalized to the first laser frame. The original
+LaserScan messages went to an independent observer, and Virtual Wall
+returns were published separately.
+
+The experiment placed an opaque virtual partition across x = 1.50 to
+1.90 m and y = -0.60 to +0.60 m in the first laser frame. To check the
+replay independently, transform each planar beam into that frame and
+intersect the ray with the four edges of the partition. For a hit
+within the sensor range, take the nearer of the measured return and the
+virtual hit. Preserve a valid measured return if it is already nearer.
+
+Results
+Recorded scans replayed                 1,988
+Beam readings checked                 717,668
+Readings changed                        8,170
+Scans with at least one changed beam      209
+Measured returns preserved because
+  they were already nearer              7,928
+
+The first forward beam measured 4.36 m and became 1.50 m with the wall.
+Moving the wall behind 4.36 m in the portfolio demo preserves the
+original surface. The demo illustrates this single beam.
+
+The record provides one pose per scan. The replay did not establish
+within-scan timing or real-world behaviour near an actual partition.
+The Nav2 path-length comparison was a separate synthetic planner test.
