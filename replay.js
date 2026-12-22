@@ -1,4 +1,4 @@
-// Keep the two independent players idle until they are visible.
+// Keep independent players idle until they are visible.
 export function replay(){
   const videos=[...document.querySelectorAll('.run')];
   const inView=new Set(),held=new WeakSet();
@@ -33,7 +33,7 @@ export function replay(){
     v.addEventListener('play',()=>held.delete(v));
     observer.observe(v);
   }
-  const run=videos[1],readout=document.querySelector('#readout');
+  const run=document.querySelector('#so101 video'),readout=document.querySelector('#readout');
   let trace;
   run.addEventListener('loadedmetadata',async()=>{
     try{trace=await (await fetch('trace.json')).json();report()}catch{ /* playback remains available */ }

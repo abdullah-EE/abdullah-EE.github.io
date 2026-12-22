@@ -17,9 +17,9 @@
   <link rel="preload" as="image" href="assets/ridge.webp">
   <link rel="stylesheet" href="site.css?v=aa02">
   <noscript><style>.project-list article{display:block!important}#pad,#planet{display:none}</style></noscript>
-  <script type="module" src="main.js?v=14"></script>
+  <script type="module" src="main.js?v=15"></script>
   <link rel="stylesheet" href="electric.css?v=14">
-  <link rel="stylesheet" href="story.css?v=14">
+  <link rel="stylesheet" href="story.css?v=15">
   <script type="module" src="circuits.js?v=aa01"></script>
 </head>
 <body>
@@ -53,7 +53,7 @@
   <div class="intro">
     <div class="location"><span></span>Robotics &amp; electronics · Aalto University</div>
     <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span></h1>
-    <p>I build <a href="#realsim">simulators</a> to test how robots handle situations they’ve never seen before.</p>
+    <p>I teach <a href="#junction">robots</a> to handle objects and build <a href="#realsim">simulators</a> to test what they see.</p>
     <div class="actions">
       <a href="#work">See my work <svg><use href="#down"/></svg></a>
       <button id="launch" hidden><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 7 5 12l-5 4-5-4c0-5 2-9 5-12zM7 12l-3 6 5-2m8-4 3 6-5-2M12 20v2"/><circle cx="12" cy="10" r="1.5"/></svg><span>Launch</span></button>
@@ -75,19 +75,19 @@
       </figure>
       <div class="prose">
         <h2 aria-label="About me">Ab<span class="diode">o</span>ut me.</h2>
-        <p class="lead">How much does a robot need to know before it can work on its own?</p>
-        <p>For the <a href="#flight">launch scene</a>, I gave the robot the exact position of each part. Swap the parts on the rack and it knows where to reach. On a real workbench, even figuring out where a part ends and the table begins can be a project of its own.</p>
-        <p>I study Digital Systems and Design at Aalto University. Working on robots got me wondering how often we try to solve a problem in software that we could solve in the circuit, or even in the material itself. That’s how I ended up working on both <a href="#motor">motor control</a> and <a href="#memristors">memristor research</a>.</p>
+        <p class="lead">In my first year at Aalto, I’ve trained a robot arm, designed a motor controller and started studying memristors.</p>
+        <p>I study Digital Systems and Design at Aalto. When I started training robots, I kept wondering how many problems we try to solve in software could be solved in the circuit, or even in the material itself.</p>
+        <p>That question took me to the University of Turku’s <a href="#memristors">OCEANAut project</a>. I’m looking at when it makes sense for a sensor to recognise a pattern on the chip, before it sends data to a processor.</p>
       </div>
     </div>
     <div class="crossing" aria-hidden="true"><canvas width="1800" height="620"></canvas></div>
     <div class="story-run" id="lab">
-      <figure><video class="run" aria-label="Reflex arm simulation in About" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>Reflex · Recorded MuJoCo simulation</figcaption></figure>
+      <figure><video class="run" aria-label="Simulated SO-101 arm transferring a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>SO-101 arm · Recorded in MuJoCo</figcaption></figure>
       <div class="prose">
-        <h3>Move the cube.</h3>
-        <p>At Junction, my team taught a robot arm to inspect and sort bricks from demonstrations. I remember taking a break in the sauna after hours of failed attempts. I went back to work and by six in the morning the arm was sorting on its own.</p>
-        <p>In Reflex, I tried moving the cube and the bin between runs in a simulator. Replaying a fixed path worked on five of twelve layouts. The policy I trained on 31 demonstrations managed all twelve.</p>
-        <a href="#so101">Inside Reflex ↗</a>
+        <h3>Move the target.</h3>
+        <p>At Junction, my team spent a weekend teaching a <a href="#junction">physical arm</a> to sort bricks. After hours of failed attempts I took a sauna break, went back to the workbench and stayed until six in the morning. By then the arm was sorting on its own.</p>
+        <p>In a separate experiment I used a simulated arm so I could move the cube and the bin a few millimetres at a time. How far could they shift before the same motion stopped working?</p>
+        <a href="#so101">See all 12 trials ↗</a>
       </div>
     </div>
     <div class="photo-spread">
@@ -122,69 +122,73 @@
   <div class="wrap">
     <div class="work-head"><h2 id="workTitle">Selected work</h2></div>
     <div class="featured-work" aria-label="Featured projects">
-      <a href="#realsim"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt=""><span><strong>RealSim</strong><small>ROS 2 replay and robot testing</small></span><svg><use href="#up"/></svg></a>
-      <a href="#so101"><img src="assets/arm.webp" width="768" height="640" loading="lazy" alt=""><span><strong>Reflex</strong><small>12 successful transfers in 12 new layouts</small></span><svg><use href="#up"/></svg></a>
-      <a href="#jury"><img src="assets/photos/juryai-demo.webp" width="1280" height="853" loading="lazy" alt=""><span><strong>JuryAI</strong><small>Second place in IBM’s AI Governance track</small></span><svg><use href="#up"/></svg></a>
+      <a href="#realsim"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt=""><span><strong>RealSim</strong><small>One virtual wall in 1,988 recorded LiDAR scans</small></span><svg><use href="#up"/></svg></a>
+      <a href="#junction"><img src="assets/junction.webp" width="464" height="392" loading="lazy" alt=""><span><strong>Brick sorting</strong><small>Physical arm · 48 hours at Junction</small></span><svg><use href="#up"/></svg></a>
+      <a href="#so101"><img src="assets/arm.webp" width="768" height="640" loading="lazy" alt=""><span><strong>SO-101 study</strong><small>Simulation · 12 layouts, 3 controllers</small></span><svg><use href="#up"/></svg></a>
     </div>
     <div id="projects" tabindex="-1" aria-label="Project details">
     <div class="arrows" hidden><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div>
     <div class="project-layout">
       <nav class="directory" aria-label="Projects" hidden></nav>
       <div class="project-list" aria-live="polite">
-        <article id="so101">
-          <h3>Reflex</h3>
-          <small>Adaptive manipulation · SO-101 · MuJoCo</small>
-          <p>My simulated arm completed all 12 transfers on unseen layouts. Replaying a fixed path succeeded on 5.</p>
-          <figure class="experiment"><video class="run" aria-label="Reflex recorded simulation with playback controls" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video>
-            <figcaption>Simulation replay · <output id="readout">0.00 s</output></figcaption>
-          </figure>
-          <p>I used 31 successful demonstrations to fit a model that turns the cube and bin positions into a sequence of joint targets. The simulator supplied those positions. I wanted to test the movement first, before introducing errors from a camera.</p>
-
-        </article>
         <article id="realsim">
           <h3>RealSim</h3>
-          <small>Current project · Robot simulation</small>
-          <p>I’m building RealSim to test how a robot reacts to a new obstacle without rearranging the room for every run. The idea is to insert virtual objects into the sensor data the robot receives.</p>
-          <p>I built ROS 2 replay and policy training workflows, a rover recovery test and a way to compare planned drone paths with PX4 flight recordings. For contact tests, I can place a simulated Unitree G1 next to an object, change its position and repeat the trial.</p>
-          <figure class="project-photo software"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt="RealSim showing a simulated Unitree G1 beside a drum and the task settings"><figcaption>Setting up a contact trial in the Unitree G1 simulator</figcaption></figure>
+          <small>Independent project · ROS 2 · LiDAR replay</small>
+          <p>Can I put a wall in a robot’s path after it’s already driven through the room? I built RealSim so I could change what a robot sees and test its software against the same trip twice.</p>
+          <figure class="range-demo">
+            <div class="ray"><span>Recorded</span><i></i><b>4.36 m</b></div>
+            <div class="ray virtual"><span>With wall</span><i></i><b>1.50 m</b></div>
+            <figcaption>First forward beam in the MIT CSAIL recording. The shorter reading goes to a separate ROS 2 topic.</figcaption>
+          </figure>
+          <h4>Which readings should change?</h4>
+          <p>I replayed 1,988 scans through ROS 2 and placed a virtual wall 1.5 metres ahead of the starting position. For each laser beam I kept the closer surface. A chair in front of the wall, for instance, should still be visible.</p>
+          <p>The wall changed 8,170 readings across 209 scans. Another 7,928 beams hit something closer and stayed untouched. I checked all 717,668 readings with a second intersection calculation and preserved every original scan.</p>
+          <h4>Would a robot take a different route?</h4>
+          <p>A recorded robot can’t turn. In a separate synthetic test, I passed both versions of a scan to the Nav2 planner. Its route grew from 8.01 to 8.98 metres as it detoured around the obstacle.</p>
+          <figure class="project-photo software"><img src="assets/realsim.webp" width="1200" height="745" loading="lazy" alt="RealSim showing a simulated Unitree G1 beside a drum and the task settings"><figcaption>Another RealSim experiment. I can change the position of a drum and replay how a simulated Unitree G1 makes contact.</figcaption></figure>
+          <a class="external" href="https://www.ipb.uni-bonn.de/datasets/">MIT CSAIL recording archive ↗</a>
+        </article>
+        <article id="junction">
+          <h3>Autonomous brick sorting</h3>
+          <small>Team ABA · Intel Physical AI Challenge · Junction 2026</small>
+          <p>In 48 hours we went from a tabletop and loose bricks to a physical arm that could inspect and sort them autonomously.</p>
+          <figure class="experiment hardware">
+            <video class="run" aria-label="Team ABA’s physical robot arm lifting a piece at Junction, shown at three times normal speed" width="464" height="392" muted loop playsinline controls preload="none" poster="assets/junction.webp" data-file="assets/junction.mp4"></video>
+            <figcaption>Our workbench at Hype Areena, Finland · 15 November 2026<br>Grasp and lift · Continuous excerpt at 3× speed</figcaption>
+          </figure>
+          <h4>Building the training data</h4>
+          <p>We built the workspace you see in the clip, recorded demonstrations with the real arm and made a second dataset in simulation. The trays gave the arm two destinations. It had to inspect a brick, grip it and bring it to the right tray.</p>
+          <h4>Getting the arm to run on its own</h4>
+          <p>I trained the arm from demonstrations and refined the policy that controlled its movements. We also explored running inference on the CPU, GPU and NPU to see which hardware could keep up with the arm.</p>
+          <a class="external" href="#so101">Separate experiment · SO-101 in simulation →</a>
+        </article>
+        <article id="so101">
+          <h3>SO-101 in simulation</h3>
+          <small>Independent experiment · MuJoCo 3.10 · Imitation learning</small>
+          <p>Moving the cube and bin by just a few millimetres was enough to break a fixed motion. I trained a model to adjust the arm’s joint targets to each new layout.</p>
+          <figure class="experiment"><video class="run" aria-label="SO-101 simulation replay with cube height" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video>
+            <figcaption>Reference layout · <output id="readout">0.00 s</output></figcaption>
+          </figure>
+          <h4>Same arm, three ways to move it</h4>
+          <p>I kept 31 successful demonstrations from 32 attempts by a scripted controller. I fitted a polynomial regression model to predict joint targets from the x and y positions of the cube and the bin.</p>
+          <p>For the fixed path I ran the model once at the original positions and reused that motion. For the adaptive path I ran it again at each new position. The scripted controller served as a reference.</p>
+          <div class="trials">
+            <h4>12 unseen layouts</h4>
+            <div id="scoreboard"></div>
+            <label for="layout">Inspect layout <select id="layout"></select></label>
+            <output id="result" for="layout"></output>
+            <a href="layouts.csv" download>Download the 12 trials (CSV) ↓</a>
+          </div>
+          <p>Each coordinate varied by up to 16 mm. A transfer counted when the arm grasped the cube, released it in the bin and it stayed there. Both the adaptive and scripted controllers succeeded on 12 of 12 layouts. The fixed path succeeded on 5.</p>
+          <p>MuJoCo supplied exact positions. The next question is how much error from a camera the model can tolerate.</p>
+          <a class="external" href="https://github.com/Rovo-Labs/so-arm101-pick-place/tree/f27633c80eb6d852049fafb7c72a9584ec944ba7">Rovo Labs model and reference controller ↗</a>
+        </article>
+        <article id="memristors">
+          <h3>Memristor research</h3>
+          <small>Farfield · OCEANAut · University of Turku</small>
+          <p>I’m investigating where a memristor-based frequency classifier could be useful in robots and sensors. The University of Turku’s OCEANAut team has demonstrated the classifier in the lab. My part is comparing the power, latency and integration costs of recognising patterns on the chip with those of a conventional processor.</p>
+          <figure class="memory"><svg viewBox="0 0 420 195" role="img" aria-label="Conceptual pinched hysteresis curve of current against voltage"><path d="M30 98H395M210 12V182" stroke="#7d85ae"/><path class="pulse" d="M210 98C275 87 366 70 366 27C366 2 293 60 210 98S54 176 54 161Q54 119 210 98Z" fill="none" stroke="#68faff" stroke-width="3"/><text x="380" y="121">V</text><text x="222" y="26">I</text></svg><figcaption>Illustration of a memristor’s response. At the same voltage, current can depend on the device’s history.</figcaption></figure>
 
-        </article>
-        <article id="flight">
-          <h3>First Flight</h3>
-          <small>Interactive illustration · JavaScript and Canvas</small>
-          <p>I designed this scene around a simple constraint. If you swap the fuel tank and nose cone on the rack, the robot still has to assemble the rocket in the right order before it can follow it into flight.</p>
-          <figure class="project-photo"><img src="assets/first-flight.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
-          <p>In this animation, the rack supplies the coordinates. I calculate how the joints bend as the hands follow each part and the feet stay planted. In <a href="#so101">Reflex</a>, I gave a model 31 demonstrations and let it learn how to reach a new target.</p>
-          <a class="external" href="#home">Back to the launch site ↑</a>
-        </article>
-        <article id="opiske">
-          <h3>Opiske</h3>
-          <small>Student discounts · Restaurant pilot</small>
-          <p>We’ve started working with restaurant clients on Opiske. Students find offers nearby and show their phones at the till. Staff confirm each redemption with a PIN.</p>
-          <p>I built the redemption flow and savings history with Next.js and Supabase. Each confirmed transaction updates the student’s total, so it reflects discounts they actually used.</p>
-          <figure class="project-photo software phone-preview"><img src="assets/opiske.webp" width="430" height="850" loading="lazy" alt="Opiske mobile home screen showing categories and offers labeled Preview"><figcaption>Opiske’s guest view with sample offers</figcaption></figure>
-          <a class="external" href="https://opiske.vercel.app/">Visit Opiske <svg><use href="#up"/></svg></a>
-        </article>
-        <article id="robotics-week">
-          <h3>Helsinki Robotics Week</h3>
-          <small>Event website · 2026</small>
-          <p>I helped organise Helsinki Robotics Week and worked on its event website. I wanted someone arriving for the first time to be able to find the programme without digging through separate announcements.</p>
-          <figure class="project-photo software"><img src="assets/week.webp" width="1360" height="850" loading="lazy" alt="Helsinki Robotics Week’s homepage with the T1 point cloud"><figcaption>Helsinki Robotics Week’s homepage with the T1 point cloud</figcaption></figure>
-          <p>The site renders a Booster T1 as an animated point cloud sampled from the manufacturer’s CAD meshes. I worked on getting the model and motion to hold up on smaller screens.</p><a class="external" href="https://helsinkiroboticsweek.com/">Visit the site ↗</a>
-
-        </article>
-        <article id="jury">
-          <h3>JuryAI</h3>
-          <small>IBM AI Governance · AaltoAI hackathon</small>
-          <p>A teammate and I built JuryAI so a reviewer could challenge an automated lending decision. We placed second in IBM’s AI Governance track at the AaltoAI hackathon and won a €600 team prize.</p>
-          <p>We gave independent agents different evidence, hid identifying details and tested whether changing an input would change the verdict. The reviewer can inspect conflicting findings before making the final call.</p>
-          <figure class="project-photo"><a href="assets/photos/juryai-demo.webp"><img src="assets/photos/juryai-demo.webp" width="1280" height="853" loading="lazy" alt="Abdullah and a teammate presenting JuryAI with the decision review screen behind them"></a><figcaption>Presenting JuryAI at Aalto</figcaption></figure><a class="external" href="https://github.com/abdullah-EE/JuryAI">View the code <svg><use href="#up"/></svg></a>
-        </article>
-        <article id="stove">
-          <h3>Gesture-controlled stove</h3>
-          <small>Aalto DTEP · Team 27</small>
-          <p>We built a model stove you can control with hand gestures. I designed and 3D-printed the housings, rewired the Arduino electronics and rewrote the control code.</p>
-          <figure class="flow"><div><span>Burner selection</span><span>Heat adjustment</span><span>Arduino</span><span>OLED and LED feedback</span></div><figcaption>The display and lights show which burner is selected and how high it’s set.</figcaption></figure>
         </article>
         <article id="motor">
           <h3>CAN motor controller</h3>
@@ -194,6 +198,35 @@
           <p>I drew the schematics in KiCad, modelled the circuit in LTspice and wrote the first embedded C routines for fault shutdown. The next test is to interrupt the CAN connection under load and verify that the drive shuts down.</p>
           <a class="external" href="https://github.com/abdullah-EE/industrial-can-sensor-node">See the design <svg><use href="#up"/></svg></a>
         </article>
+        <article id="jury">
+          <h3>JuryAI</h3>
+          <small>IBM AI Governance · AaltoAI hackathon</small>
+          <p>A teammate and I built JuryAI so a reviewer could challenge an automated lending decision. We placed second in IBM’s AI Governance track at the AaltoAI hackathon and won a €600 team prize.</p>
+          <p>We gave independent agents different evidence, hid identifying details and tested whether changing an input would change the verdict. The reviewer can inspect conflicting findings before making the final call.</p>
+          <figure class="project-photo"><a href="assets/photos/juryai-demo.webp"><img src="assets/photos/juryai-demo.webp" width="1280" height="853" loading="lazy" alt="Abdullah and a teammate presenting JuryAI with the decision review screen behind them"></a><figcaption>Presenting JuryAI at Aalto</figcaption></figure><a class="external" href="https://github.com/abdullah-EE/JuryAI">View the code <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="robotics-week">
+          <h3>Helsinki Robotics Week</h3>
+          <small>Event website · 2026</small>
+          <p>I helped organise Helsinki Robotics Week for about 130 students from across Europe. I contacted companies about technical visits and built the programme and registration site.</p>
+          <figure class="project-photo software"><img src="assets/week.webp" width="1360" height="850" loading="lazy" alt="Helsinki Robotics Week’s homepage with the T1 point cloud"><figcaption>Helsinki Robotics Week’s homepage with the T1 point cloud</figcaption></figure>
+          <p>The site renders a Booster T1 as an animated point cloud sampled from the manufacturer’s CAD meshes. I worked on getting the model and motion to hold up on smaller screens.</p><a class="external" href="https://helsinkiroboticsweek.com/">Visit the site ↗</a>
+
+        </article>
+        <article id="opiske">
+          <h3>Opiske</h3>
+          <small>Student discounts · Restaurant pilot</small>
+          <p>We’ve started working with restaurant clients on Opiske. Students find offers nearby and show their phones at the till. Staff confirm each redemption with a PIN.</p>
+          <p>I built the redemption flow and savings history with Next.js and Supabase. Each confirmed transaction updates the student’s total, so it reflects discounts they actually used.</p>
+          <figure class="project-photo software phone-preview"><img src="assets/opiske.webp" width="430" height="850" loading="lazy" alt="Opiske mobile home screen showing categories and offers labeled Preview"><figcaption>Opiske’s guest view with sample offers</figcaption></figure>
+          <a class="external" href="https://opiske.vercel.app/">Visit Opiske <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="stove">
+          <h3>Gesture-controlled stove</h3>
+          <small>Aalto DTEP · Team 27</small>
+          <p>We built a model stove you can control with hand gestures. I designed and 3D-printed the housings, rewired the Arduino electronics and rewrote the control code.</p>
+          <figure class="flow"><div><span>Burner selection</span><span>Heat adjustment</span><span>Arduino</span><span>OLED and LED feedback</span></div><figcaption>The display and lights show which burner is selected and how high it’s set.</figcaption></figure>
+        </article>
         <article id="sensor">
           <h3>Energy harvesting for a pressure sensor</h3>
           <small>Independent feasibility study</small>
@@ -202,13 +235,6 @@
           <p>I compared candidate sources with Python models and used LTspice to estimate what the storage circuit loses while it waits. The study gave me a power budget for the sensing and transmission cycle.</p>
           <a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device">Read the models <svg><use href="#up"/></svg></a>
         </article>
-        <article id="memristors">
-          <h3>Memristor research</h3>
-          <small>University of Turku · OCEANAut</small>
-          <p>I’m investigating where a memristor-based frequency classifier could be useful in robots and sensors. The University of Turku’s OCEANAut team has demonstrated the classifier in the lab. My part is comparing the power, latency and integration costs of recognising patterns on the chip with those of a conventional processor.</p>
-          <figure class="memory"><svg viewBox="0 0 420 195" role="img" aria-label="Conceptual pinched hysteresis curve of current against voltage"><path d="M30 98H395M210 12V182" stroke="#7d85ae"/><path class="pulse" d="M210 98C275 87 366 70 366 27C366 2 293 60 210 98S54 176 54 161Q54 119 210 98Z" fill="none" stroke="#68faff" stroke-width="3"/><text x="380" y="121">V</text><text x="222" y="26">I</text></svg><figcaption>Illustration of a memristor’s response. At the same voltage, current can depend on the device’s history.</figcaption></figure>
-
-        </article>
         <article id="mergero">
           <h3>Mergero</h3>
           <small>Aaltoes Prompt Marketing Hackathon</small>
@@ -216,6 +242,14 @@
           <figure class="project-photo software"><img src="assets/mergero.webp" width="1360" height="850" loading="lazy" alt="Mergero’s company search by country and industry"><figcaption>Mergero’s company search by country and industry</figcaption></figure>
           <p>Python collects the evidence, Java ranks the companies and a React view lets the user inspect the sources behind a ranking.</p>
           <a class="external" href="https://prompt-marketing-1.vercel.app/">Open Mergero <svg><use href="#up"/></svg></a>
+        </article>
+        <article id="flight">
+          <h3>First Flight</h3>
+          <small>Interactive illustration · JavaScript and Canvas</small>
+          <p>I designed this scene around a simple constraint. If you swap the fuel tank and nose cone on the rack, the robot still has to assemble the rocket in the right order before it can follow it into flight.</p>
+          <figure class="project-photo"><img src="assets/first-flight.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
+          <p>In this animation, the rack supplies the coordinates. I calculate how the joints bend as the hands follow each part and the feet stay planted. In <a href="#so101">my SO-101 simulation</a>, I gave a model 31 demonstrations and let it learn how to reach a new target.</p>
+          <a class="external" href="#home">Back to the launch site ↑</a>
         </article>
       </div>
     </div>

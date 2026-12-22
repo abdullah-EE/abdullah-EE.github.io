@@ -194,3 +194,39 @@ header.scrolled{background:#060d20;transition:padding .22s}
  .baseline .scene-credit{font-size:11px}
  .intro .location{font-size:12px}
 }
+.project-list h4{font-size:1.12em;line-height:1.28;color:#f4f9ff;letter-spacing:-.024em;margin:1.65em 0 .55em}
+.project-list .hardware{max-width:464px;margin:1.5em auto}
+.hardware video{aspect-ratio:464/392}
+.project-list .external{max-width:100%;white-space:normal;line-height:1.5}
+.directory a{padding-block:10px}
+.range-demo,.trials{
+  margin:1.45em 0;padding:clamp(14px,1.7vw,26px);border-radius:9px;
+  background:linear-gradient(110deg,#101f39,#0a1930);border:1px solid #254567;
+  font-size:clamp(13px,1vw,17px);font-variant-numeric:tabular-nums;color:#eaf2ff
+}
+.ray,#scoreboard>div{display:grid;grid-template-columns:5.5em 1fr 4em;align-items:center;gap:10px;margin-block:10px}
+.ray b,#scoreboard strong{text-align:right}
+.ray i{height:2px;background:currentColor;position:relative;color:#8cedff}
+.ray i::after{content:"";position:absolute;right:0;top:-.5em;height:1em;width:3px;background:currentColor;box-shadow:0 0 8px}
+.virtual i{width:34.404%;color:#ffc393}
+.range-demo figcaption{margin-top:18px;text-align:left}
+.trials h4{margin:0 0 15px;font-size:1.35em}
+#scoreboard span{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+#scoreboard i{background:#81ebff;height:1.1em;border-radius:2px}
+#scoreboard i.miss{background:transparent;border:1px solid #f8ad8a}
+#scoreboard i.picked{outline:2px solid #fff;outline-offset:1px}
+.trials select{background:#091425;color:#e2f6ff;padding:5px 8px;border:1px solid #5e91b3;border-radius:6px;font:inherit;margin:12px 0 6px 6px;cursor:pointer}
+#result{white-space:pre-line;display:block;color:#bdcee3;margin:5px 0 10px;line-height:1.7}
+.trials a{color:#99efff;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px){
+ .project-layout{grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:4vw}
+ .directory{max-height:calc(100svh - 120px);overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:490px){
+ .featured-work a:not(:first-child){padding:12px 10px}
+ .featured-work a:not(:first-child) svg{display:none}
+ .featured-work strong{font-size:18px;line-height:1.18}
+ #scoreboard>div{grid-template-columns:4.8em 1fr 3.5em;gap:7px;font-size:12px}
+ #scoreboard span{gap:2px}
+ #scoreboard i.picked{outline-width:1px}
+}

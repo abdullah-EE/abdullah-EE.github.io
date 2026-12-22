@@ -1,5 +1,5 @@
 import {saturn} from './saturn.js?v=14';
-import {replay} from './replay.js?v=aa01';
+import {replay} from './replay.js?v=15';
 import {assembly} from './orbit.js?v=14';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
@@ -136,7 +136,10 @@ function choose(i,store){
   $('#count').textContent=(current+1)+' / '+projects.length;
   const page=projects[current];
   $('#work').dataset.project=page.id;
-  if(store){history.replaceState(null,'','#'+page.id);play('blip')}
+  if(store){
+    if($('#projects').getBoundingClientRect().top<0)$('#projects').scrollIntoView({behavior:'instant'});
+    history.replaceState(null,'','#'+page.id);play('blip')
+  }
   if(!paused)page.animate([{opacity:.22,transform:'translateX(15px)'},{opacity:1,transform:'none'}],{duration:260})
 }
 function route(){
@@ -148,7 +151,7 @@ function route(){
   }
 }
 choose(0,false);route();window.addEventListener('hashchange',route);
-document.querySelectorAll('.prose a,.caption a,.featured-work a,.scene-credit,.intro p a,#flight p a').forEach(a=>a.onclick=e=>{
+document.querySelectorAll('.prose a,.caption a,.featured-work a,.scene-credit,.intro p a,.project-list a[href^="#"]').forEach(a=>a.onclick=e=>{
   if(!projects.some(p=>'#'+p.id===a.hash))return;
   e.preventDefault();
   history.pushState(null,'',a.hash);
@@ -158,7 +161,7 @@ document.querySelectorAll('.prose a,.caption a,.featured-work a,.scene-credit,.i
 $('#prev').onclick=()=>choose(current-1,true);
 $('#next').onclick=()=>choose(current+1,true);
 $('#work').addEventListener('keydown',e=>{
-  if(e.target.closest('video')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  if(e.target.closest('video,select')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();choose(current+(e.key==='ArrowLeft'?-1:1),true);
   if(directory.contains(document.activeElement))links[current].focus({preventScroll:true})
 });
@@ -194,3 +197,38 @@ const reveals=new IntersectionObserver(entries=>{
   }
 },{threshold:.35});
 document.querySelectorAll('h2').forEach(el=>reveals.observe(el));
+
+// The table and selector read the same numeric rows offered for download.
+async function showTrials(){
+  const response=await fetch('layouts.csv');
+  if(!response.ok)throw new Error('Trial data unavailable');
+  const rows=(await response.text()).trim().split('\n').slice(1).map(row=>row.split(',').map(Number));
+  const select=$('#layout'),board=$('#scoreboard');
+  for(const [id] of rows)select.add(new Option(String(id).padStart(2,'0'),id));
+  const methods=['Adaptive','Fixed path','Scripted'];
+  methods.forEach((name,i)=>{
+    const row=document.createElement('div'),score=document.createElement('strong');
+    row.append(name);
+    const cells=document.createElement('span');
+    for(const record of rows){
+      const cell=document.createElement('i');
+      cell.className=record[i+5]?'pass':'miss';
+      cells.append(cell);
+    }
+    score.textContent=rows.reduce((sum,r)=>sum+r[i+5],0)+' / '+rows.length;
+    row.append(cells,score);
+    board.append(row);
+  });
+  function inspect(){
+    const record=rows[select.selectedIndex];
+    for(const strip of board.querySelectorAll('span')){
+      [...strip.children].forEach((cell,j)=>cell.classList.toggle('picked',j===select.selectedIndex));
+    }
+    const mm=i=>(record[i]*1000).toFixed(1);
+    $('#result').textContent='Cube ('+mm(1)+', '+mm(2)+') mm · Bin ('+mm(3)+', '+mm(4)+') mm\n'+
+      methods.map((name,i)=>name+' '+(record[i+5]?'passed':'missed')).join(' · ');
+  }
+  select.addEventListener('change',inspect);
+  inspect();
+}
+showTrials().catch(()=>{$('.trials label').hidden=true});
