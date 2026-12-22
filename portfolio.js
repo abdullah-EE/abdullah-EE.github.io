@@ -1,11 +1,20 @@
 import {puppet,crystal} from './catch.js?v=20';
 import {saturn} from './saturn.js?v=14';
 import {replay} from './replay.js?v=22';
+import './circuits.js';
 const $=s=>document.querySelector(s);
 const all=s=>Array.from(document.querySelectorAll(s));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const reader=$('#reader'),pause=$('#pause'),sound=$('#sound');
 let paused=motion.matches, audio,inTransit=false;
+const effects=new Set();
+function animate(node,frames,timing){
+  if(paused)return;
+  const animation=node.animate(frames,timing);
+  effects.add(animation);
+  const release=()=>effects.delete(animation);
+  animation.finished.then(release,release);
+}
 $('.controls').hidden=false;
 const Sound=window.AudioContext||window.webkitAudioContext;
 if(!Sound)sound.hidden=true;
@@ -89,7 +98,10 @@ function updatePause(){
   pause.querySelector('span').textContent=paused?'Motion off':'Motion on';
   pause.querySelector('path').setAttribute('d',paused?'M5 3 14 9 5 15Z':'M6 3v12m6-12v12');
   document.documentElement.classList.toggle('paused',paused);
-  if(paused)pilot.step(0,true);
+  if(paused){
+    pilot.step(0,true);
+    for(const animation of effects)animation.finish();
+  }
   schedule();
 }
 pause.onclick=()=>{paused=!paused;updatePause()};
@@ -99,7 +111,7 @@ for(const line of all('h1 span')){
   const word=line.textContent;line.replaceChildren();
   for(const ch of word){
     const el=document.createElement('i');el.textContent=ch;el.style.animationDelay=(line.children.length*34)+'ms';line.append(el);
-    el.onpointerenter=()=>{if(!paused)el.animate([{color:'#9efaff',transform:'translateY(-.06em)'},{color:'white',transform:'none'}],{duration:380})};
+    el.onpointerenter=()=>animate(el,[{color:'#9efaff',transform:'translateY(-.06em)'},{color:'white',transform:'none'}],{duration:380});
   }
 }
 
@@ -107,9 +119,25 @@ const artwork=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
     entry.target.classList.add('ready');
     artwork.unobserve(entry.target);
+    if(entry.target.id==='contact'){
+      import('./touchdown.js?v=23').then(({mountLanding})=>mountLanding($('.landing-scene')));
+    }
   }
 },{rootMargin:'640px 0px'});
 for(const el of all('#work,#about,footer'))artwork.observe(el);
+const theme=new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('theme-in-view',entry.isIntersecting);
+});
+for(const el of all('#work,#about,#contact'))theme.observe(el);
+const entrances=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    entrances.unobserve(entry.target);
+    animate(entry.target,[{opacity:.62,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
+      {duration:480,easing:'cubic-bezier(.2,.75,.27,1)'});
+  }
+},{threshold:.12});
+for(const el of all('#workTitle,.about-opening h2,.photo-spread figure,.contact-copy'))entrances.observe(el);
 const nav=all('header nav a');
 let scrollFrame=0;
 function update(){
@@ -150,10 +178,24 @@ showVolume(volumes[0]);
 for(const volume of volumes){
   const button=volume.querySelector('.volume-tab');
   button.onclick=()=>{
+    if(volume===activeVolume)return;
+    const tabs=volumes.map(group=>group.querySelector('.volume-tab'));
+    const origins=paused?[]:tabs.map(tab=>tab.getBoundingClientRect());
     if(!showVolume(volume))return;
     if(button.getBoundingClientRect().top<64){
       button.scrollIntoView({block:'start',behavior:'instant'});
     }
+    const timing={duration:320,easing:'cubic-bezier(.2,.75,.27,1)'};
+    for(const [i,origin] of origins.entries()){
+      const tab=tabs[i];
+      const current=tab.getBoundingClientRect();
+      const dx=origin.left-current.left;
+      if(Math.abs(dx)>1)animate(tab,[{transform:'translateX('+dx+'px)'},{transform:'none'}],timing);
+    }
+    animate(volume.querySelector('.volume-panel'),[
+      {opacity:.42,transform:'translateX(-8px)'},
+      {opacity:1,transform:'none'}
+    ],timing);
     chime(1);
   };
 }
@@ -189,7 +231,7 @@ function handoff(){
     const y=startY+(Math.min(innerHeight*.59,target.top+target.height*.25)-startY)*u-arc*innerHeight*.21;
     context.clearRect(0,0,116,116);
     crystal(context,58,58,1,t*Math.PI*2);
-    token.style.transform='translate('+x+'px,'+y+'px) scale('+(point.width/190+.46*arc+Math.pow(t,10)*5)+')';
+    token.style.transform='translate('+x+'px,'+y+'px) scale('+(point.width/190+.36*arc)+')';
     token.style.opacity=String(Math.min(1,(1-t)*5));
     requestAnimationFrame(fly);
   }
@@ -227,7 +269,7 @@ function route(){
   reader.setAttribute('aria-label',projects[n].querySelector('h3').textContent);
   if(!reader.open)reader.showModal();
   reader.scrollTop=0;schedule();
-  if(!paused)projects[n].animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230});
+  animate(projects[n],[{opacity:.54,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230});
 }
 function openProject(hash,opener){
   if(reader.open)history.replaceState(history.state,'',hash);

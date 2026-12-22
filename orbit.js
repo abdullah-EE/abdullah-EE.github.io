@@ -27,12 +27,12 @@ function pickup(time,start,x,base,tx,ty,clearance,grasp,span,sideways=false){
     bend:reach*Math.max(0,gripY-360)*.56,
     turn:yaw,look:reach*yaw*(gripY-335)*.00145}};
 }
-function vehicle(painter,x,y,angle,scale,power,time){
+export function vehicle(painter,x,y,angle,scale,power,time,gear=1){
   painter.layer(x,y,angle,scale,()=>{
     painter.engine(0,275,power,time);
     painter.tank(0,96);
     painter.cell(0,65,1,time);
-    for(const side of [-1,1])painter.booster(side*56,251,side,1);
+    for(const side of [-1,1])painter.booster(side*56,251,side,gear);
     painter.nose(0,-81);
   });
 }

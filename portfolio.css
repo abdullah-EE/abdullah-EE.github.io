@@ -78,7 +78,17 @@ h1 i{display:inline-block;font-style:normal}
 .heading{justify-content:space-between;margin-bottom:3.4vw}
 .heading a,.pair a,.prose a,.project-list a,.email{color:var(--ice);font-weight:700}
 :is(.heading,.pair,.prose,.project-list) a:hover,.email:hover{color:var(--gold)}
-#about{background:linear-gradient(var(--ink),#061127bd 30%,var(--ink) 72%),var(--clouds,none) center/cover}
+#about{position:relative;isolation:isolate}
+#about.ready{--clouds:url(assets/stratosphere.webp)}
+#about::before,#about::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 auto;
+  height:min(100%,1180px);
+  background:linear-gradient(var(--ink),#061127a1 28%,#040b1bba 57%,var(--ink)),var(--clouds,none) center/cover;
+}
+#about::after{inset:auto 0 0;height:min(40%,720px);opacity:.64;background-position:center bottom}
 .about-opening,.about-closing,.photo-spread,.sport-photos{display:grid;align-items:center;gap:5vw;grid-template-columns:1fr 1.25fr}
 .about-opening img,.about-closing img,.photo-spread img{border-radius:7px;width:100%}
 .prose h2,.prose h3{margin-bottom:.58em}
@@ -90,7 +100,7 @@ h1 i{display:inline-block;font-style:normal}
 .photo-spread{grid-template-columns:1.77fr 1fr;gap:1.4vw}
 .about-closing{margin-top:5vw;grid-template-columns:1fr 1fr}
 .sport-photos{grid-template-columns:1fr 1.9fr;gap:1vw}
-footer{padding:12vw 0 3vw;margin-top:5vw;background:linear-gradient(var(--ink),transparent),linear-gradient(90deg,#020b1dba,transparent),var(--ridge,none) bottom/cover}
+footer{padding:12vw 0 3vw;margin-top:5vw}
 .contact-note{margin:24px 0;max-width:39ch;color:white}
 .email{font-size:clamp(19px,2.1vw,45px);gap:10px}
 .end{margin-top:12vw;gap:22px;font-size:14px;text-shadow:0 1px 5px black}
@@ -404,3 +414,80 @@ header nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
 }
 
 @media(max-width:355px){.actions{font-size:12px}.location svg{width:2em}}
+/* The original circuit headers and the observatory return at the end of the page. */
+#workTitle,#about h2,#about h3,#contact h2{position:relative;width:fit-content}
+.bus{
+  display:block;
+  position:absolute;
+  bottom:-.24em;
+  left:0;
+  width:100%;
+  height:.22em;
+  stroke:#579cc3;
+  stroke-width:1.5;
+  pointer-events:none;
+}
+.bus circle{fill:var(--ice);stroke:none}
+.bus .current{
+  stroke:var(--ice);
+  stroke-width:2;
+  stroke-dasharray:24 345;
+  animation:trace-signal 4.6s linear infinite paused;
+}
+.theme-in-view .bus .current{animation-play-state:running}
+@keyframes trace-signal{to{stroke-dashoffset:-369}}
+#work::before,#about::before{
+  animation:drift-horizon 18s ease-in-out infinite alternate paused;
+}
+#work.theme-in-view::before,#about.theme-in-view::before{animation-play-state:running}
+@keyframes drift-horizon{
+  from{background-position:center 46%}
+  to{background-position:center 58%}
+}
+#contact{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:clamp(540px,48vw,850px);
+  margin-top:3vw;
+  padding:8vw 0 60px;
+}
+#contact .bus{bottom:-.33em}
+#contact .contact-note{margin-top:34px}
+.landing-scene{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  container-type:size;
+  overflow:hidden;
+  pointer-events:none;
+}
+.landing-scene::before,.landing-scene::after,#touchdown{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  content:"";
+}
+.landing-scene::before{
+  background:var(--landing-art,none) right bottom/max(100cqw,178cqh) 100% no-repeat;
+}
+#contact.ready .landing-scene{--landing-art:url(assets/observatory.webp)}
+.landing-scene::after{
+  background:linear-gradient(180deg,var(--ink),transparent 38%,transparent 87%,#040b1b99),
+    linear-gradient(90deg,#040b1be8,transparent 75%);
+}
+.landing-scene .stars{inset:0 -240px 25% 0;animation-play-state:paused}
+#contact.theme-in-view .stars{animation-play-state:running}
+#contact .end{position:absolute;inset:auto 0 12px;margin:0 auto}
+@media(max-width:760px){
+  #workTitle .bus{bottom:-.3em}
+  #contact{padding:44px 0 10px;min-height:0;justify-content:start}
+  .landing-scene{position:relative;z-index:auto;height:clamp(260px,43svh,420px);margin-top:12px}
+  .landing-scene::after{background:linear-gradient(180deg,var(--ink),transparent 39%,transparent 88%,var(--ink))}
+  #contact .end{position:relative;inset:auto;margin:0 auto}
+  #about::before{height:min(100%,1050px)}
+}
