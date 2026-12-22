@@ -9,17 +9,17 @@
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
   <meta property="og:description" content="I build robots and the tools to test them. Follow a launch from assembly to touchdown, then see the experiments behind it.">
-  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-17.jpg">
+  <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-18.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/ridge.webp">
+  <link rel="preload" as="image" href="assets/observatory.webp">
   <link rel="stylesheet" href="site.css?v=aa02">
   <noscript><style>.project-list article{display:block!important}#pad,#planet{display:none}</style></noscript>
-  <script type="module" src="main.js?v=17"></script>
+  <script type="module" src="main.js?v=18"></script>
   <link rel="stylesheet" href="electric.css?v=14">
-  <link rel="stylesheet" href="story.css?v=17">
+  <link rel="stylesheet" href="story.css?v=18">
   <script type="module" src="circuits.js?v=aa01"></script>
 </head>
 <body>
@@ -46,11 +46,11 @@
 <section class="hero" id="home" aria-label="Introduction">
   <div class="sky">
     <div class="horizon" aria-hidden="true"></div>
-    <canvas id="planet" role="img" aria-label="Saturn with moving cloud bands and rings"></canvas>
+    <canvas id="planet" hidden></canvas>
     <div class="drift" aria-hidden="true"></div>
     <div class="starlight" aria-hidden="true"></div>
 
-    <div id="pad" aria-hidden="true">
+    <div id="pad" role="img" aria-label="Under Saturn, a robot assembles a rocket marked with Abdullah’s name on a mountain launch site.">
       <canvas id="builder" width="1200" height="1460"></canvas>
     </div>
     <button id="play-scene" hidden><span aria-hidden="true">▶</span> Play animation</button>
@@ -322,9 +322,10 @@
         <article id="flight">
           <h3>First Flight</h3>
           <small>Interactive illustration · JavaScript and Canvas</small>
-          <p>I drew the robot and rocket in Canvas using the colours of the sky above the ridge. Swap the parts on the rack and watch the hands change course. The robot still needs to fit the tank before it can plug in the power module, attach the booster and lock the nose cone.</p>
-          <figure class="project-photo"><img src="assets/flight-17.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
-          <p>I used inverse kinematics to keep the hands on each part and the feet planted on the ridge. In flight, scrolling sets a destination. When you stop, the robot brakes, turns upright and holds position with its thrusters. In <a href="#so101">my SO-101 simulation</a>, I gave a model 31 demonstrations and let it learn how to reach a new target.</p>
+          <p>What happens if I move the parts halfway across the bench? I wanted the robot to reach for them wherever I put them. Try “Swap &amp; replay” and follow its hands as it picks up the tank, plugs in the controller, fits a booster and seals the nose.</p>
+          <figure class="project-photo"><img src="assets/flight-18.jpg" width="1200" height="630" loading="lazy" alt="The illustrated flight robot and rocket beneath Saturn"><figcaption>First Flight, the opening scene on this site</figcaption></figure>
+          <p>Here, the grip points are fixed to the parts. As each part moves, inverse kinematics determines where the robot’s elbows and knees bend. In <a href="#so101">my arm simulation</a>, I tried a different approach. I gave a model 31 demonstrations and let it learn the reach.</p>
+          <p>The rocket carries my name in Arabic. The maroon on the robot comes from my wrestling kit, and the board that lights up during assembly is a nod to <a href="#motor">my 12 V motor controller</a>.</p>
           <a class="external" href="#home">Back to the launch site ↑</a>
         </article>
       </div>

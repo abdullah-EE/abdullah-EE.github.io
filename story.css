@@ -1,7 +1,7 @@
 /* Dusk at the launch site */
 .hero .horizon {
   inset:0;
-  background-image:url(assets/ridge.webp);
+  background-image:url(assets/observatory.webp);
   background-position:73% center;
   animation:none;
 }
@@ -84,30 +84,30 @@
 }
 
 .hero .horizon {background-size:100% 100%}
-#planet {
-  position:absolute;
-  width:min(78cqw,125cqh);
-  top:-16%;
-  right:-18%;
-  height:auto;
-  opacity:.94;
-  transform:rotate(-21deg);
-  box-shadow:none;
-  border-radius:0;
-  mask-image:none;
-}
 header:not(.scrolled){background:linear-gradient(#040a1b99,transparent);text-shadow:0 1px 6px #041029}
 header .controls button{text-shadow:0 1px 6px #041029}
 header.scrolled{background:#060d20;transition:padding .22s}
 #pad {
-  aspect-ratio:1000/810; width:min(51cqw,84cqh);
-  top:auto;
-  left:73.8%;
-  bottom:11%;
-  transform:translate(-50%,13.58%);
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:none;
+  pointer-events:none;
 }
-#pad::before,#pad::after{display:none}
-#pad #builder{bottom:0;left:-10%;width:120%;height:auto}
+#pad #builder{inset:0;width:100%;height:100%}
+#pad::after{
+  content:"";
+  position:absolute;
+  inset:47% 6% 10% 57%;
+  pointer-events:auto;
+  cursor:pointer;
+}
+.hero :is(.starlight,.drift){z-index:3}
+.hero .sky::after{z-index:3}
+@media(min-width:761px){
+  .hero #play-scene{left:var(--inset);right:auto;bottom:16%}
+}
+.hero .drift{opacity:.46;bottom:21%;mask-image:linear-gradient(#000,transparent)}
 .intro p{max-width:min(23em,39vw);text-wrap:pretty}
 #about .lead{font-size:clamp(23px,2.1vw,34px)}
 .crossing {
@@ -123,7 +123,7 @@ header.scrolled{background:#060d20;transition:padding .22s}
 #about .story-run{margin-top:4vw}
 .homebound{margin:0;width:100%;background-image:url(assets/ridge.webp);background-position:60% 75%}
 #contact {
-  background:linear-gradient(180deg,var(--ink),transparent 55%),linear-gradient(90deg,var(--ink),transparent 82%),url(assets/ridge.webp) 0 0/100% 100%;
+  background:linear-gradient(180deg,var(--ink),transparent 55%),linear-gradient(90deg,var(--ink),transparent 82%),url(assets/observatory.webp) 0 0/100% 100%;
   min-height:clamp(560px,51vw,890px);
 }
 #contact .wrap{position:static}
@@ -144,9 +144,8 @@ header.scrolled{background:#060d20;transition:padding .22s}
 #contact .email{color:var(--mint);font-size:clamp(18px,2.4vw,38px)}
 #flight p a{color:var(--mint);text-decoration:underline}
 @media(max-width:760px){
-  .hero .horizon{background-size:175% 100%;background-position:right bottom}
-  #planet{width:min(124cqw,166cqh);top:-16%;right:-29%}
-  #pad{width:min(100cqw,108cqh);left:49%;bottom:11%}
+  .hero .horizon{background-size:184% 100%;background-position:right bottom}
+  #pad::after{inset:42% 7% 10% 16%}
   .hero .sky::after{background:linear-gradient(0deg,var(--ink),transparent 10%,transparent 92%,var(--ink))}
   .intro p{max-width:28em}
   .location{font-size:12px}

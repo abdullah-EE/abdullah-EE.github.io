@@ -1,4 +1,5 @@
-import {studio,clamp,ease,mix} from './machines.js?v=17';
+import {landscape} from './landscape.js?v=18';
+import {studio,clamp,ease,mix} from './machines.js?v=18';
 
 const cycle=2.52;
 const buildTime=cycle*4+.4;
@@ -44,7 +45,7 @@ function dust(painter,x,y,power,spread){
       radius,i%3?'#e5a29a':'#8c77c1',power*.23,.56);
   }
 }
-function assemblyView(painter,seconds,launch,now,rotation){
+function assemblyView(painter,seconds,launch,now,rotation,rise){
   const offset=93*Math.cos(rotation*Math.PI);
   const tank=pickup(seconds,0,815-offset,640,241,521,444,87,47);
   const cell=pickup(seconds,1,815,490,241,490,386,32,30,true);
@@ -59,14 +60,14 @@ function assemblyView(painter,seconds,launch,now,rotation){
   const crouch=step(launch,.44,1.03)*(1-step(launch,1.03,1.63));
   const fire=step(launch,.98,1.46);
   const rx=241-575*lift**3;
-  const ry=700-1630*lift**2;
+  const ry=700-1630*rise*lift**2;
   const bx=-315*follow**3;
-  const by=-1660*follow**2;
-  painter.rack();
+  const by=-1660*rise*follow**2;
+  painter.rack(1-step(phase,1.26,1.55));
   painter.foundation(241);
   painter.bloom(240,700,156,'#070720',.97*(1-step(lift,0,.38)),.1);
   painter.bloom(529,700,212,'#04071a',.95*(1-step(follow,0,.33)),.09);
-  for(const foot of [458,610])painter.bloom(foot,700,83,'#050718',1-step(follow,0,.28),.12);
+  for(const foot of [475,593])painter.bloom(foot,700,83,'#050718',1-step(follow,0,.28),.12);
   const deploy=step(phase,2.87,3.16);
   if(seconds>=buildTime){
     Object.assign(pose,rest,{
@@ -185,12 +186,13 @@ export function assembly(play,paused,resume){
   const get=id=>document.getElementById(id);
   const home=get('home'),pad=get('pad'),build=get('build'),button=get('launch');
   const canvas=get('builder');
-  const painter=studio(canvas.getContext('2d'));
   const dock=get('dock');
   const ground=studio(dock.getContext('2d'));
-  // Leave sky above each ridge so the jets cross the frame boundary.
-  canvas.getContext('2d').translate(100,650);
-  dock.getContext('2d').translate(0,600);
+  const apron=dock.getContext('2d');
+  apron.translate(0,600);
+  const fade=apron.createLinearGradient(0,701,0,807);
+  fade.addColorStop(0,'#000');
+  fade.addColorStop(1,'#0000');
   const passes=[...document.querySelectorAll('.crossing canvas')].map((element,index)=>{
     const ctx=element.getContext('2d');
     return {element,ctx,painter:studio(ctx),returning:index===1,
@@ -201,6 +203,8 @@ export function assembly(play,paused,resume){
   let scrollFrame=0,lastDraw='',lastArrival=-1,returning=false;
   let landingFrame=0,destination=0,lastStep=0;
   let limit=1,airFrame=0;
+  const ridge=landscape(canvas,get('planet'),()=>{lastDraw='';draw()});
+  const painter=studio(ridge.paint);
   function airborne(now){
     airFrame=0;
     if(document.hidden)return;
@@ -221,13 +225,11 @@ export function assembly(play,paused,resume){
     button.querySelector('span').textContent=requested||playing?'Launching…':'Launch';
   }
   function draw(){
-    const idle=seconds===buildTime&&launch===0&&!paused();
-    const key=seconds+'|'+launch+'|'+rotation+(idle?'|'+Math.floor(elapsed*18):'');
+    const idle=seconds===buildTime&&!playing&&!paused();
+    const key=seconds+'|'+launch+'|'+rotation+(idle?'|'+Math.floor(elapsed*32):'');
     if(key===lastDraw)return;
     lastDraw=key;
-    const ctx=canvas.getContext('2d');
-    ctx.clearRect(-100,-650,canvas.width,canvas.height);
-    assemblyView(painter,seconds,launch,elapsed,rotation);
+    ridge.frame(elapsed,launch,rise=>assemblyView(painter,seconds,launch,elapsed,rotation,rise));
   }
   function depart(){
     requested=false;
@@ -291,8 +293,23 @@ export function assembly(play,paused,resume){
     lastArrival=paused()||lastArrival<0||destination===0
       ? destination
       : lastArrival+Math.sign(delta)*Math.min(Math.abs(delta),dt*.68);
-    dock.getContext('2d').clearRect(0,-600,dock.width,dock.height);
+    apron.clearRect(0,-600,dock.width,dock.height);
     arrival(ground,lastArrival,7*lastArrival);
+    // Mirror just the strip above the waterline, fading before the canvas edge.
+    if(lastArrival>.4){
+      apron.save();
+      apron.translate(0,702);
+      apron.scale(1,-.35);
+      apron.globalAlpha=.38;
+      apron.drawImage(dock,0,990,1000,310,0,-310,1000,310);
+      apron.restore();
+      apron.save();
+      apron.globalCompositeOperation='destination-in';
+      apron.fillStyle=fade;
+      apron.fillRect(0,-600,1000,1410);
+      apron.restore();
+      ground.bloom(596,636,330,'#fc8949',.2,.35);
+    }
     if(Math.abs(destination-lastArrival)>.0001)landingFrame=requestAnimationFrame(land);
   }
   function update(){
@@ -344,6 +361,7 @@ export function assembly(play,paused,resume){
     if(!scrollFrame)scrollFrame=requestAnimationFrame(update);
   }
   function measure(){
+    ridge.resize();
     limit=document.documentElement.scrollHeight-innerHeight;
     for(const {element} of passes){
       const width=Math.min(1600,Math.round(element.clientWidth*Math.min(1.7,window.devicePixelRatio||1)));
@@ -365,7 +383,9 @@ export function assembly(play,paused,resume){
   pad.onclick=build.onclick=start;
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',measure);
-  new ResizeObserver(measure).observe(document.body);
+  const observer=new ResizeObserver(measure);
+  observer.observe(document.body);
+  observer.observe(pad);
   document.addEventListener('visibilitychange',schedule);
   seconds=paused()||scrollY>1?buildTime:0;
   pad.classList.add('loaded');
