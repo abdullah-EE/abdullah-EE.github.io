@@ -160,3 +160,56 @@
   #about::before,#work::after{background-position:70% top}
   #projects{scroll-margin-top:70px}
 }
+/* Keep the ground plane aligned with the feet across aspect ratios. */
+.hero .horizon {background-size:100% 100%}
+#planet {
+  width:min(54cqw,92cqh);
+  top:-6%;
+  right:-12%;
+  height:auto;
+  border-radius:0;
+  transform:rotate(-19deg);
+  filter:none;
+  opacity:.92;
+}
+#pad {
+  width:min(46cqw,69cqh);
+  bottom:10.6%;
+  left:77%;
+  transform:translate(-50%,16%);
+}
+#pad::before,#pad::after{display:none}
+#builder{left:38.39286%;top:15.13672%;width:33.75%;height:70.9961%}
+#pad .footprints {
+  width:100%;
+  height:22%;
+  bottom:5%;
+  background:radial-gradient(ellipse 15% 6% at 38% 48%,#010419ed,transparent),
+    radial-gradient(ellipse 16% 7% at 62% 44%,#03041bfa,transparent),
+    radial-gradient(ellipse 40% 12% at 56% 51%,#0a071c9c,transparent);
+}
+#pad .joint{top:41%}
+#craft .exhaust{height:40%;width:42%;left:29%;top:95%}
+body>#craft {z-index:5;pointer-events:none}
+#contact {
+  background:linear-gradient(180deg,var(--ink),transparent 68%),linear-gradient(90deg,var(--ink),transparent 90%),url(assets/ridge.webp) 0 0/100% 100%;
+}
+#contact #dock {width:min(9vw,130px);height:2px;top:88%;right:9%;opacity:0}
+#contact .wrap{position:static}
+#contact .end{position:relative;z-index:6}
+#contact .contact-note{max-width:min(35ch,55vw)}
+#contact .email{color:var(--mint)}
+#about .lead{font-size:clamp(22px,2vw,32px)}
+@media(max-width:760px){
+ .hero .horizon{background-size:164% 100%;background-position:right bottom}
+ #planet{width:min(91cqw,112cqh);top:-8%;right:-18%}
+ #pad{width:min(96cqw,90cqh);left:57%;bottom:11%}
+ .hero .sky::after{background:linear-gradient(0deg,var(--ink),transparent 10%,transparent 93%,var(--ink))}
+ #about .wrap,#work .wrap{width:84%;margin-right:11%}
+ #contact #dock{width:12vw;right:6%;top:88%}
+ #contact .contact-note{max-width:67vw}
+ #contact .email{font-size:4.35vw}
+ #contact .end{width:76%}
+ #contact .wrap{width:84%}
+ #contact .end a{font-size:12px}
+}

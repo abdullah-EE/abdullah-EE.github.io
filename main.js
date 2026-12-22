@@ -1,6 +1,6 @@
-import {globe} from './globe.js?v=ridge';
+import {saturn} from './saturn.js?v=13';
 import {replay} from './replay.js?v=aa01';
-import {assembly} from './orbit.js?v=ridge';
+import {assembly} from './orbit.js?v=13';
 const $=s=>document.querySelector(s);
 for(const node of document.querySelectorAll('[hidden]'))node.hidden=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -81,7 +81,7 @@ function fit(){
 const layout=new ResizeObserver(fit);layout.observe($('.hero'));layout.observe($('.intro'));fit();
 function restore(){for(const [el,ch] of letters){el.textContent=ch;el.classList.remove('lit')}}
 let elapsed=0,last=0,due=0,visible=true,frame=0;
-const animatePlanet=globe($('#planet'));
+const animatePlanet=saturn($('#planet'));
 animatePlanet(0);
 const engine=assembly(play,()=>paused,enableMotion);
 $('#play-scene').onclick=()=>{
