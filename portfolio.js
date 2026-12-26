@@ -54,10 +54,27 @@ function updatePause(){
 pause.onclick=()=>{paused=!paused;updatePause()};
 motion.onchange=()=>{paused=motion.matches;updatePause()};
 updatePause();
+
+for(const line of all('h1 span')){
+  const letters=Array.from(line.textContent,character=>{
+    const letter=document.createElement('i');
+    letter.textContent=character;
+    letter.onpointerenter=()=>animate(letter,[
+      {color:'#9efaff',transform:'translateY(-.06em)'},
+      {color:'white',transform:'none'}
+    ],{duration:380});
+    return letter;
+  });
+  line.replaceChildren(...letters);
+}
+
 const artwork=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
     entry.target.classList.add('ready');
     artwork.unobserve(entry.target);
+    if(entry.target.id==='contact'){
+      import('./touchdown.js?v=26').then(({mountLanding})=>mountLanding($('.landing-scene')));
+    }
   }
 },{rootMargin:'640px 0px'});
 for(const el of all('#work,#about,footer'))artwork.observe(el);

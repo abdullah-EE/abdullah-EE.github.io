@@ -431,7 +431,7 @@ header nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
   overflow:hidden;
   pointer-events:none;
 }
-.landing-scene::before,.landing-scene::after{
+.landing-scene::before,.landing-scene::after,#touchdown{
   position:absolute;
   inset:0;
   width:100%;
@@ -588,6 +588,7 @@ dialog::backdrop{background:#020715e8}
 #planet{width:min(65cqw,102cqh);left:83%}
 h1{font-size:min(8.35vw,13.2vh);letter-spacing:-.062em;line-height:.94;margin:.22em 0 .27em -.045em}
 h1 span{display:block;white-space:pre}
+h1 i{display:inline-block;font-style:normal}
 h1 span:nth-child(2){color:#bbecff}
 .orbit{position:absolute;bottom:-.14em;left:-7%;width:112%;height:64%;overflow:visible;color:#86e7ff;pointer-events:none;stroke-width:1.15;z-index:-1}
 .orbit path:first-child{opacity:.54}
