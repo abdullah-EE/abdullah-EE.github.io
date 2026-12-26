@@ -1,7 +1,7 @@
 import {saturn} from './saturn.js?v=14';
 import {replay} from './replay.js?v=26';
 import './circuits.js';
-import {exhibit,interactions} from './work.js?v=27';
+import {exhibit,interactions} from './work.js?v=28';
 const $=s=>document.querySelector(s);
 const all=s=>Array.from(document.querySelectorAll(s));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -108,18 +108,11 @@ function showVolume(volume){
   }
   activeVolume=volume;
 }
-const directory=$('#projects'), fields=$('#fields');
-function toggleDirectory(open){
-  directory.hidden=!open;
-  fields.setAttribute('aria-expanded',String(open));
-  if(open)animate(directory,[{opacity:.55,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:220});
-}
-fields.hidden=false;
-fields.onclick=()=>toggleDirectory(directory.hidden);
-toggleDirectory(false);
+const directory=$('#projects');
+const demos=$('#machine');
 showVolume(volumes[0]);
-$('.device-art').append($('.project-link[href="#memristors"] svg').cloneNode(true));
-$('#projects').classList.add('is-interactive');
+directory.classList.add('is-interactive');
+$('.demo-link').onclick=()=>{demos.open=true;demos.scrollIntoView()};
 for(const volume of volumes){
   const button=volume.querySelector('.volume-tab');
   button.onclick=()=>{
@@ -161,9 +154,13 @@ function route(){
       });
     }
     const target=document.getElementById(hash.slice(1));
+    if(target && demos.contains(target)){
+      demos.open=true;
+      target.scrollIntoView({behavior:'instant'});
+    }
     const group=target?.closest('.volume');
     if(group||target===directory){
-      toggleDirectory(true);
+
       showVolume(group);
       directory.scrollIntoView({block:'start',behavior:'instant'});
     }
@@ -190,7 +187,6 @@ function closeProject(){
   if(history.state?.fromPage){history.back();return}
   const group=cards[index].closest('.volume');
   showVolume(group);
-  if(!$('.highlights a[href="'+cards[index].hash+'"]'))toggleDirectory(true);
   history.replaceState(null,'','#work');route();
   $('#work').scrollIntoView({behavior:'instant'});
 }

@@ -12,12 +12,7 @@ const notes={
 };
 function setupWall(){
   const original=document.querySelector('#realsim .range-demo');
-  const example=original.cloneNode(true);
-  for(const el of example.querySelectorAll('[id]'))el.id='demo-'+el.id;
-  for(const el of example.querySelectorAll('[for]'))el.setAttribute('for','demo-wall');
-  example.querySelector('figcaption').textContent='One forward beam from the MIT CSAIL recording';
-  document.querySelector('.lidar-study').append(example);
-  for(const panel of [original,example]){
+  const panel=original;
     const wall=panel.querySelector('input');
     wall.oninput=()=>{
       const distance=Number(wall.value),reading=Math.min(distance,4.36);
@@ -26,7 +21,6 @@ function setupWall(){
       panel.querySelector('.virtual').style.setProperty('--distance',reading/4.36*100+'%');
       panel.querySelector(':scope > output').textContent=distance<4.36?'The wall blocks the original surface.':'The recorded surface is already at least as close.';
     };
-  }
 }
 
 function visual(link){
@@ -36,28 +30,8 @@ function visual(link){
   if(id==='realsim'){
     media.innerHTML='<img loading="lazy" src="assets/realsim.webp" alt="RealSim simulation workspace">';
   }
-  if(id==='stove'){
-    const clip=document.querySelector('#stove video').cloneNode();
-    clip.removeAttribute('controls');
-    clip.setAttribute('aria-hidden','true');
-    media.replaceChildren(clip);
-  }
   if(media.querySelector('svg'))media.classList.add('drawing');
   return media;
-}
-function detailView(link){
-  const a=document.createElement('a');
-  a.href=link.hash;
-  a.className='study';
-  const [tag,text]=notes[link.hash.slice(1)];
-  a.append(visual(link));
-  const body=document.createElement('div');
-  body.innerHTML='<small></small><p></p>';
-  body.firstChild.textContent=tag;
-  body.lastChild.textContent=text;
-  body.firstChild.after(link.querySelector('h4').cloneNode(true));
-  a.append(body);
-  return a;
 }
 function previewOnFocus(volume){
   const panel=volume.querySelector('.volume-panel');
@@ -68,7 +42,6 @@ function previewOnFocus(volume){
   stage.append(panel.querySelector('.category-art'));
   for(const link of panel.querySelectorAll('.project-link')){
     const view=visual(link);
-    if(view.querySelector('video'))view.replaceChildren(link.querySelector('img').cloneNode());
     stage.append(view);
     function show(){
       stage.querySelector('.shown')?.classList.remove('shown');
@@ -86,23 +59,14 @@ function previewOnFocus(volume){
 export function exhibit(volumes,cards){
   setupWall();
 
-  for(const [i,group] of volumes.entries()){
-    previewOnFocus(group);
-    if(!i)continue;
-    const section=document.createElement('section');
-    const links=cards.filter(a=>group.contains(a));
-    section.className='collection';
-    section.id='gallery-'+group.id.slice(5);
-    section.innerHTML='<div class="section-title"><h3></h3></div><div class="studies"></div>';
-    section.querySelector('h3').textContent=group.querySelector('h3').textContent;
-    section.lastChild.append(...links.map(detailView));
-
-    document.querySelector('#gallery').append(section);
-    const jump=document.createElement('a');
-    jump.className='demo-link';
-    jump.href='#'+section.id;
-    jump.textContent='View all '+links.length+' projects ↓';
-    group.querySelector('.volume-content').append(jump);
+  for(const group of volumes)previewOnFocus(group);
+  const gallery=document.querySelector('#gallery');
+  for(const link of cards){
+    const tile=document.createElement('a');
+    tile.className='study';
+    tile.href=link.hash;
+    tile.append(visual(link),link.querySelector('h4').cloneNode(true));
+    gallery.append(tile);
   }
 }
 

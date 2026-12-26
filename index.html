@@ -15,14 +15,14 @@
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/ridge19.webp">
-  <link rel="stylesheet" href="portfolio.css?v=27">
+  <link rel="stylesheet" href="portfolio.css?v=28">
   <noscript><style>
     #reader{display:block;position:static;max-height:none;border:0}
     .bar,#wall,.range-demo label,.trials label,.plate .spark{display:none}
     .volume-tab,.device-art{display:none}
     .project-list article{padding-block:40px;scroll-margin-top:65px}
   </style></noscript>
-  <script type="module" src="portfolio.js?v=27"></script>
+  <script type="module" src="portfolio.js?v=28"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,12 +42,14 @@
 <section class="hero" id="home" aria-label="Introduction">
   <div class="intro">
     <div class="location"><svg viewBox="0 0 64 20" aria-hidden="true"><path d="M1 5H23L32 14H57 M15 1H33L40 8H62"/><circle cx="59" cy="14" r="3"/></svg>Robotics &amp; electronics · Aalto University</div>
-    <h1>Abdullah Al Abbas</h1>
-    <p>I train robot arms and design electronics. My research with OCEANAut explores how sensors could recognise signals on a chip.</p>
-    <p class="degree">BSc in Digital Systems and Design, 2029 (expected)<br>Available for internships, May–August 2027</p>
+    <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span><svg class="orbit" viewBox="0 0 500 132" aria-hidden="true">
+      <path d="M379 12C565 -10 534 42 280 99S-90 121 44 74"/>
+      <path class="arc" d="M44 74C-90 121 26 156 280 99S565 -10 379 12"/>
+      <path class="star" transform="translate(32 -18)" d="M449 40Q451 58 467 58Q451 60 449 76Q447 60 431 58Q447 56 449 40"/>
+    </svg></h1>
+        <p>I study Digital Systems and Design at Aalto. I train robot arms and design the electronics that drive them.</p>
     <div class="actions">
       <a class="primary" href="#work">View projects <svg><use href="#down"/></svg></a>
-      <a href="#junction" class="watch"><span aria-hidden="true">▶</span> Watch the arm</a>
     </div>
     <div class="baseline">
       <a href="https://www.linkedin.com/in/abdullah-alabbas-899a99355/">LinkedIn <svg><use href="#up"/></svg></a>
@@ -61,15 +63,9 @@
     <div class="cutaway" aria-hidden="true"></div>
   </div>
 </section>
-  <div class="experience wrap">
-    <a href="#jury">IBM AI Governance · 2nd place, €600 team prize</a>
-    <a href="#robotics-week">Helsinki Robotics Week organiser</a>
-    <a href="#campus">Founder School ambassador</a>
-  </div>
 <section id="work" class="wrap" aria-labelledby="workTitle">
   <div class="heading" id="all">
     <h2 id="workTitle" tabindex="-1">Selected work</h2>
-    <button id="fields" aria-expanded="false" aria-controls="projects" hidden>Browse by field</button>
   </div>
   <div class="volumes" id="projects">
     <section class="volume robotics" id="work-robotics" aria-labelledby="title-robotics">
@@ -98,7 +94,7 @@
             <p>12/12 simulated transfers with exact coordinates. A fixed path managed 5/12.</p>
           </div>
         </a>
-        <a class="demo-link" href="#machine">Watch both arm demos ↓</a>
+        <a class="demo-link" href="#machine">Compare the arm demos ↓</a>
         </div>
         <svg class="category-art" viewBox="0 0 260 285" aria-hidden="true">
             <ellipse cx="134" cy="245" rx="115" ry="18" stroke-dasharray="3 6"/>
@@ -133,7 +129,7 @@
           </div>
         </a>
         <a class="project-link" href="#memristors">
-          <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M9 49H131M70 8V92M15 78C32 105 42 41 70 49S117 10 126 21S92 61 70 49S6 39 15 78Z"/></svg></div>
+          <div class="project-preview"><img src="assets/crossbar.webp" alt="" loading="lazy"></div>
           <div class="project-summary">
             <h4>Memristor research<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
             <p>Comparing on-chip signal recognition with software at the University of Turku.</p>
@@ -223,34 +219,8 @@
       </div>
     </section>
   </div>
-  <div class="highlights">
-    <a href="#realsim">
-      <img src="assets/realsim.webp" alt="RealSim workspace">
-      <div><h3>RealSim</h3><p>Testing a virtual wall against 1,988 recorded LiDAR scans in ROS 2.</p></div>
-    </a>
-    <a href="#junction">
-      <img src="assets/sorting.webp" alt="The physical arm at our workbench">
-      <div><h3>Autonomous sorting</h3><p>Training a physical arm from demonstrations in 48 hours at Junction.</p></div>
-    </a>
-    <a href="#motor">
-      <img src="assets/controller-placement.png" alt="KiCad board placement">
-      <div><h3>CAN motor controller</h3><p>12 V drive design, LTspice waveforms and four firmware checks.</p></div>
-    </a>
-    <a href="#memristors">
-      <span class="device-art" aria-hidden="true"></span>
-      <div><h3>Memristor research</h3><p>Evaluating on-chip signal recognition with the University of Turku’s OCEANAut project.</p></div>
-    </a>
-  </div>
-
-  <div class="tools">
-    <strong>Technical skills</strong>
-    <a href="#motor">Embedded C, STM32, KiCad &amp; LTspice</a>
-    <a href="#realsim">ROS 2 &amp; LiDAR</a>
-    <a href="#so101">MuJoCo &amp; imitation learning</a>
-    <a href="#sensor">Python modelling</a>
-  </div>
-  <section class="collection" id="machine" aria-labelledby="machine-heading">
-    <div class="section-title"><h3 id="machine-heading">Robotics</h3></div>
+  <details id="machine">
+    <summary>Compare the arm demos</summary>
     <div class="pair">
             <div id="grip"><figure><video class="run" aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Hardware · Team ABA · Junction 2026 · 2× speed</figcaption></figure>
               <h4>Teaching an arm to sort bricks</h4>
@@ -265,16 +235,8 @@
               <a href="#so101">Compare the three controllers ↗</a>
             </div>
           </div>
-    <div class="lidar-study">
-      <div>
-        <small>RealSim · ROS 2 · Recorded LiDAR</small>
-        <h4>Adding a wall after the drive</h4>
-        <p>I replayed 1,988 LiDAR scans in ROS 2. A second calculation checked all 717,668 readings for errors in the replay. Try moving the virtual wall behind the surface at 4.36 m.</p>
-        <a href="#realsim">See how I checked the replay ↗</a>
-      </div>
-    </div>
-  </section>
-  <div id="gallery"></div>
+  </details>
+  <div id="gallery" aria-label="All projects"></div>
 </section>
 <section id="about" tabindex="-1">
   <div class="wrap about">
@@ -321,7 +283,7 @@
 <footer id="contact" tabindex="-1">
   <div class="wrap contact-copy">
     <h2>Get in touch.</h2>
-    <p class="contact-note">I’m based in Espoo and available for robotics and electronics internships from May through August 2027.</p>
+    <p class="contact-note">I expect to graduate from Aalto in 2029. I’m based in Espoo and available for robotics and electronics internships from May through August 2027.</p>
     <a class="email" href="mailto:abdullahhaydar75@gmail.com">abdullahhaydar75@gmail.com <svg><use href="#up"/></svg></a>
   </div>
   <div class="landing-scene" aria-hidden="true">
@@ -407,6 +369,7 @@
           <h3>Memristor research</h3>
           <small>Farfield · OCEANAut · University of Turku</small>
           <p>Through Farfield, I’m investigating where a memristor-based frequency classifier could be useful in robots and sensors. The University of Turku’s OCEANAut team has demonstrated the classifier in the lab. My part is comparing the power, latency and integration costs of recognising patterns on the chip with those of a conventional processor.</p>
+          <figure class="project-photo"><img src="assets/crossbar.webp" width="960" height="499" loading="lazy" alt="Crossbar memory arrays on a wafer"><figcaption>Crossbar memory arrays. Reference image courtesy of <a href="https://www.nist.gov/image/crossbar-memory-arrays">NIST</a>.</figcaption></figure>
           <h4>Where does the power go?</h4>
           <p>A chip might recognise a signal cheaply and still make a poor sensor. I have to account for what it takes to prepare the input, read the output and connect it to the rest of the system. That comparison is ongoing.</p>
           <a class="external" href="https://sites.utu.fi/memristors/en/news/5-me-business-finland-grant-awarded-to-us/">University of Turku project overview ↗</a>
