@@ -15,14 +15,14 @@
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/ridge19.webp">
-  <link rel="stylesheet" href="portfolio.css?v=23">
+  <link rel="stylesheet" href="portfolio.css?v=26">
   <noscript><style>
     #reader{display:block;position:static;max-height:none;border:0}
     .bar,#wall,.range-demo label,.trials label,.plate .spark{display:none}
     .volume-tab{display:none}
     .project-list article{padding-block:40px;scroll-margin-top:65px}
   </style></noscript>
-  <script type="module" src="portfolio.js?v=24"></script>
+  <script type="module" src="portfolio.js?v=26"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -33,7 +33,7 @@
 <a href="#work" class="skip">Skip to projects</a>
 <header>
   <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="46" height="32" alt=""></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button id="lookup" hidden aria-haspopup="dialog" aria-controls="catalog" aria-keyshortcuts="Control+k Meta+k" title="Project index (Ctrl or ⌘ K)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6H12zM2 12h6v6H2zM12 12h6v6H12z"/></svg>Index</button></nav>
   <div class="controls" hidden>
     <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
     <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg><span>Motion on</span></button>
@@ -48,7 +48,7 @@
       <path class="arc" d="M44 74C-90 121 26 156 280 99S565 -10 379 12"/>
       <path class="star" transform="translate(32 -18)" d="M449 40Q451 58 467 58Q451 60 449 76Q447 60 431 58Q447 56 449 40"/>
     </svg></h1>
-    <p>I study Digital Systems and Design at Aalto. I train robot arms and design the electronics that drive them.</p>
+    <p>I study Digital Systems and Design. I’ve trained a robot arm to sort bricks and designed a 12 V motor controller.</p>
     <div class="actions">
       <a class="primary" href="#work">All projects <svg><use href="#down"/></svg></a>
       <a href="#junction" class="watch"><span aria-hidden="true">▶</span> Watch the arm</a>
@@ -61,13 +61,13 @@
   <div class="sky">
     <canvas id="planet" aria-hidden="true"></canvas>
     <div class="stars"></div>
-    <canvas id="rig" width="820" height="720" aria-hidden="true"></canvas>
+    <div class="cutaway" aria-hidden="true"></div>
     <canvas id="signals" aria-hidden="true"></canvas>
-    <a class="cube" href="#work" aria-label="Open projects"><span>See my work ↓</span></a>
+    <a class="cube" href="#machine" aria-label="See the two robot arm experiments"><span>Arm experiments ↓</span></a>
   </div>
 </section>
 <section id="work" class="wrap" aria-labelledby="workTitle">
-  <div class="heading" id="all"><h2 id="workTitle" tabindex="-1">Projects</h2></div>
+  <div class="heading" id="all"><h2 id="workTitle" tabindex="-1">Work</h2><a href="#machine" class="to-gallery">View all 12 projects ↓</a></div>
   <div class="volumes" id="projects">
     <section class="volume robotics" id="work-robotics" aria-labelledby="title-robotics">
       <button class="volume-tab" type="button" aria-expanded="true" aria-controls="panel-robotics"><span aria-hidden="true">01</span> Robotics</button>
@@ -95,35 +95,25 @@
             <p>12 of 12 simulated transfers, up from 5 with a fixed path.</p>
           </div>
         </a>
-        <details id="machine" class="robotics-demos">
-          <summary>Watch both arm demos</summary>
-          <div class="pair">
-            <div id="grip"><figure><video class="run" data-manual aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Team ABA · Finland · 2× speed</figcaption></figure>
-              <h4>On the workbench</h4>
-
-              <a href="#junction">How we trained it ↗</a>
-            </div>
-            <div id="reach"><figure><video class="run" data-manual aria-label="Simulated SO-101 arm moving a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>SO-101 · MuJoCo simulation</figcaption></figure>
-              <h4>In simulation</h4>
-
-              <a href="#so101">Inspect all 12 trials ↗</a>
-            </div>
-          </div>
-        </details>
+        <a class="demo-link" href="#machine">Watch both arm demos ↓</a>
         </div>
         <svg class="category-art" viewBox="0 0 260 285" aria-hidden="true">
             <ellipse cx="134" cy="245" rx="115" ry="18" stroke-dasharray="3 6"/>
             <path d="M131 221l-5 16 8 9h83l9-8-10-21zM145 217l-3-33 42-68 33 14-14 86z" fill="var(--page)"/>
             <path d="M170 210l-8-19 34-57 9 6-14 67zM157 222h44m-63 8h46m-42 6h48"/>
+            <g class="pivot shoulder">
             <path d="M194 146l-71-74 21-34 73 68z" fill="var(--page)"/>
             <path d="M185 119l-44-50 7-11 46 43zM153 71l22 24"/>
             <circle cx="205" cy="125" r="25" fill="var(--page)"/><circle cx="205" cy="125" r="15"/><circle cx="205" cy="125" r="6" fill="currentColor"/>
+            <g class="pivot elbow">
             <path d="M134 73L73 112 49 94l59-52z" fill="var(--page)"/>
             <path d="M110 57L72 92l50-29m-15-26Q65 35 55 81"/>
             <circle cx="129" cy="54" r="26" fill="var(--page)"/><circle cx="129" cy="54" r="17"/><circle cx="129" cy="54" r="7" fill="currentColor"/>
+            <g class="pivot wrist">
             <path d="M46 101h33v29H46zM38 129h49v15H38zM49 144l-16 15 3 28-12-6-3-28 11-11m42 2 16 15-3 28 12-6 3-28-11-11M49 118h28m-26 5h19" fill="var(--page)"/>
-            <path d="M62 156l22 12v24l-22 13-22-13v-24zM41 168l21 12 22-12m-22 12v25"/>
-            <path d="M62 213v25m-11-9 11 11 12-11m-70-93h14M8 122l12 5m91 9h14m-17-10 10-5" stroke-dasharray="4 4"/>
+            <path fill="#ffb559" d="M62 156l22 12v24l-22 13-22-13v-24zM41 168l21 12 22-12m-22 12v25"/>
+            </g></g></g>
+            <ellipse cx="62" cy="241" rx="24" ry="5" fill="currentColor" opacity=".15"/>
           </svg>
       </div>
     </section>
@@ -230,6 +220,32 @@
       </div>
     </section>
   </div>
+  <section class="collection" id="machine" aria-labelledby="machine-heading">
+    <div class="section-title"><h3 id="machine-heading">Robotics</h3><span>01 – 03</span></div>
+    <div class="pair">
+            <div id="grip"><figure><video class="run" aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Hardware · Team ABA · Junction 2026 · 2× speed</figcaption></figure>
+              <h4>Teaching an arm to sort bricks</h4>
+              <p>We had 48 hours to get a physical arm to sort bricks into two trays. I helped build the workbench and trained the arm on our demonstrations. Here it completes two transfers.</p>
+
+              <a href="#junction">Training setup ↗</a>
+            </div>
+            <div id="reach"><figure><video class="run" aria-label="Simulated SO-101 arm moving a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>Simulation · SO-101 · MuJoCo</figcaption></figure>
+              <h4>What if the cube moves?</h4>
+              <p>I shifted the cube and bin by up to 16 mm. Repeating one path worked on 5 of 12 layouts. A model I fitted to 31 demonstrations adjusted the reach and completed all 12.</p>
+
+              <a href="#so101">Compare the three controllers ↗</a>
+            </div>
+          </div>
+    <div class="lidar-study">
+      <div>
+        <small>RealSim · ROS 2 · Recorded LiDAR</small>
+        <h4>Adding a wall after the drive</h4>
+        <p>I replayed 1,988 scans with a virtual wall in the room. I checked all 717,668 readings to make sure the wall never hid a closer object. Move it past 4.36 m and the original surface comes back into view.</p>
+        <a href="#realsim">See how I checked the replay ↗</a>
+      </div>
+    </div>
+  </section>
+  <div id="gallery"></div>
 </section>
 <section id="about" tabindex="-1">
   <div class="wrap about">
@@ -241,7 +257,7 @@
       </figure>
       <div class="prose">
         <p class="lead">I’ve won national wrestling tournaments in Qatar, taught a robot arm to sort bricks in Finland and started researching memristors in my first year at Aalto.</p>
-        <p>I like getting into things I know very little about. Half the time I’m convinced I’m about to ask the stupidest question in the room. Those are usually the questions I enjoy chasing most.</p>
+        <p>I like getting into things I know very little about. Sometimes the questions I’m almost too embarrassed to ask are the ones I’ll spend weeks trying to answer.</p>
         <p>I study Digital Systems and Design. After working with robots, I kept wondering how many of the problems I was trying to solve in software I could solve in a circuit, or even in the material itself. That question took me to <a href="#memristors">OCEANAut</a>.</p>
       </div>
     </div>
@@ -259,7 +275,7 @@
     <div class="about-closing">
       <div class="prose">
         <h3>On the mat.</h3>
-        <p>I gave the robot my wrestling colours. I’m extremely competitive. Even after winning a match, I’d go home thinking about the points I’d given away. I want to be able to compete with the best in the world, even if I have a ridiculous amount of catching up to do.</p>
+        <p>The maroon scarf on the robot comes from my wrestling kit. Even after winning a match, I’d go home thinking about the points I’d given away. I still catch myself doing that after a demo goes well.</p>
       </div>
       <div class="sport-photos">
         <figure><a href="assets/photos/on-the-mat.webp"><img src="assets/photos/on-the-mat.webp" width="491" height="780" loading="lazy" alt="A referee raising Abdullah’s hand after a wrestling match"></a></figure>
@@ -289,6 +305,16 @@
   </div>
 </footer>
 </main>
+<dialog id="catalog" aria-labelledby="catalog-title">
+  <div class="bar"><h3 id="catalog-title">Project index</h3><button aria-label="Close index">×</button></div>
+  <input type="search" aria-label="Find a project" placeholder="Search by name or technology" autofocus>
+  <div class="matches"></div>
+  <p role="status" hidden>No matches. Try a project name or a tool.</p>
+</dialog>
+<dialog id="photo" aria-label="Photo viewer">
+  <button aria-label="Close photo">×</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</dialog>
 <dialog id="reader" aria-label="Project details">
   <div class="bar"><button id="close">← Back</button><span id="count"></span><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
   <div class="project-list">

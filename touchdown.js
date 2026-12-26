@@ -85,11 +85,11 @@ export function mountLanding(scene){
     draw(paused()?1:clamp(elapsed/3.65));
   }).observe(scene);
   new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
+    visible=entry.isIntersecting&&entry.intersectionRatio>=.28;
     sync();
   },{threshold:.28}).observe(scene);
   const state=new MutationObserver(sync);
   state.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  state.observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
+  for(const dialog of document.querySelectorAll('dialog'))state.observe(dialog,{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',sync);
 }

@@ -33,19 +33,53 @@ export function replay(){
     v.addEventListener('play',()=>held.delete(v));
     observer.observe(v);
   }
-  const run=document.querySelector('#so101 video'),readout=document.querySelector('#readout');
-  let trace;
-  run.addEventListener('loadedmetadata',async()=>{
-    try{trace=await (await fetch('trace.json')).json();report()}catch{ /* playback remains available */ }
-  });
-  function report(){
-    const point=trace?.[Math.min(175,Math.floor(run.currentTime/.068))];
-    readout.textContent=run.currentTime.toFixed(2)+' s'+(point?' · Cube centre '+point[1]+' mm':'');
-  }
-  run.addEventListener('timeupdate',report);
-  run.addEventListener('seeked',report);
+  setupHeightTrace();
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  const dialog=document.querySelector('dialog');
-  if(dialog)new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});
+  const dialogs=new MutationObserver(update);
+  for(const dialog of document.querySelectorAll('dialog'))dialogs.observe(dialog,{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',update);
+}
+
+// Use the recorded sample times, including when the viewer seeks or loops.
+async function setupHeightTrace(){
+  let points;
+  try{
+    const response=await fetch('trace.json');
+    if(!response.ok)return;
+    points=await response.json();
+  }catch{return}
+  const movie=document.querySelector('#reach video');
+  const label=document.createElement('label');
+  label.className='lift';
+  label.title='Cube height over time. Drag to inspect the replay.';
+  label.innerHTML='<svg viewBox="0 0 176 88" preserveAspectRatio="none" aria-hidden="true"><polyline vector-effect="non-scaling-stroke"/><line y1="0" y2="88" vector-effect="non-scaling-stroke"/></svg><output></output><input type="range" min="0" value="0" aria-label="Scrub the simulated reach">';
+  const line=label.querySelector('line'),slider=label.querySelector('input');
+  label.querySelector('polyline').setAttribute('points',points.map((row,i)=>i+','+(85-row[1])).join(' '));
+  slider.max=points.length-1;
+  slider.oninput=()=>{
+    movie.pause();
+    movie.currentTime=points[slider.value][0];
+    display(+slider.value);
+  };
+  function display(i){
+    const height=points[i][1]+' mm';
+    label.querySelector('output').textContent=height;
+    slider.value=i;
+    slider.setAttribute('aria-valuetext',points[i][0].toFixed(2)+' seconds, cube centre '+height);
+    line.setAttribute('x1',i);line.setAttribute('x2',i);
+  }
+  const detail=document.querySelector('#so101 video');
+  for(const v of [movie,detail]){
+    const report=()=>{
+      const i=Math.max(0,points.findLastIndex(([time])=>time<=v.currentTime));
+      if(v===movie)display(i);
+      else document.querySelector('#readout').textContent=v.currentTime.toFixed(2)+' s · Cube centre '+points[i][1]+' mm';
+    };
+    v.addEventListener('timeupdate',report);
+    v.addEventListener('seeked',report);
+    report();
+  }
+  function attach(){document.querySelector('#reach figcaption').append(label)}
+  if(movie.readyState)attach();
+  else movie.addEventListener('loadedmetadata',attach,{once:true});
 }

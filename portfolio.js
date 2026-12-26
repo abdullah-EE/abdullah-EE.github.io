@@ -1,12 +1,12 @@
-import {puppet,crystal} from './catch.js?v=20';
 import {saturn} from './saturn.js?v=14';
-import {replay} from './replay.js?v=22';
+import {replay} from './replay.js?v=26';
 import './circuits.js';
+import {exhibit,interactions} from './work.js?v=26';
 const $=s=>document.querySelector(s);
 const all=s=>Array.from(document.querySelectorAll(s));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const reader=$('#reader'),pause=$('#pause'),sound=$('#sound');
-let paused=motion.matches, audio,inTransit=false;
+let paused=motion.matches, audio;
 const effects=new Set();
 function animate(node,frames,timing){
   if(paused)return;
@@ -43,7 +43,8 @@ function glow(x,y,r,alpha){
   gradient.addColorStop(0,'#ffbc57');gradient.addColorStop(1,'#ef571000');
   ctx.globalAlpha=alpha;ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,2*r,2*r);
 }
-const cube=$('.cube'),rig=$('#rig'),pilot=puppet(rig,cube);
+const cube=$('.cube'),drawing=$('.cutaway');
+let target=.726,slice=.55;
 let skyWidth=0;
 function atmosphere(){
   spin(time);
@@ -73,20 +74,23 @@ new ResizeObserver(()=>{
   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
   skyWidth=matchMedia('(max-width:760px)').matches?Math.max(canvas.width,1.88*canvas.height):Math.max(canvas.width,canvas.height*(matchMedia('(max-aspect-ratio:6/5)').matches?1.36:1.48));
   cubeX=cube.offsetLeft*scale;
-  rig.style.width=(skyWidth/scale*410/1672)+'px';
-  rig.style.left=(cube.offsetLeft-skyWidth/scale*95.5/1672)+'px';
+  drawing.style.width=skyWidth/scale+'px';
+  drawing.style.left=(cube.offsetLeft-skyWidth/scale*995.5/1672)+'px';
   atmosphere();
 }).observe(sky);
 function tick(now){
   frame=requestAnimationFrame(tick);
   if(now-last<32)return;
   const dt=last?Math.min(.08,(now-last)/1000):0;
-  pilot.step(dt,false,inTransit);
+  const end=Math.min(.94,target+Math.max(0,-sky.getBoundingClientRect().top)/sky.clientHeight*.42);
+  const previous=slice;
+  slice+=(end-slice)*(1-Math.exp(-dt*6));
+  if(Math.abs(previous-slice)>.00004)drawing.style.setProperty('--slice',slice*100+'%');
   time+=dt;
   last=now;atmosphere();
 }
 function schedule(){
-  const run=visible&&!paused&&!document.hidden&&!reader.open;
+  const run=visible&&!paused&&!document.hidden&&!$('dialog[open]');
   sky.classList.toggle('idle',!run);
   if(!run){cancelAnimationFrame(frame);frame=last=0}
   else if(!frame)frame=requestAnimationFrame(tick);
@@ -99,7 +103,7 @@ function updatePause(){
   pause.querySelector('path').setAttribute('d',paused?'M5 3 14 9 5 15Z':'M6 3v12m6-12v12');
   document.documentElement.classList.toggle('paused',paused);
   if(paused){
-    pilot.step(0,true);
+    slice=.726;drawing.style.removeProperty("--slice");
     for(const animation of effects)animation.finish();
   }
   schedule();
@@ -120,7 +124,7 @@ const artwork=new IntersectionObserver(entries=>{
     entry.target.classList.add('ready');
     artwork.unobserve(entry.target);
     if(entry.target.id==='contact'){
-      import('./touchdown.js?v=24').then(({mountLanding})=>mountLanding($('.landing-scene')));
+      import('./touchdown.js?v=26').then(({mountLanding})=>mountLanding($('.landing-scene')));
     }
   }
 },{rootMargin:'640px 0px'});
@@ -160,83 +164,45 @@ update();
 // Shareable projects open over the exact place the reader left.
 const cards=all('.project-link');
 const volumes=all('.volume');
-const demos=$('#machine');
+exhibit(volumes,cards);
 let activeVolume;
 function showVolume(volume){
-  if(!volume||volume===activeVolume)return false;
+  if(!volume||volume===activeVolume)return;
   for(const group of volumes){
     const open=group===volume;
     group.classList.toggle('is-open',open);
     group.querySelector('.volume-tab').setAttribute('aria-expanded',String(open));
-    group.querySelector('.volume-panel').hidden=!open;
+    group.querySelector('.volume-panel').inert=!open;
   }
   activeVolume=volume;
-  return true;
 }
-$('#projects').classList.add('is-interactive');
 showVolume(volumes[0]);
+$('#projects').classList.add('is-interactive');
 for(const volume of volumes){
   const button=volume.querySelector('.volume-tab');
   button.onclick=()=>{
     if(volume===activeVolume)return;
-    const tabs=volumes.map(group=>group.querySelector('.volume-tab'));
-    const origins=paused?[]:tabs.map(tab=>tab.getBoundingClientRect());
-    if(!showVolume(volume))return;
-    if(button.getBoundingClientRect().top<64){
-      button.scrollIntoView({block:'start',behavior:'instant'});
-    }
-    const timing={duration:320,easing:'cubic-bezier(.2,.75,.27,1)'};
-    for(const [i,origin] of origins.entries()){
-      const tab=tabs[i];
-      const current=tab.getBoundingClientRect();
-      const dx=origin.left-current.left;
-      if(Math.abs(dx)>1)animate(tab,[{transform:'translateX('+dx+'px)'},{transform:'none'}],timing);
-    }
-    animate(volume.querySelector('.volume-panel'),[
-      {opacity:.42,transform:'translateX(-8px)'},
-      {opacity:1,transform:'none'}
-    ],timing);
+    showVolume(volume);
+    const keepInView=()=>{
+      if(volume===activeVolume&&button.getBoundingClientRect().top<62)
+        button.scrollIntoView({block:'start',behavior:'instant'});
+    };
+    if(paused)keepInView();
+    else requestAnimationFrame(()=>Promise.allSettled(volume.getAnimations().map(a=>a.finished)).then(keepInView));
     chime(1);
   };
 }
-for(const link of all('a[href="#work"]')){
-  link.addEventListener('click',()=>{
-    if(!paused&&scrollY<$('#home').clientHeight*.42)handoff();
-  });
-}
-
-
-// Carry the painted cube's centre through navigation without capturing scroll.
-
-function handoff(){
-  if(inTransit)return;
-  inTransit=true;
-  const point=cube.getBoundingClientRect(),card=activeVolume.querySelector('.project-link');
-  pilot.step(0,false,true);
-  const startX=point.x+point.width/2,startY=point.y+point.height/2;
-  const token=document.createElement('canvas');
-  token.width=token.height=116;
-  token.setAttribute('aria-hidden','true');
-  token.style.cssText='position:fixed;pointer-events:none;left:-58px;top:-58px;z-index:7;filter:drop-shadow(0 0 10px #ff8929)';
-  document.body.append(token);
-  const context=token.getContext('2d'),start=performance.now();
-  function fly(now){
-    const t=Math.min(1,(now-start)/665);
-    if(t>=1||paused||reader.open){
-      token.remove();inTransit=false;pilot.step(0,paused);return;
-    }
-    const target=card.getBoundingClientRect();
-    const u=t*t*(3-2*t),arc=Math.sin(t*Math.PI);
-    const x=startX+(target.left+target.width*.5-startX)*u;
-    const y=startY+(Math.min(innerHeight*.59,target.top+target.height*.25)-startY)*u-arc*innerHeight*.21;
-    context.clearRect(0,0,116,116);
-    crystal(context,58,58,1,t*Math.PI*2);
-    token.style.transform='translate('+x+'px,'+y+'px) scale('+(point.width/190+.36*arc)+')';
-    token.style.opacity=String(Math.min(1,(1-t)*5));
-    requestAnimationFrame(fly);
-  }
-  requestAnimationFrame(fly);
-}
+// The drawing shares the landscape's coordinate space even on a cropped phone screen.
+sky.addEventListener('pointermove',e=>{
+  if(paused||e.pointerType!=='mouse')return;
+  const rect=drawing.getBoundingClientRect();
+  target=Math.max(.56,Math.min(.94,(e.clientX-rect.left)/rect.width+.07));
+});
+sky.addEventListener('pointerleave',()=>{target=.726});
+const catalog=$('#catalog');
+interactions(cards,animate,()=>paused);
+const dialogs=new MutationObserver(schedule);
+for(const dialog of all('dialog'))dialogs.observe(dialog,{attributes:true,attributeFilter:['open']});
 const projects=cards.map(link=>$(link.hash));
 let index=0,projectOpener=null;
 function route(){
@@ -254,12 +220,7 @@ function route(){
     }
     const target=document.getElementById(hash.slice(1));
     const group=target?.closest('.volume');
-    const opened=showVolume(group);
-    if(target&&(target===demos||demos.contains(target))){
-      const wasClosed=!demos.open;
-      demos.open=true;
-      if(wasClosed||opened)target.scrollIntoView({block:'start',behavior:'instant'});
-    }
+    showVolume(group);
     schedule();return;
   }
   if(reader.open&&index===n)return;
@@ -289,7 +250,10 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   if(!projects.some(p=>'#'+p.id===a.hash))return;
-  e.preventDefault();openProject(a.hash,a);
+  e.preventDefault();
+  const fromIndex=catalog.contains(a);
+  if(fromIndex)catalog.close();
+  openProject(a.hash,fromIndex?$('#lookup'):a);
 });
 $('#close').onclick=closeProject;
 reader.oncancel=e=>{e.preventDefault();closeProject()};
@@ -307,25 +271,19 @@ $('#next').onclick=()=>change(1);
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
     e.preventDefault();
-    location.hash='work';
-    route();
-    $('#workTitle').focus({preventScroll:true});
-    $('#work').scrollIntoView();
+    if(!reader.open&&!$('#photo').open){
+      if(catalog.open)catalog.close();
+      else $('#lookup').click();
+    }
   }
-  if(!reader.open||e.target.closest('video,select,input'))return;
+  if(!reader.open||$('#photo').open||e.target.closest('video,select,input'))return;
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();change(e.key==='ArrowLeft'?-1:1)}
 });
 addEventListener('hashchange',route);
 addEventListener('popstate',route);
 route();
 replay();
-$('#wall').oninput=e=>{
-  const wall=Number(e.target.value),reading=Math.min(wall,4.36);
-  $('#wall-value').textContent=wall.toFixed(2)+' m';
-  $('#reading').textContent=reading.toFixed(2)+' m';
-  $('.virtual').style.setProperty('--distance',reading/4.36*100+'%');
-  $('#beam').textContent=wall<4.36?'The wall blocks the original surface.':'The recorded surface is already at least as close.';
-};
+
 
 
 // The table and selector read the same numeric rows offered for download.
