@@ -8,12 +8,16 @@
 
 Run `python -m http.server 8000` from this directory, then visit [localhost](http://localhost:8000/). GitHub Pages serves the root of `main`. There is no build step. To test video seeking locally, use an HTTP server that supports byte ranges.
 
+## Motor controller evidence
+
+The [case study](https://abdullah-ee.github.io/#motor) uses [controller revision ea72b8f](https://github.com/abdullah-EE/industrial-can-sensor-node/tree/ea72b8fb49b63b5a7772836eab9471654a537266). The schematic PDF and unrouted placement render come from KiCad. The plot shows the last 150 µs in the switch simulation CSV. [controller-test.c](controller-test.c) contains the build command and expected result for the software checks. It captures PWM commands with synthetic inputs. Board measurements require separate bench work.
+
 ## Inside
 
 - `index.html` contains the story, project descriptions and replay controls. Each project has a permanent link, for instance [JuryAI](https://abdullah-ee.github.io/#jury).
-- `portfolio.css` handles layout, motion preferences and the orbital title. The ridge painting and technical illustration were generated for this site.
-- The mechanical drawing in `assets/study.svg` and the painting share 1672 × 941 coordinates. In `portfolio.js`, moving the pointer or scrolling reveals the drawing. The orange cube links to the arm experiments. The category drawing illustrates a linkage. Only the replay in Robotics uses the recorded SO-101 motion.
-- Click All projects and switch among the four category panels. Open a project, use the arrow keys and press Escape. Ctrl/Command + K opens the searchable index. Search for STM32 and press Enter. The motor project must stay open. The key handler in `work.js` cancels the default Enter action so it cannot click the newly focused Back button. Try moving the wall in RealSim beyond 4.36 m to check that the recorded distance takes precedence. [Replay notes](lidar-replay.txt) document the recorded test.
+- `portfolio.css` handles layout and motion preferences. The ridge painting and technical illustration were generated for this site.
+- The mechanical drawing in `assets/study.svg` and the painting share 1672 × 941 coordinates. In `portfolio.js`, moving the pointer or scrolling reveals the drawing. The category drawing illustrates a linkage. Only the replay in Robotics uses the recorded SO-101 motion.
+- Click View projects, choose Browse by field and switch among the four category panels. Open a project, use the arrow keys and press Escape. Ctrl/Command + K opens the searchable index. Search for STM32 and press Enter. The motor project must stay open. The key handler in `work.js` cancels the default Enter action so it cannot click the newly focused Back button. Try moving the wall in RealSim beyond 4.36 m to check that the recorded distance takes precedence. [Replay notes](lidar-replay.txt) document the recorded test.
 - [First Flight](https://abdullah-ee.github.io/flight.html) preserves the previous rocket assembly as a standalone demo. The demo is separate from the homepage rendering loop.
 
 [Manrope](assets/OFL.txt) is distributed under the SIL Open Font License. Latin WOFF2 files come from Fontsource. The twilight landscape was generated for this site.

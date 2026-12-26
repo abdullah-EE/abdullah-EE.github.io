@@ -8,21 +8,21 @@
   <meta name="description" content="Abdullah Al Abbas, Digital Systems and Design at Aalto University. Robot learning, simulation, and the electronics that make machines move.">
   <link rel="canonical" href="https://abdullah-ee.github.io/">
   <meta property="og:title" content="Abdullah Al Abbas | Robotics and electronics">
-  <meta property="og:description" content="A robot arm, a virtual wall and a question about what belongs in silicon. Engineering projects by Abdullah Al Abbas at Aalto University.">
+  <meta property="og:description" content="Robotics and electronics at Aalto University. Explore a working sorting arm, ROS 2 LiDAR replay, a CAN motor controller and memristor research.">
   <meta property="og:image" content="https://abdullah-ee.github.io/assets/flight-20.jpg">
   <meta property="og:url" content="https://abdullah-ee.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/ridge19.webp">
-  <link rel="stylesheet" href="portfolio.css?v=26">
+  <link rel="stylesheet" href="portfolio.css?v=27">
   <noscript><style>
     #reader{display:block;position:static;max-height:none;border:0}
     .bar,#wall,.range-demo label,.trials label,.plate .spark{display:none}
-    .volume-tab{display:none}
+    .volume-tab,.device-art{display:none}
     .project-list article{padding-block:40px;scroll-margin-top:65px}
   </style></noscript>
-  <script type="module" src="portfolio.js?v=26"></script>
+  <script type="module" src="portfolio.js?v=27"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,7 +35,6 @@
   <a class="brand" href="#home" aria-label="Abdullah Al Abbas home"><img src="mark.svg" width="46" height="32" alt=""></a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button id="lookup" hidden aria-haspopup="dialog" aria-controls="catalog" aria-keyshortcuts="Control+k Meta+k" title="Project index (Ctrl or ⌘ K)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6H12zM2 12h6v6H2zM12 12h6v6H12z"/></svg>Index</button></nav>
   <div class="controls" hidden>
-    <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span></button>
     <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 18 18"><path d="M6 3v12m6-12v12"/></svg><span>Motion on</span></button>
   </div>
 </header>
@@ -43,31 +42,35 @@
 <section class="hero" id="home" aria-label="Introduction">
   <div class="intro">
     <div class="location"><svg viewBox="0 0 64 20" aria-hidden="true"><path d="M1 5H23L32 14H57 M15 1H33L40 8H62"/><circle cx="59" cy="14" r="3"/></svg>Robotics &amp; electronics · Aalto University</div>
-    <h1 aria-label="Abdullah Al Abbas"><span>Abdullah</span> <span>Al Abbas</span><svg class="orbit" viewBox="0 0 500 132" aria-hidden="true">
-      <path d="M379 12C565 -10 534 42 280 99S-90 121 44 74"/>
-      <path class="arc" d="M44 74C-90 121 26 156 280 99S565 -10 379 12"/>
-      <path class="star" transform="translate(32 -18)" d="M449 40Q451 58 467 58Q451 60 449 76Q447 60 431 58Q447 56 449 40"/>
-    </svg></h1>
-    <p>I study Digital Systems and Design. I’ve trained a robot arm to sort bricks and designed a 12 V motor controller.</p>
+    <h1>Abdullah Al Abbas</h1>
+    <p>I train robot arms and design electronics. My research with OCEANAut explores how sensors could recognise signals on a chip.</p>
+    <p class="degree">BSc in Digital Systems and Design, 2029 (expected)<br>Available for internships, May–August 2027</p>
     <div class="actions">
-      <a class="primary" href="#work">All projects <svg><use href="#down"/></svg></a>
+      <a class="primary" href="#work">View projects <svg><use href="#down"/></svg></a>
       <a href="#junction" class="watch"><span aria-hidden="true">▶</span> Watch the arm</a>
     </div>
-  </div>
-  <div class="baseline">
-    <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
-    <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+    <div class="baseline">
+      <a href="https://www.linkedin.com/in/abdullah-alabbas-899a99355/">LinkedIn <svg><use href="#up"/></svg></a>
+      <a href="https://github.com/abdullah-EE"><svg><use href="#github"/></svg>GitHub</a>
+      <a href="mailto:abdullahhaydar75@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+    </div>
   </div>
   <div class="sky">
     <canvas id="planet" aria-hidden="true"></canvas>
     <div class="stars"></div>
     <div class="cutaway" aria-hidden="true"></div>
-    <canvas id="signals" aria-hidden="true"></canvas>
-    <a class="cube" href="#machine" aria-label="See the two robot arm experiments"><span>Arm experiments ↓</span></a>
   </div>
 </section>
+  <div class="experience wrap">
+    <a href="#jury">IBM AI Governance · 2nd place, €600 team prize</a>
+    <a href="#robotics-week">Helsinki Robotics Week organiser</a>
+    <a href="#campus">Founder School ambassador</a>
+  </div>
 <section id="work" class="wrap" aria-labelledby="workTitle">
-  <div class="heading" id="all"><h2 id="workTitle" tabindex="-1">Work</h2><a href="#machine" class="to-gallery">View all 12 projects ↓</a></div>
+  <div class="heading" id="all">
+    <h2 id="workTitle" tabindex="-1">Selected work</h2>
+    <button id="fields" aria-expanded="false" aria-controls="projects" hidden>Browse by field</button>
+  </div>
   <div class="volumes" id="projects">
     <section class="volume robotics" id="work-robotics" aria-labelledby="title-robotics">
       <button class="volume-tab" type="button" aria-expanded="true" aria-controls="panel-robotics"><span aria-hidden="true">01</span> Robotics</button>
@@ -78,21 +81,21 @@
           <div class="project-preview"><img src="assets/sorting.webp" alt="" loading="lazy"></div>
           <div class="project-summary">
             <h4>Autonomous sorting<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-            <p>I trained our physical arm to sort bricks in a 48-hour Intel challenge at Junction.</p>
+            <p>I trained our arm from demonstrations during Intel’s 48-hour challenge at Junction.</p>
           </div>
         </a>
         <a class="project-link" href="#realsim">
           <div class="project-preview"><span class="beam-thumb" aria-hidden="true"><b>4.36 m</b><i></i><b>1.50 m</b><i></i></span></div>
           <div class="project-summary">
             <h4>RealSim<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-            <p>I added a virtual wall to 1,988 recorded LiDAR scans and verified every reading.</p>
+            <p>I tested a virtual wall against 1,988 recorded LiDAR scans in ROS 2.</p>
           </div>
         </a>
         <a class="project-link" href="#so101">
           <div class="project-preview"><img src="assets/arm.webp" loading="lazy" alt=""></div>
           <div class="project-summary">
             <h4>SO-101 in simulation<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-            <p>12 of 12 simulated transfers, up from 5 with a fixed path.</p>
+            <p>12/12 simulated transfers with exact coordinates. A fixed path managed 5/12.</p>
           </div>
         </a>
         <a class="demo-link" href="#machine">Watch both arm demos ↓</a>
@@ -123,10 +126,10 @@
         <div class="volume-content">
           <h3 id="title-electronics">Electronics</h3>
         <a class="project-link" href="#motor">
-          <div class="project-preview"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M47 28H93V73H47ZM58 39H82V62H58ZM8 18H24L40 36H47M9 78H23L38 62H47M93 38H101L119 18H133M93 62H104L120 79H132M55 28V14M70 28V14M85 28V14M55 73V86M70 73V86M85 73V86M11 49H47M93 49H129"/></svg></div>
+          <div class="project-preview"><img src="assets/controller-placement.png" alt="" loading="lazy"></div>
           <div class="project-summary">
             <h4>12 V motor controller<span class="project-arrow" aria-hidden="true"> ↗</span></h4>
-            <p>STM32G0 and CAN drive design. Fault shutdown is modelled, and a bench test is next.</p>
+            <p>KiCad placement, LTspice waveforms and four C tests with simulated inputs.</p>
           </div>
         </a>
         <a class="project-link" href="#memristors">
@@ -220,8 +223,34 @@
       </div>
     </section>
   </div>
+  <div class="highlights">
+    <a href="#realsim">
+      <img src="assets/realsim.webp" alt="RealSim workspace">
+      <div><h3>RealSim</h3><p>Testing a virtual wall against 1,988 recorded LiDAR scans in ROS 2.</p></div>
+    </a>
+    <a href="#junction">
+      <img src="assets/sorting.webp" alt="The physical arm at our workbench">
+      <div><h3>Autonomous sorting</h3><p>Training a physical arm from demonstrations in 48 hours at Junction.</p></div>
+    </a>
+    <a href="#motor">
+      <img src="assets/controller-placement.png" alt="KiCad board placement">
+      <div><h3>CAN motor controller</h3><p>12 V drive design, LTspice waveforms and four firmware checks.</p></div>
+    </a>
+    <a href="#memristors">
+      <span class="device-art" aria-hidden="true"></span>
+      <div><h3>Memristor research</h3><p>Evaluating on-chip signal recognition with the University of Turku’s OCEANAut project.</p></div>
+    </a>
+  </div>
+
+  <div class="tools">
+    <strong>Technical skills</strong>
+    <a href="#motor">Embedded C, STM32, KiCad &amp; LTspice</a>
+    <a href="#realsim">ROS 2 &amp; LiDAR</a>
+    <a href="#so101">MuJoCo &amp; imitation learning</a>
+    <a href="#sensor">Python modelling</a>
+  </div>
   <section class="collection" id="machine" aria-labelledby="machine-heading">
-    <div class="section-title"><h3 id="machine-heading">Robotics</h3><span>01 – 03</span></div>
+    <div class="section-title"><h3 id="machine-heading">Robotics</h3></div>
     <div class="pair">
             <div id="grip"><figure><video class="run" aria-label="Team ABA's physical arm sorting two bricks" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video><figcaption>Hardware · Team ABA · Junction 2026 · 2× speed</figcaption></figure>
               <h4>Teaching an arm to sort bricks</h4>
@@ -231,7 +260,7 @@
             </div>
             <div id="reach"><figure><video class="run" aria-label="Simulated SO-101 arm moving a cube" width="768" height="640" muted loop playsinline controls preload="none" poster="assets/arm.webp" data-file="assets/reflex.mp4"></video><figcaption>Simulation · SO-101 · MuJoCo</figcaption></figure>
               <h4>What if the cube moves?</h4>
-              <p>I shifted the cube and bin by up to 16 mm. Repeating one path worked on 5 of 12 layouts. A model I fitted to 31 demonstrations adjusted the reach and completed all 12.</p>
+              <p>I shifted the cube and bin by up to 16 mm. A fixed path worked on 5 of 12 unseen layouts. My model used exact positions from MuJoCo to adjust its reach and completed all 12.</p>
 
               <a href="#so101">Compare the three controllers ↗</a>
             </div>
@@ -240,7 +269,7 @@
       <div>
         <small>RealSim · ROS 2 · Recorded LiDAR</small>
         <h4>Adding a wall after the drive</h4>
-        <p>I replayed 1,988 scans with a virtual wall in the room. I checked all 717,668 readings to make sure the wall never hid a closer object. Move it past 4.36 m and the original surface comes back into view.</p>
+        <p>I replayed 1,988 LiDAR scans in ROS 2. A second calculation checked all 717,668 readings for errors in the replay. Try moving the virtual wall behind the surface at 4.36 m.</p>
         <a href="#realsim">See how I checked the replay ↗</a>
       </div>
     </div>
@@ -282,9 +311,9 @@
         <figure><a href="assets/photos/podium.webp"><img src="assets/photos/podium.webp" width="1100" height="748" loading="lazy" alt="Abdullah wearing a medal on the podium with other wrestlers and coaches"></a><figcaption>Wrestling in Qatar</figcaption></figure>
       </div>
       <figure class="stage-photo"><a href="assets/photos/on-stage.webp"><img src="assets/photos/on-stage.webp" width="1280" height="854" loading="lazy" alt="Abdullah speaking on stage in a suit and red tie"></a><figcaption>Presenting in Finland</figcaption></figure>
-      <div class="prose campus">
+      <div id="campus" class="prose campus">
         <h3>Around Aalto.</h3>
-        <p>I helped organise <a href="#robotics-week">Helsinki Robotics Week</a>, work with AaltoAI and represent ELEC as a Founder School ambassador. Half the fun of organising things is meeting people I’d have had no reason to talk to otherwise.</p>
+        <p>I helped organise <a href="#robotics-week">Helsinki Robotics Week</a>. I also work with AaltoAI and represent ELEC as a Founder School ambassador. Half the fun of organising things is meeting people I’d have had no reason to talk to otherwise.</p>
       </div>
     </div>
   </div>
@@ -292,15 +321,16 @@
 <footer id="contact" tabindex="-1">
   <div class="wrap contact-copy">
     <h2>Get in touch.</h2>
-    <p class="contact-note">I’m based in Espoo. If you’re trying to get a robot to do something it keeps getting wrong, I’d love to hear about it.</p>
+    <p class="contact-note">I’m based in Espoo and available for robotics and electronics internships from May through August 2027.</p>
     <a class="email" href="mailto:abdullahhaydar75@gmail.com">abdullahhaydar75@gmail.com <svg><use href="#up"/></svg></a>
   </div>
   <div class="landing-scene" aria-hidden="true">
     <div class="stars"></div>
-    <canvas id="touchdown"></canvas>
+
   </div>
   <div class="wrap end"><span>© Abdullah Al Abbas</span>
     <a href="https://github.com/abdullah-EE">GitHub <svg><use href="#up"/></svg></a>
+    <a href="https://www.linkedin.com/in/abdullah-alabbas-899a99355/">LinkedIn <svg><use href="#up"/></svg></a>
     <a href="#home">Back to top <svg><use href="#down"/></svg></a>
   </div>
 </footer>
@@ -332,7 +362,7 @@
           </figure>
           <h4>Which readings should change?</h4>
           <p>I replayed 1,988 scans through ROS 2 and placed a virtual wall 1.5 metres ahead of the starting position. For each laser beam I kept the closer surface. A chair in front of the wall, for instance, should still be visible.</p>
-          <p>With the wall at 1.5 m, 8,170 readings changed across 209 scans. Another 7,928 beams hit something closer and stayed untouched. I checked all 717,668 readings with a second intersection calculation and preserved every original scan.</p>
+          <p>With the wall at 1.5 m, 8,170 readings changed across 209 scans. Another 7,928 beams hit something closer and stayed untouched. I checked all 717,668 readings with a second intersection calculation and preserved every original scan. This checks the replay geometry. Physical navigation around the wall remains untested.</p>
           <h4>Would a robot take a different route?</h4>
           <p>A recorded robot can’t turn. In a separate synthetic test, I passed both versions of a scan to the Nav2 planner. Its route grew from 8.01 to 8.98 metres as it detoured around the obstacle.</p>
           <a class="external" href="lidar-replay.txt">Read the test setup and verification results ↗</a>
@@ -345,11 +375,11 @@
             <video class="run" aria-label="Team ABA’s robot arm transferring two bricks to different trays at Junction, at twice normal speed" width="480" height="460" muted loop playsinline controls preload="none" poster="assets/sorting.webp" data-file="assets/sorting.mp4"></video>
             <figcaption>Our workbench at Hype Areena, Finland · Junction 2026<br>Two complete transfers · 2× speed</figcaption>
           </figure>
-          <p>Our team had 48 hours to teach a physical arm to inspect a brick and put it in the right tray. I helped set up the workspace, trained the arm from demonstrations and refined the policy that controlled its movements.</p>
+          <p>I helped build the training setup, trained the arm on demonstrations and refined its movements. Our team had 48 hours to get it working on the physical bench.</p>
           <h4>Building the training data</h4>
-          <p>We built the workspace you see in the clip, recorded demonstrations with the real arm and made a second dataset in simulation. The trays gave the arm two destinations. It had to inspect a brick, grip it and bring it to the right tray.</p>
+          <p>We recorded demonstrations with the physical arm and built a second dataset in simulation. Each sequence had to cover inspection, grasping and delivery to the correct tray.</p>
           <h4>Getting the arm to run on its own</h4>
-          <p>We explored CPU, GPU and NPU inference for real-time control. The clip shows two complete transfers on the hardware. For a repeatable comparison across different layouts, see my separate simulation below.</p>
+          <p>We explored CPU, GPU and NPU inference for real-time control. The clip documents two completed transfers on hardware. We’d need a timed series of attempts to report success rate or latency.</p>
           <a class="external" href="#so101">Separate experiment · SO-101 in simulation →</a>
         </article>
         <article id="so101">
@@ -376,18 +406,50 @@
         <article id="memristors">
           <h3>Memristor research</h3>
           <small>Farfield · OCEANAut · University of Turku</small>
-          <p>I’m investigating where a memristor-based frequency classifier could be useful in robots and sensors. The University of Turku’s OCEANAut team has demonstrated the classifier in the lab. My part is comparing the power, latency and integration costs of recognising patterns on the chip with those of a conventional processor.</p>
+          <p>Through Farfield, I’m investigating where a memristor-based frequency classifier could be useful in robots and sensors. The University of Turku’s OCEANAut team has demonstrated the classifier in the lab. My part is comparing the power, latency and integration costs of recognising patterns on the chip with those of a conventional processor.</p>
           <h4>Where does the power go?</h4>
           <p>A chip might recognise a signal cheaply and still make a poor sensor. I have to account for what it takes to prepare the input, read the output and connect it to the rest of the system. That comparison is ongoing.</p>
+          <a class="external" href="https://sites.utu.fi/memristors/en/news/5-me-business-finland-grant-awarded-to-us/">University of Turku project overview ↗</a>
 
         </article>
         <article id="motor">
-          <h3>CAN motor controller</h3>
-          <small>Embedded electronics · In progress</small>
-          <p>I designed a 12 V motor controller around an STM32G0. The design uses a CAN bus for commands, a PWM signal to drive the MOSFET and sensors to monitor current, voltage and temperature.</p>
-          <figure class="flow"><div><span>CAN bus</span><span>STM32G0</span><span>PWM</span><span>MOSFET</span><span>12 V motor</span></div><figcaption>Planned control path. The firmware can disable the drive if messages stop.</figcaption></figure>
-          <p>I drew the schematics in KiCad, modelled the circuit in LTspice and wrote the first embedded C routines for fault shutdown. The next test is to interrupt the CAN connection under load and verify that the drive shuts down.</p>
-          <a class="external" href="https://github.com/abdullah-EE/industrial-can-sensor-node">See the design <svg><use href="#up"/></svg></a>
+          <h3>12 V CAN motor controller</h3>
+          <small>Independent design · STM32G0 · PCB placement complete, routing and bench tests pending</small>
+          <p>How long should a motor keep running if the controller stops receiving commands? I set a 100 ms timeout and tested what the firmware sends to the PWM driver when the last CAN message gets too old.</p>
+          <figure class="project-photo board">
+            <img src="assets/controller-placement.png" width="960" height="640" loading="lazy" alt="KiCad rendering of the unrouted motor controller with its switching stage, sensor circuitry and row of test points">
+            <figcaption>KiCad placement study. I grouped the switch, shunt and flyback diode near the motor connector and put the test points along one edge.</figcaption>
+          </figure>
+          <div class="resources">
+            <a href="assets/controller-schematic.pdf">KiCad schematic (PDF) ↗</a>
+            <a href="https://github.com/abdullah-EE/industrial-can-sensor-node/blob/ea72b8fb49b63b5a7772836eab9471654a537266/kicad/kicad.kicad_pcb">PCB source ↗</a>
+            <a href="https://github.com/abdullah-EE/industrial-can-sensor-node/blob/ea72b8fb49b63b5a7772836eab9471654a537266/hardware/bom.csv">Parts list ↗</a>
+          </div>
+          <h4>Why I changed the stall threshold</h4>
+          <p>The first shutdown threshold was 1.2 A. The motor I chose has an estimated stall current of just 0.75 A. It could jam and still draw too little to trigger that check.</p>
+          <p>I split the logic into two checks. With drive commanded, a current above 0.60 A for 150 ms flags a stall. A current above 0.90 A for 10 ms trips the separate overcurrent check.</p>
+          <p>The 50 mΩ shunt drops 37.5 mV at 0.75 A. With the INA180A1’s gain of 20, that gives the microcontroller a 0.75 V signal and dissipates about 28 mW in the shunt.</p>
+          <a href="https://github.com/abdullah-EE/industrial-can-sensor-node/blob/ea72b8fb49b63b5a7772836eab9471654a537266/docs/design_calculations.md">Read the component calculations ↗</a>
+          <h4>Switching at 20 kHz</h4>
+          <p>I modelled the motor as 16 Ω in series with 1 mH. At 12 V and 50% duty, simulated motor current peaked at 356 mA. When the MOSFET switches off, current continues through the flyback diode and the switch node rises to about 12.55 V.</p>
+          <figure class="project-photo waveform">
+            <img src="assets/controller-waveform.svg" width="526" height="265" loading="lazy" alt="LTspice traces showing current rising with the switch on and falling when the switch node goes high">
+            <figcaption>Last three cycles of the 10 ms LTspice simulation. The load model omits motor back EMF.</figcaption>
+          </figure>
+          <div class="resources"><a href="https://github.com/abdullah-EE/industrial-can-sensor-node/blob/ea72b8fb49b63b5a7772836eab9471654a537266/hardware/ltspice/v1_low_side_motor_switch.cir">Simulation circuit ↗</a><a href="https://github.com/abdullah-EE/industrial-can-sensor-node/blob/ea72b8fb49b63b5a7772836eab9471654a537266/hardware/ltspice/results/motor_switch_voltage_current_flyback.csv">Waveform data ↗</a></div>
+          <h4>Four firmware checks</h4>
+          <p>A software test feeds the C fault manager synthetic readings every millisecond. It starts at 25% duty and records the PWM command. All four cases passed, including the check that a fault stays latched when inputs return to normal.</p>
+          <table class="checks">
+            <thead><tr><th>Test input</th><th>Observed command</th></tr></thead>
+            <tbody>
+              <tr><td>No new CAN command</td><td>0% at 101 ms</td></tr>
+              <tr><td>910 mA</td><td>0% at 10 ms</td></tr>
+              <tr><td>650 mA</td><td>0% at 150 ms</td></tr>
+              <tr><td>600 mA for 200 ms</td><td>Held at 25%</td></tr>
+            </tbody>
+          </table>
+          <div class="resources"><a href="controller-test.c" download>Download the C test</a><a href="https://github.com/abdullah-EE/industrial-can-sensor-node/blob/ea72b8fb49b63b5a7772836eab9471654a537266/firmware/src/fault_manager.c">Fault logic ↗</a></div>
+          <p>On the bench, I still need to measure the gate waveform and shunt voltage, then check the shutdown delay when CAN traffic stops under load.</p>
         </article>
         <article id="jury">
           <h3>JuryAI</h3>
@@ -427,8 +489,8 @@
           <small>Independent feasibility study</small>
           <p>I wanted to see how long an implantable pressure sensor would have to wait between readings if it could draw energy from heat and motion.</p>
           <figure class="flow"><div><span>Body heat</span><span>Motion</span><span>Power circuit</span><span>Storage</span><span>Sensor</span></div><figcaption>The two energy sources feed a common store for intermittent readings.</figcaption></figure>
-          <p>I compared candidate sources with Python models and used LTspice to estimate what the storage circuit loses while it waits. The study gave me a power budget for the sensing and transmission cycle.</p>
-          <a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device">Read the models <svg><use href="#up"/></svg></a>
+          <p>With a 3 K temperature difference and 3% conversion efficiency, the combined Python model estimates 0.54 µW, almost entirely from heat. At that rate it would take about 19 seconds to collect 10 µJ, even before storage losses. The result depends on the assumed temperature difference and the load.</p>
+          <a class="external" href="https://github.com/abdullah-EE/Self-powered-Implantable-Medical-Device/blob/1b222eb76794ee9d0fed327f7c8c0f7c12d11009/integrated_model.py">Read the models <svg><use href="#up"/></svg></a>
         </article>
         <article id="mergero">
           <h3>Mergero</h3>

@@ -1,12 +1,12 @@
 import {saturn} from './saturn.js?v=14';
 import {replay} from './replay.js?v=26';
 import './circuits.js';
-import {exhibit,interactions} from './work.js?v=26';
+import {exhibit,interactions} from './work.js?v=27';
 const $=s=>document.querySelector(s);
 const all=s=>Array.from(document.querySelectorAll(s));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const reader=$('#reader'),pause=$('#pause'),sound=$('#sound');
-let paused=motion.matches, audio;
+const reader=$('#reader'),pause=$('#pause');
+let paused=motion.matches;
 const effects=new Set();
 function animate(node,frames,timing){
   if(paused)return;
@@ -16,68 +16,11 @@ function animate(node,frames,timing){
   animation.finished.then(release,release);
 }
 $('.controls').hidden=false;
-const Sound=window.AudioContext||window.webkitAudioContext;
-if(!Sound)sound.hidden=true;
-function chime(n){
-  if(!audio||sound.getAttribute('aria-pressed')!=='true')return;
-  const tone=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;
-  tone.frequency.value=[330,392,494,588,660][n%5];
-  gain.gain.setValueAtTime(.035,t);
-  gain.gain.exponentialRampToValueAtTime(.0001,t+.3);
-  tone.connect(gain).connect(audio.destination);
-  tone.start();tone.stop(t+.32);
-}
-sound.onclick=()=>{
-  audio??=new Sound();audio.resume();
-  const on=sound.getAttribute('aria-pressed')==='false';
-  sound.setAttribute('aria-pressed',String(on));
-  $('#soundText').textContent=on?'Sound on':'Sound off';
-  chime(2);
-};
-
 const spin=saturn($('#planet'));
-const sky=$('.sky'),canvas=$('#signals'),ctx=canvas.getContext('2d');
-let time=0,last=0,frame=0,visible=false,cubeX=0;
-function glow(x,y,r,alpha){
-  const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
-  gradient.addColorStop(0,'#ffbc57');gradient.addColorStop(1,'#ef571000');
-  ctx.globalAlpha=alpha;ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,2*r,2*r);
-}
-const cube=$('.cube'),drawing=$('.cutaway');
-let target=.726,slice=.55;
-let skyWidth=0;
-function atmosphere(){
-  spin(time);
-  const w=canvas.width,h=canvas.height;
-  ctx.clearRect(0,0,w,h);
-  ctx.globalCompositeOperation='lighter';
-  // Distant launches arc away from the valley. The trail thins as it cools.
-  const progress=(time+2)%16/9;
-  if(progress<1.35){
-    const origin=cubeX-.139*h;
-    for(let i=0;i<68;i++){
-      const t=progress-i*.005;
-      if(t<0||t>1)continue;
-      const x=origin+h*.21*t*t,y=h*(.851-.98*t);
-      const alpha=(1-i/68)**2*Math.min(1,5*t);
-      ctx.globalAlpha=alpha;
-      ctx.fillStyle=i<4?'#ffedcc':'#f1bda4';
-      ctx.fillRect(x,y,1+i*.04,h*.0055);
-      if(!i)glow(x,y,h*.024,.82);
-    }
-  }
-}
-new ResizeObserver(()=>{
-  const w=sky.clientWidth,h=sky.clientHeight;
-  if(!w||!h)return;
-  const scale=Math.min(1,1280/w);
-  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
-  skyWidth=matchMedia('(max-width:760px)').matches?Math.max(canvas.width,1.88*canvas.height):Math.max(canvas.width,canvas.height*(matchMedia('(max-aspect-ratio:6/5)').matches?1.36:1.48));
-  cubeX=cube.offsetLeft*scale;
-  drawing.style.width=skyWidth/scale+'px';
-  drawing.style.left=(cube.offsetLeft-skyWidth/scale*995.5/1672)+'px';
-  atmosphere();
-}).observe(sky);
+const sky=$('.sky'), drawing=$('.cutaway');
+let time=0,last=0,frame=0,visible=false;
+let target=.73,slice=.73;
+spin(0);
 function tick(now){
   frame=requestAnimationFrame(tick);
   if(now-last<32)return;
@@ -87,7 +30,7 @@ function tick(now){
   slice+=(end-slice)*(1-Math.exp(-dt*6));
   if(Math.abs(previous-slice)>.00004)drawing.style.setProperty('--slice',slice*100+'%');
   time+=dt;
-  last=now;atmosphere();
+  last=now;spin(time);
 }
 function schedule(){
   const run=visible&&!paused&&!document.hidden&&!$('dialog[open]');
@@ -111,21 +54,10 @@ function updatePause(){
 pause.onclick=()=>{paused=!paused;updatePause()};
 motion.onchange=()=>{paused=motion.matches;updatePause()};
 updatePause();
-for(const line of all('h1 span')){
-  const word=line.textContent;line.replaceChildren();
-  for(const ch of word){
-    const el=document.createElement('i');el.textContent=ch;el.style.animationDelay=(line.children.length*34)+'ms';line.append(el);
-    el.onpointerenter=()=>animate(el,[{color:'#9efaff',transform:'translateY(-.06em)'},{color:'white',transform:'none'}],{duration:380});
-  }
-}
-
 const artwork=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
     entry.target.classList.add('ready');
     artwork.unobserve(entry.target);
-    if(entry.target.id==='contact'){
-      import('./touchdown.js?v=26').then(({mountLanding})=>mountLanding($('.landing-scene')));
-    }
   }
 },{rootMargin:'640px 0px'});
 for(const el of all('#work,#about,footer'))artwork.observe(el);
@@ -176,7 +108,17 @@ function showVolume(volume){
   }
   activeVolume=volume;
 }
+const directory=$('#projects'), fields=$('#fields');
+function toggleDirectory(open){
+  directory.hidden=!open;
+  fields.setAttribute('aria-expanded',String(open));
+  if(open)animate(directory,[{opacity:.55,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:220});
+}
+fields.hidden=false;
+fields.onclick=()=>toggleDirectory(directory.hidden);
+toggleDirectory(false);
 showVolume(volumes[0]);
+$('.device-art').append($('.project-link[href="#memristors"] svg').cloneNode(true));
 $('#projects').classList.add('is-interactive');
 for(const volume of volumes){
   const button=volume.querySelector('.volume-tab');
@@ -189,7 +131,7 @@ for(const volume of volumes){
     };
     if(paused)keepInView();
     else requestAnimationFrame(()=>Promise.allSettled(volume.getAnimations().map(a=>a.finished)).then(keepInView));
-    chime(1);
+
   };
 }
 // The drawing shares the landscape's coordinate space even on a cropped phone screen.
@@ -220,7 +162,11 @@ function route(){
     }
     const target=document.getElementById(hash.slice(1));
     const group=target?.closest('.volume');
-    showVolume(group);
+    if(group||target===directory){
+      toggleDirectory(true);
+      showVolume(group);
+      directory.scrollIntoView({block:'start',behavior:'instant'});
+    }
     schedule();return;
   }
   if(reader.open&&index===n)return;
@@ -238,11 +184,13 @@ function openProject(hash,opener){
     projectOpener=opener;
     history.pushState({fromPage:true},'',hash);
   }
-  route();chime(1);
+  route();
 }
 function closeProject(){
   if(history.state?.fromPage){history.back();return}
-  showVolume(cards[index].closest('.volume'));
+  const group=cards[index].closest('.volume');
+  showVolume(group);
+  if(!$('.highlights a[href="'+cards[index].hash+'"]'))toggleDirectory(true);
   history.replaceState(null,'','#work');route();
   $('#work').scrollIntoView({behavior:'instant'});
 }

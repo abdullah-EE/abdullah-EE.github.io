@@ -1,9 +1,9 @@
 // The directory supplies the titles, links and image sources for both views.
 const notes={
-  motor:['STM32G0 · KiCad · LTspice','I designed the drive and wrote the first shutdown routines. Next I’ll interrupt CAN messages under load to test what happens on the bench.'],
+  motor:['STM32G0 · KiCad · LTspice','My first cutoff exceeded the motor’s estimated stall current. I added a separate stall timer and checked the shutdown commands with simulated inputs.'],
   memristors:['University of Turku · OCEANAut','I’m comparing the power and latency of a memristor classifier with a processor, including the cost of getting signals on and off the chip.'],
   stove:['Arduino · 3D printing','I redesigned the housings and rewrote the controls so a hand gesture selects a burner and adjusts the heat on our model stove.'],
-  sensor:['Python · LTspice','I modelled the energy an implanted sensor could collect from heat and motion, then estimated how long it would need between readings.'],
+  sensor:['Python · LTspice','My model estimates 0.54 µW with a 3 K temperature difference. I used that estimate to work out how long a sensor might wait between readings.'],
   jury:['2nd place · IBM AI Governance','A teammate and I built a way to appeal automated lending decisions. Reviewers can trace a split verdict back to the evidence. We won €600.'],
   opiske:['Next.js · Supabase · Restaurant pilot','I built the PIN check staff use at the till. A student’s savings history updates only when a restaurant confirms a discount.'],
   mergero:['Company search · Aaltoes','I gathered and checked the public sources behind our private company rankings so a buyer could see why a business appeared in the results.'],
@@ -85,20 +85,18 @@ function previewOnFocus(volume){
 
 export function exhibit(volumes,cards){
   setupWall();
-  let offset=3;
+
   for(const [i,group] of volumes.entries()){
     previewOnFocus(group);
     if(!i)continue;
     const section=document.createElement('section');
     const links=cards.filter(a=>group.contains(a));
-    const pad=n=>String(n).padStart(2,'0');
     section.className='collection';
     section.id='gallery-'+group.id.slice(5);
-    section.innerHTML='<div class="section-title"><h3></h3><span></span></div><div class="studies"></div>';
+    section.innerHTML='<div class="section-title"><h3></h3></div><div class="studies"></div>';
     section.querySelector('h3').textContent=group.querySelector('h3').textContent;
-    section.querySelector('span').textContent=pad(offset+1)+' – '+pad(offset+links.length);
     section.lastChild.append(...links.map(detailView));
-    offset+=links.length;
+
     document.querySelector('#gallery').append(section);
     const jump=document.createElement('a');
     jump.className='demo-link';
@@ -184,14 +182,4 @@ export function interactions(cards,animate,paused){
     };
     el.onpointerleave=()=>{el.style.removeProperty('--x');el.style.removeProperty('--y')};
   }
-  const incoming=new IntersectionObserver(entries=>{
-    let stagger=0;
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue;
-      incoming.unobserve(entry.target);
-      animate(entry.target,[{opacity:.67,transform:'translateY(25px)'},{opacity:1,transform:'none'}],
-        {duration:620,delay:stagger++*65,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'});
-    }
-  },{threshold:.1});
-  for(const el of document.querySelectorAll('.study,#grip,#reach,.lidar-study,.section-title,.about-closing figure'))incoming.observe(el);
 }
